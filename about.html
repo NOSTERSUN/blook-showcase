@@ -71,6 +71,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;
 .company-block a{color:var(--gold);text-decoration:none;transition:color .3s}
 .company-block a:hover{color:var(--primary)}
 
+/* คำถามที่พบบ่อย (เพิ่ม 2026-12-28) — เว็บเดิมไม่มี FAQ เลย ทั้งที่เป็นเนื้อหาที่ Google และ AI หยิบไปตอบง่ายที่สุด */
+.faq{padding:100px 60px;max-width:900px;margin:0 auto}
+.faq-title{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:1.9rem;font-weight:400;color:var(--primary);text-align:center;margin-bottom:48px;letter-spacing:.04em}
+.faq-list{display:flex;flex-direction:column;gap:30px}
+.faq-item{padding-bottom:30px;border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:0;padding-bottom:0}
+.faq-q{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:1.12rem;font-weight:500;color:var(--gold);margin-bottom:12px;letter-spacing:.02em;line-height:1.5}
+.faq-a{font-size:.93rem;line-height:2.05;color:var(--neutral);font-weight:300}
+@media(max-width:768px){.faq{padding:60px 20px}.faq-title{font-size:1.55rem;margin-bottom:34px}.faq-q{font-size:1.04rem}}
 .back-link{padding:60px;text-align:center}
 .back-link a{display:inline-flex;align-items:center;gap:10px;color:var(--gold);text-decoration:none;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;transition:all .3s;border:1px solid var(--border2);padding:16px 40px;border-radius:6px}
 .back-link a:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
@@ -103,6 +112,142 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
 }
 </style>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><script defer src="light.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "หน้าแรก",
+          "item": "https://blookliving.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "เกี่ยวกับ BLOOK LIVING",
+          "item": "https://blookliving.com/about.html"
+        }
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://blookliving.com/about.html",
+      "url": "https://blookliving.com/about.html",
+      "name": "เกี่ยวกับ BLOOK LIVING",
+      "inLanguage": "th-TH",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "BLOOK LIVING",
+        "url": "https://blookliving.com/"
+      }
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": "https://blookliving.com/#business",
+      "name": "บริษัท บลู๊ค ลิฟวิ่ง จำกัด (BLOOK LIVING Co., Ltd.)",
+      "alternateName": "BLOOK LIVING",
+      "url": "https://blookliving.com/",
+      "telephone": "+66937364796",
+      "email": "info@blookliving.com",
+      "taxID": "0245568003791",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3/134 ตำบลบางสมัคร",
+        "addressLocality": "อำเภอบางปะกง",
+        "addressRegion": "ฉะเชิงเทรา",
+        "postalCode": "24180",
+        "addressCountry": "TH"
+      },
+      "sameAs": [
+        "https://www.tiktok.com/@blookliving",
+        "https://shopee.co.th/blookliving",
+        "https://www.facebook.com/profile.php?id=61578744795967"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ก้านหอมปรับอากาศ BLOOK กลิ่นหอมอยู่ได้นานแค่ไหน",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ขวด 250 มล. รุ่น Luxury Hotel Collection หอมได้ 4–5 เดือน ส่วนขวด 50 มล. รุ่น Pocket Hotel Collection หอมได้ 4–5 สัปดาห์ ระยะเวลาจริงขึ้นกับขนาดห้อง การถ่ายเทอากาศ และจำนวนก้านที่เสียบ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ขวด 250 มล. กับ 50 มล. ต่างกันอย่างไร ควรเลือกขนาดไหน",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ขวด 250 มล. ครอบคลุมพื้นที่ 40–50 ตร.ม. เหมาะกับห้องนั่งเล่นหรือห้องนอนใหญ่ ส่วนขวด 50 มล. ครอบคลุม 20–30 ตร.ม. เหมาะกับโต๊ะทำงาน ห้องนอน ห้องน้ำ และพกพาเดินทาง ทั้งสองขนาดใช้สูตรกลิ่นระดับโรงแรมเดียวกัน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BLOOK มีกลิ่นอะไรให้เลือกบ้าง",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "มี 4 กลิ่นที่ได้แรงบันดาลใจจากโรงแรมหรูระดับโลก ได้แก่ Marriott · Sheraton · Four Seasons · Shangri-La มีครบทั้งขนาด 250 มล. และ 50 มล."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ควรวางก้านหอมไว้ตรงไหนให้หอมทั่วห้อง",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "วางในจุดที่อากาศถ่ายเท เช่น ใกล้ทางเดินหรือประตู กลิ่นจะกระจายได้ดีกว่าวางมุมอับ เลี่ยงแดดจัดและลมแอร์เป่าตรง ๆ เพราะทำให้น้ำหอมระเหยเร็วกว่าปกติ ควรวางให้พ้นมือเด็กและสัตว์เลี้ยง และพลิกก้านกลับด้านสัปดาห์ละครั้งเพื่อให้กลิ่นสม่ำเสมอ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "เซ็ทของขวัญ The Gift Set มีอะไรอยู่ในกล่องบ้าง",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "มีก้านหอมขนาด 50 มล. จำนวน 2 ขวด แบบแมตต์แบล็ค เลือกกลิ่นได้ตามใจและคละกลิ่นได้ บรรจุในกล่องของขวัญแบบฝาแม่เหล็ก พร้อมมอบเป็นของขวัญได้ทันที"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "หมอน BLOOK Argo Pillow มีรับประกันไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "รับประกันโครงสร้างหมอน 1 ปี ตัวหมอนใช้ผ้าพรีเมียมที่นุ่มและระบายอากาศ ออกแบบตามหลักสรีรศาสตร์เพื่อรองรับศีรษะและต้นคอ และมาพร้อมกล่องสำหรับมอบเป็นของขวัญ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "โซฟา TOGO SOFA มีกี่สี และรับประกันนานเท่าไหร่",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "มี 4 สี คือ น้ำตาล · ส้ม · ขาว · เหลือง ใช้โครงสร้าง Pocket Spring รับประกันโครงสร้าง 3 ปี จัดส่งแบบอัดสุญญากาศใส่กล่อง จึงขนเข้าบ้านหรือคอนโดได้สะดวก"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "สั่งซื้อสินค้า BLOOK ได้ที่ไหนบ้าง",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "สั่งซื้อได้ที่ TikTok Shop (@blookliving) · Shopee (shopee.co.th/blookliving) · Facebook และทักสอบถามผ่าน LINE OA ของร้านได้โดยตรง"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ติดต่อ BLOOK LIVING ได้ทางไหน",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "โทร 093-736-4796 หรืออีเมล info@blookliving.com สำนักงานใหญ่อยู่ที่ เลขที่ 3/134 ตำบลบางสมัคร อำเภอบางปะกง จังหวัดฉะเชิงเทรา 24180"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body data-page="about">
 
@@ -142,6 +287,48 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
       <p>BLOOK LIVING is a modern furniture and lifestyle brand created to bring comfort, elegance, and calm into everyday living. We believe that a relaxing space can improve both mood and quality of life, which is why every product is thoughtfully designed with simplicity, functionality, and premium aesthetics in mind.</p>
       <p>Our signature products, including bean bag sofas, pillows, and home fragrances, are inspired by the concept "The Class of Calm." Each piece is made to create a warm and peaceful atmosphere while reflecting a modern luxury lifestyle.</p>
       <p>At BLOOK LIVING, we do more than create furniture — we create experiences that help people feel relaxed, comfortable, and truly at home every day.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2 class="faq-title" data-th="คำถามที่พบบ่อย" data-en="Frequently Asked Questions">คำถามที่พบบ่อย</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="ก้านหอมปรับอากาศ BLOOK กลิ่นหอมอยู่ได้นานแค่ไหน" data-en="How long does a BLOOK reed diffuser last?">ก้านหอมปรับอากาศ BLOOK กลิ่นหอมอยู่ได้นานแค่ไหน</h3>
+      <p class="faq-a" data-th="ขวด 250 มล. รุ่น Luxury Hotel Collection หอมได้ 4–5 เดือน ส่วนขวด 50 มล. รุ่น Pocket Hotel Collection หอมได้ 4–5 สัปดาห์ ระยะเวลาจริงขึ้นกับขนาดห้อง การถ่ายเทอากาศ และจำนวนก้านที่เสียบ" data-en="The 250 ml Luxury Hotel Collection lasts 4–5 months; the 50 ml Pocket Hotel Collection lasts 4–5 weeks. Actual life depends on room size, airflow and how many reeds you use.">ขวด 250 มล. รุ่น Luxury Hotel Collection หอมได้ 4–5 เดือน ส่วนขวด 50 มล. รุ่น Pocket Hotel Collection หอมได้ 4–5 สัปดาห์ ระยะเวลาจริงขึ้นกับขนาดห้อง การถ่ายเทอากาศ และจำนวนก้านที่เสียบ</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="ขวด 250 มล. กับ 50 มล. ต่างกันอย่างไร ควรเลือกขนาดไหน" data-en="What is the difference between the 250 ml and 50 ml bottles?">ขวด 250 มล. กับ 50 มล. ต่างกันอย่างไร ควรเลือกขนาดไหน</h3>
+      <p class="faq-a" data-th="ขวด 250 มล. ครอบคลุมพื้นที่ 40–50 ตร.ม. เหมาะกับห้องนั่งเล่นหรือห้องนอนใหญ่ ส่วนขวด 50 มล. ครอบคลุม 20–30 ตร.ม. เหมาะกับโต๊ะทำงาน ห้องนอน ห้องน้ำ และพกพาเดินทาง ทั้งสองขนาดใช้สูตรกลิ่นระดับโรงแรมเดียวกัน" data-en="The 250 ml covers 40–50 sqm, suited to a living room or large bedroom. The 50 ml covers 20–30 sqm, suited to a desk, bedroom, bathroom or travel. Both use the same hotel-grade fragrance formula.">ขวด 250 มล. ครอบคลุมพื้นที่ 40–50 ตร.ม. เหมาะกับห้องนั่งเล่นหรือห้องนอนใหญ่ ส่วนขวด 50 มล. ครอบคลุม 20–30 ตร.ม. เหมาะกับโต๊ะทำงาน ห้องนอน ห้องน้ำ และพกพาเดินทาง ทั้งสองขนาดใช้สูตรกลิ่นระดับโรงแรมเดียวกัน</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="BLOOK มีกลิ่นอะไรให้เลือกบ้าง" data-en="Which scents does BLOOK offer?">BLOOK มีกลิ่นอะไรให้เลือกบ้าง</h3>
+      <p class="faq-a" data-th="มี 4 กลิ่นที่ได้แรงบันดาลใจจากโรงแรมหรูระดับโลก ได้แก่ Marriott · Sheraton · Four Seasons · Shangri-La มีครบทั้งขนาด 250 มล. และ 50 มล." data-en="Four scents inspired by world-class luxury hotels: Marriott, Sheraton, Four Seasons and Shangri-La — available in both the 250 ml and 50 ml sizes.">มี 4 กลิ่นที่ได้แรงบันดาลใจจากโรงแรมหรูระดับโลก ได้แก่ Marriott · Sheraton · Four Seasons · Shangri-La มีครบทั้งขนาด 250 มล. และ 50 มล.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="ควรวางก้านหอมไว้ตรงไหนให้หอมทั่วห้อง" data-en="Where should I place a reed diffuser?">ควรวางก้านหอมไว้ตรงไหนให้หอมทั่วห้อง</h3>
+      <p class="faq-a" data-th="วางในจุดที่อากาศถ่ายเท เช่น ใกล้ทางเดินหรือประตู กลิ่นจะกระจายได้ดีกว่าวางมุมอับ เลี่ยงแดดจัดและลมแอร์เป่าตรง ๆ เพราะทำให้น้ำหอมระเหยเร็วกว่าปกติ ควรวางให้พ้นมือเด็กและสัตว์เลี้ยง และพลิกก้านกลับด้านสัปดาห์ละครั้งเพื่อให้กลิ่นสม่ำเสมอ" data-en="Place it where air moves — near a walkway or doorway — rather than in a dead corner. Keep it out of direct sunlight and away from direct air-conditioning, which makes the oil evaporate faster. Keep it out of reach of children and pets, and flip the reeds once a week for an even scent.">วางในจุดที่อากาศถ่ายเท เช่น ใกล้ทางเดินหรือประตู กลิ่นจะกระจายได้ดีกว่าวางมุมอับ เลี่ยงแดดจัดและลมแอร์เป่าตรง ๆ เพราะทำให้น้ำหอมระเหยเร็วกว่าปกติ ควรวางให้พ้นมือเด็กและสัตว์เลี้ยง และพลิกก้านกลับด้านสัปดาห์ละครั้งเพื่อให้กลิ่นสม่ำเสมอ</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="เซ็ทของขวัญ The Gift Set มีอะไรอยู่ในกล่องบ้าง" data-en="What is inside The Gift Set?">เซ็ทของขวัญ The Gift Set มีอะไรอยู่ในกล่องบ้าง</h3>
+      <p class="faq-a" data-th="มีก้านหอมขนาด 50 มล. จำนวน 2 ขวด แบบแมตต์แบล็ค เลือกกลิ่นได้ตามใจและคละกลิ่นได้ บรรจุในกล่องของขวัญแบบฝาแม่เหล็ก พร้อมมอบเป็นของขวัญได้ทันที" data-en="Two 50 ml matte-black reed diffusers — you choose the scents and may mix them — presented in a magnetic-close gift box, ready to give.">มีก้านหอมขนาด 50 มล. จำนวน 2 ขวด แบบแมตต์แบล็ค เลือกกลิ่นได้ตามใจและคละกลิ่นได้ บรรจุในกล่องของขวัญแบบฝาแม่เหล็ก พร้อมมอบเป็นของขวัญได้ทันที</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="หมอน BLOOK Argo Pillow มีรับประกันไหม" data-en="Does the BLOOK Argo Pillow come with a warranty?">หมอน BLOOK Argo Pillow มีรับประกันไหม</h3>
+      <p class="faq-a" data-th="รับประกันโครงสร้างหมอน 1 ปี ตัวหมอนใช้ผ้าพรีเมียมที่นุ่มและระบายอากาศ ออกแบบตามหลักสรีรศาสตร์เพื่อรองรับศีรษะและต้นคอ และมาพร้อมกล่องสำหรับมอบเป็นของขวัญ" data-en="One-year warranty on the pillow structure. It uses a soft, breathable premium fabric and an ergonomic shape that supports the head and neck, and it comes in a gift-ready box.">รับประกันโครงสร้างหมอน 1 ปี ตัวหมอนใช้ผ้าพรีเมียมที่นุ่มและระบายอากาศ ออกแบบตามหลักสรีรศาสตร์เพื่อรองรับศีรษะและต้นคอ และมาพร้อมกล่องสำหรับมอบเป็นของขวัญ</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="โซฟา TOGO SOFA มีกี่สี และรับประกันนานเท่าไหร่" data-en="What colours does the TOGO SOFA come in, and what is the warranty?">โซฟา TOGO SOFA มีกี่สี และรับประกันนานเท่าไหร่</h3>
+      <p class="faq-a" data-th="มี 4 สี คือ น้ำตาล · ส้ม · ขาว · เหลือง ใช้โครงสร้าง Pocket Spring รับประกันโครงสร้าง 3 ปี จัดส่งแบบอัดสุญญากาศใส่กล่อง จึงขนเข้าบ้านหรือคอนโดได้สะดวก" data-en="Four colours: brown, orange, white and yellow. It uses a Pocket Spring structure with a three-year structural warranty, and ships vacuum-packed in a box so it is easy to carry into a house or condo.">มี 4 สี คือ น้ำตาล · ส้ม · ขาว · เหลือง ใช้โครงสร้าง Pocket Spring รับประกันโครงสร้าง 3 ปี จัดส่งแบบอัดสุญญากาศใส่กล่อง จึงขนเข้าบ้านหรือคอนโดได้สะดวก</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="สั่งซื้อสินค้า BLOOK ได้ที่ไหนบ้าง" data-en="Where can I buy BLOOK products?">สั่งซื้อสินค้า BLOOK ได้ที่ไหนบ้าง</h3>
+      <p class="faq-a" data-th="สั่งซื้อได้ที่ TikTok Shop (@blookliving) · Shopee (shopee.co.th/blookliving) · Facebook และทักสอบถามผ่าน LINE OA ของร้านได้โดยตรง" data-en="Through TikTok Shop (@blookliving), Shopee (shopee.co.th/blookliving) and Facebook, or ask us directly on the shop's LINE Official Account.">สั่งซื้อได้ที่ TikTok Shop (@blookliving) · Shopee (shopee.co.th/blookliving) · Facebook และทักสอบถามผ่าน LINE OA ของร้านได้โดยตรง</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q" data-th="ติดต่อ BLOOK LIVING ได้ทางไหน" data-en="How do I contact BLOOK LIVING?">ติดต่อ BLOOK LIVING ได้ทางไหน</h3>
+      <p class="faq-a" data-th="โทร 093-736-4796 หรืออีเมล info@blookliving.com สำนักงานใหญ่อยู่ที่ เลขที่ 3/134 ตำบลบางสมัคร อำเภอบางปะกง จังหวัดฉะเชิงเทรา 24180" data-en="Call 093-736-4796 or email info@blookliving.com. The head office is at 3/134 Bang Samak, Bang Pakong, Chachoengsao 24180, Thailand.">โทร 093-736-4796 หรืออีเมล info@blookliving.com สำนักงานใหญ่อยู่ที่ เลขที่ 3/134 ตำบลบางสมัคร อำเภอบางปะกง จังหวัดฉะเชิงเทรา 24180</p>
     </div>
   </div>
 </section>

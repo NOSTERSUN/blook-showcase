@@ -52,6 +52,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;
 .rv-tile{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:linear-gradient(160deg,#FAF8F5,#F2EDE6);box-shadow:0 4px 16px rgba(120,90,40,.08);cursor:zoom-in;position:relative;aspect-ratio:3/4}
 .rv-tile img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s}
 .rv-tile:hover img{transform:scale(1.04)}
+/* ข้อความรีวิวจริงใต้ภาพ (เพิ่ม 2026-12-28) — เดิมมีแต่ภาพแคปหน้าจอ Google กับ AI อ่านไม่ออกสักตัว */
+.rv-tile{display:flex;flex-direction:column}
+.rv-tile img{height:auto}
+.rv-text{padding:15px 17px 17px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:9px;text-align:left}
+.rv-who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rv-name{font-size:.82rem;font-weight:600;color:var(--primary);letter-spacing:.01em;word-break:break-all}
+.rv-stars{color:var(--gold);font-size:.78rem;letter-spacing:.1em;flex-shrink:0}
+.rv-quote{margin:0;font-size:.875rem;line-height:1.75;color:var(--neutral);font-weight:300}
+.rv-quote::before{content:'\201C'}
+.rv-quote::after{content:'\201D'}
+.rv-item{font-size:.715rem;line-height:1.55;color:var(--dim);letter-spacing:.015em;margin-top:2px}
+/* จอเล็ก: คอลัมน์เดียว ไม่งั้นข้อความรีวิวแคบจนอ่านยาก */
+@media(max-width:560px){.rv-grid{grid-template-columns:1fr !important}}
 .rv-empty{border:1px dashed var(--border2);border-radius:12px;padding:26px;text-align:center;color:var(--dim);font-size:.85rem}
 #lightbox{position:fixed;inset:0;z-index:10000;background:rgba(20,14,8,.95);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
 #lightbox.open{display:flex}
@@ -80,6 +93,199 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
 }
 </style>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><script defer src="light.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "หน้าแรก",
+          "item": "https://blookliving.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "รีวิวจากลูกค้าจริง",
+          "item": "https://blookliving.com/reviews.html"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://blookliving.com/reviews.html",
+      "url": "https://blookliving.com/reviews.html",
+      "name": "รีวิวสินค้าจากลูกค้าจริง | BLOOK LIVING",
+      "description": "รีวิวจริงจากลูกค้า BLOOK LIVING ทั้งก้านหอมปรับอากาศ หมอนเพื่อสุขภาพ Argo Pillow และโซฟา TOGO SOFA",
+      "inLanguage": "th-TH",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "BLOOK LIVING",
+        "url": "https://blookliving.com/"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Product",
+        "name": "BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring",
+        "brand": {
+          "@type": "Brand",
+          "name": "BLOOK LIVING"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": "techinharnsillawatt"
+      },
+      "datePublished": "2026-03-27",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": "สบาย นอนหลับสนิทดี ต้องการหมอนแบบนี้ · วัสดุที่ใช้เกรดดี ไม่ยวบเลย · ของมาถึงปุบแกะเช็ก ทุกอย่างเรียบร้อยดี กล่องสวยงามเหมาะแก่เป็นของขวัญในวันพิเศษด้วยนะ ใดๆคือ คุณภาพการนอนดีตั้งแต่นอนคืนแรกๆ",
+      "isPartOf": {
+        "@id": "https://blookliving.com/reviews.html"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Product",
+        "name": "BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring",
+        "brand": {
+          "@type": "Brand",
+          "name": "BLOOK LIVING"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": "konkamonoonkeaw"
+      },
+      "datePublished": "2026-03-24",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": "นอนไม่หลับเพราะหมอนลองทับกระดูก มันนอนไม่สนิท ปวด ได้หมอนตัวนี้มามันทุเลาลง ร่วมกับพบกายภาพบำบัดด้วยเลยส่งเสริมกันอย่างดี · คุณภาพดีมากๆ · รองรับต้นคอ นอนสนิทมากๆ",
+      "isPartOf": {
+        "@id": "https://blookliving.com/reviews.html"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Product",
+        "name": "BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring",
+        "brand": {
+          "@type": "Brand",
+          "name": "BLOOK LIVING"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": "bammao"
+      },
+      "datePublished": "2026-03-23",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": "ไม่ยวบ และไม่แข็ง ใส่ใจการออกแบบมาดีมากๆ · สบายมากๆ ออกแบบการรับต้นคอมาได้ดีมากๆ · กล่องสวย ขนส่งดีมาก กล่องน่าจะเป็นของฝากได้",
+      "isPartOf": {
+        "@id": "https://blookliving.com/reviews.html"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Product",
+        "name": "The Gift Set — เซ็ทของขวัญก้านหอมปรับอากาศ BLOOK (เชอราตัน × 2)",
+        "brand": {
+          "@type": "Brand",
+          "name": "BLOOK LIVING"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": "pxtcharaz"
+      },
+      "datePublished": "2026-03-31",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": "กล่องของเขาสวยมากก ตัวหนังสือทองเล่นกับแสง มันเอาไว้เป็นของฝากนั้นและเลยสวย · ดมผ่านกล่องหอมมากกลิ่นนี้ · 10/10 ซื้อเป็นของฝาก น่าจะหอม ลองเปิดกล่องดม แต่ไม่ได้เปิดขวด",
+      "isPartOf": {
+        "@id": "https://blookliving.com/reviews.html"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Product",
+        "name": "ก้านหอมปรับอากาศ BLOOK Reed Diffuser (แชงกรีล่า, โฟร์ซีซั่น)",
+        "brand": {
+          "@type": "Brand",
+          "name": "BLOOK LIVING"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": "fias.zz"
+      },
+      "datePublished": "2026-03-23",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": "คะแนน 1000 กลิ่น กล่อง ขวดสวย · กลิ่นกระจายทั่วเลย หอมมาก บรรยากาศพิเศษขึ้นมาทันที · แชงกรีล่า/เชอราตันดีที่สุด ชอบที่สุด แต่อ่านรีวิวโฟร์ซีซั่นก็น่าลอง เลยสั่งมา สรุปก็หอมไม่แพ้กัน ต่างกันไปคนละสไตล์",
+      "isPartOf": {
+        "@id": "https://blookliving.com/reviews.html"
+      }
+    },
+    {
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Product",
+        "name": "TOGO SOFA สีเหลือง — โซฟา BLOOK",
+        "brand": {
+          "@type": "Brand",
+          "name": "BLOOK LIVING"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": "riwrewryu2"
+      },
+      "datePublished": "2026-03-04",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": 5,
+        "bestRating": 5,
+        "worstRating": 1
+      },
+      "reviewBody": "ขอจัดมุมพักผ่อน เปิดแอร์ฉ่ำๆ อ่านหนังสือซักหน่อย มีแสงเข้ามุมดี เลยขอหาโซฟามาเข้ามุมสักตัว · การแพ็กขนส่งเขาคือดีนะ อัดสุญญากาศใส่กล่องมา ขนเข้ามาบ้านแปปเดียว · นั่งสบายมากๆ มันพิงแบบไม่ยวบลงไป",
+      "isPartOf": {
+        "@id": "https://blookliving.com/reviews.html"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body data-page="reviews">
 
@@ -114,7 +320,32 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
       <a class="rv-link" style="background:#010101" href="https://www.tiktok.com/@blookliving" target="_blank" rel="noopener" data-th="ดูบน TikTok →" data-en="View on TikTok →">ดูบน TikTok →</a>
     </div>
     <!-- เพิ่มรีวิว TikTok: วางรูปใน assets/reviews/tiktok/ แล้วเติมชื่อไฟล์ใน data-files (คั่นด้วยเครื่องหมาย ,) -->
-    <div class="rv-grid" data-folder="assets/reviews/tiktok" data-files="tiktok-1.webp, tiktok-2.webp, tiktok-3.webp" data-alt="รีวิวจากลูกค้า BLOOK LIVING บน TikTok"></div>
+    <div class="rv-grid" data-folder="assets/reviews/tiktok" data-files="tiktok-1.webp, tiktok-2.webp, tiktok-3.webp" data-alt="รีวิวจากลูกค้า BLOOK LIVING บน TikTok">
+      <figure class="rv-tile">
+        <img src="assets/reviews/tiktok/tiktok-1.webp" alt="รีวิวจากลูกค้า BLOOK LIVING บน TikTok — BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring" loading="lazy">
+        <figcaption class="rv-text">
+          <div class="rv-who"><span class="rv-name">techinharnsillawatt</span><span class="rv-stars" role="img" aria-label="ให้ 5 ดาว จาก 5 ดาว">★★★★★</span></div>
+          <blockquote class="rv-quote">สบาย นอนหลับสนิทดี ต้องการหมอนแบบนี้ · วัสดุที่ใช้เกรดดี ไม่ยวบเลย · ของมาถึงปุบแกะเช็ก ทุกอย่างเรียบร้อยดี กล่องสวยงามเหมาะแก่เป็นของขวัญในวันพิเศษด้วยนะ ใดๆคือ คุณภาพการนอนดีตั้งแต่นอนคืนแรกๆ</blockquote>
+          <div class="rv-item">BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring · <time datetime="2026-03-27">27 มี.ค. 2026</time></div>
+        </figcaption>
+      </figure>
+      <figure class="rv-tile">
+        <img src="assets/reviews/tiktok/tiktok-2.webp" alt="รีวิวจากลูกค้า BLOOK LIVING บน TikTok — BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring" loading="lazy">
+        <figcaption class="rv-text">
+          <div class="rv-who"><span class="rv-name">konkamonoonkeaw</span><span class="rv-stars" role="img" aria-label="ให้ 5 ดาว จาก 5 ดาว">★★★★★</span></div>
+          <blockquote class="rv-quote">นอนไม่หลับเพราะหมอนลองทับกระดูก มันนอนไม่สนิท ปวด ได้หมอนตัวนี้มามันทุเลาลง ร่วมกับพบกายภาพบำบัดด้วยเลยส่งเสริมกันอย่างดี · คุณภาพดีมากๆ · รองรับต้นคอ นอนสนิทมากๆ</blockquote>
+          <div class="rv-item">BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring · <time datetime="2026-03-24">24 มี.ค. 2026</time></div>
+        </figcaption>
+      </figure>
+      <figure class="rv-tile">
+        <img src="assets/reviews/tiktok/tiktok-3.webp" alt="รีวิวจากลูกค้า BLOOK LIVING บน TikTok — BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring" loading="lazy">
+        <figcaption class="rv-text">
+          <div class="rv-who"><span class="rv-name">bammao</span><span class="rv-stars" role="img" aria-label="ให้ 5 ดาว จาก 5 ดาว">★★★★★</span></div>
+          <blockquote class="rv-quote">ไม่ยวบ และไม่แข็ง ใส่ใจการออกแบบมาดีมากๆ · สบายมากๆ ออกแบบการรับต้นคอมาได้ดีมากๆ · กล่องสวย ขนส่งดีมาก กล่องน่าจะเป็นของฝากได้</blockquote>
+          <div class="rv-item">BLOOK Argo Pillow — หมอนเพื่อสุขภาพ Pocket Spring · <time datetime="2026-03-23">23 มี.ค. 2026</time></div>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- Shopee -->
@@ -125,7 +356,24 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
       <a class="rv-link" style="background:#EE4D2D" href="https://shopee.co.th/blookliving" target="_blank" rel="noopener" data-th="ดูบน Shopee →" data-en="View on Shopee →">ดูบน Shopee →</a>
     </div>
     <!-- เพิ่มรีวิว Shopee: วางรูปใน assets/reviews/shopee/ แล้วเติมชื่อไฟล์ใน data-files -->
-    <div class="rv-grid" data-folder="assets/reviews/shopee" data-files="shopee-1.webp, shopee-2.webp" data-alt="รีวิวจากลูกค้า BLOOK LIVING บน Shopee"></div>
+    <div class="rv-grid" data-folder="assets/reviews/shopee" data-files="shopee-1.webp, shopee-2.webp" data-alt="รีวิวจากลูกค้า BLOOK LIVING บน Shopee">
+      <figure class="rv-tile">
+        <img src="assets/reviews/shopee/shopee-1.webp" alt="รีวิวจากลูกค้า BLOOK LIVING บน Shopee — The Gift Set — เซ็ทของขวัญก้านหอมปรับอากาศ BLOOK (เชอราตัน × 2)" loading="lazy">
+        <figcaption class="rv-text">
+          <div class="rv-who"><span class="rv-name">pxtcharaz</span><span class="rv-stars" role="img" aria-label="ให้ 5 ดาว จาก 5 ดาว">★★★★★</span></div>
+          <blockquote class="rv-quote">กล่องของเขาสวยมากก ตัวหนังสือทองเล่นกับแสง มันเอาไว้เป็นของฝากนั้นและเลยสวย · ดมผ่านกล่องหอมมากกลิ่นนี้ · 10/10 ซื้อเป็นของฝาก น่าจะหอม ลองเปิดกล่องดม แต่ไม่ได้เปิดขวด</blockquote>
+          <div class="rv-item">The Gift Set — เซ็ทของขวัญก้านหอมปรับอากาศ BLOOK (เชอราตัน × 2) · <time datetime="2026-03-31">31 มี.ค. 2026</time></div>
+        </figcaption>
+      </figure>
+      <figure class="rv-tile">
+        <img src="assets/reviews/shopee/shopee-2.webp" alt="รีวิวจากลูกค้า BLOOK LIVING บน Shopee — ก้านหอมปรับอากาศ BLOOK Reed Diffuser (แชงกรีล่า, โฟร์ซีซั่น)" loading="lazy">
+        <figcaption class="rv-text">
+          <div class="rv-who"><span class="rv-name">fias.zz</span><span class="rv-stars" role="img" aria-label="ให้ 5 ดาว จาก 5 ดาว">★★★★★</span></div>
+          <blockquote class="rv-quote">คะแนน 1000 กลิ่น กล่อง ขวดสวย · กลิ่นกระจายทั่วเลย หอมมาก บรรยากาศพิเศษขึ้นมาทันที · แชงกรีล่า/เชอราตันดีที่สุด ชอบที่สุด แต่อ่านรีวิวโฟร์ซีซั่นก็น่าลอง เลยสั่งมา สรุปก็หอมไม่แพ้กัน ต่างกันไปคนละสไตล์</blockquote>
+          <div class="rv-item">ก้านหอมปรับอากาศ BLOOK Reed Diffuser (แชงกรีล่า, โฟร์ซีซั่น) · <time datetime="2026-03-23">23 มี.ค. 2026</time></div>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- Facebook -->
@@ -136,7 +384,16 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
       <a class="rv-link" style="background:#1877F2" href="https://www.facebook.com/profile.php?id=61578744795967" target="_blank" rel="noopener" data-th="ดูบน Facebook →" data-en="View on Facebook →">ดูบน Facebook →</a>
     </div>
     <!-- เพิ่มรีวิว Facebook: วางรูปใน assets/reviews/facebook/ แล้วเติมชื่อไฟล์ใน data-files -->
-    <div class="rv-grid" data-folder="assets/reviews/facebook" data-files="facebook-1.webp" data-alt="รีวิวจากลูกค้า BLOOK LIVING บน Facebook"></div>
+    <div class="rv-grid" data-folder="assets/reviews/facebook" data-files="facebook-1.webp" data-alt="รีวิวจากลูกค้า BLOOK LIVING บน Facebook">
+      <figure class="rv-tile">
+        <img src="assets/reviews/facebook/facebook-1.webp" alt="รีวิวจากลูกค้า BLOOK LIVING บน Facebook — TOGO SOFA สีเหลือง — โซฟา BLOOK" loading="lazy">
+        <figcaption class="rv-text">
+          <div class="rv-who"><span class="rv-name">riwrewryu2</span><span class="rv-stars" role="img" aria-label="ให้ 5 ดาว จาก 5 ดาว">★★★★★</span></div>
+          <blockquote class="rv-quote">ขอจัดมุมพักผ่อน เปิดแอร์ฉ่ำๆ อ่านหนังสือซักหน่อย มีแสงเข้ามุมดี เลยขอหาโซฟามาเข้ามุมสักตัว · การแพ็กขนส่งเขาคือดีนะ อัดสุญญากาศใส่กล่องมา ขนเข้ามาบ้านแปปเดียว · นั่งสบายมากๆ มันพิงแบบไม่ยวบลงไป</blockquote>
+          <div class="rv-item">TOGO SOFA สีเหลือง — โซฟา BLOOK · <time datetime="2026-03-04">4 มี.ค. 2026</time></div>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
 </div>
@@ -153,6 +410,9 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   // สร้างรูปรีวิวจาก data-files ของแต่ละแพลตฟอร์ม (เพิ่มรีวิว = วางไฟล์ในโฟลเดอร์ + เติมชื่อไฟล์ใน data-files)
   function renderReviews(){
     document.querySelectorAll('.rv-grid[data-files]').forEach(function(g){
+      /* การ์ดรีวิวเขียนเป็น HTML จริงไว้แล้ว เพื่อให้ Google และ AI ที่ไม่รัน JS อ่านข้อความได้
+         ตรงนี้จึงเติมให้เฉพาะตะแกรงที่ยังว่าง ห้ามเขียนทับของเดิม (เพิ่ม 2026-12-28) */
+      if(g.querySelector('.rv-tile')) return;
       var folder=(g.getAttribute('data-folder')||'').replace(/\/+$/,'');
       var alt=g.getAttribute('data-alt')||'รีวิว BLOOK LIVING';
       var files=(g.getAttribute('data-files')||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
