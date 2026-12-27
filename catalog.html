@@ -117,7 +117,9 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><!-- V7.2: ไอคอนแอปจริงในวิดเจ็ตลอย ต้องมาหลัง CSS เดิม --><link rel="stylesheet" href="living-72.css"><script defer src="light.js"></script>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><!-- V7.2: ไอคอนแอปจริงในวิดเจ็ตลอย ต้องมาหลัง CSS เดิม --><link rel="stylesheet" href="living-72.css">
+<!-- V7.11: rabop watsadu - must load after living-72.css -->
+<link rel="stylesheet" href="living-materials.css"><script defer src="light.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -154,6 +156,7 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
   ]
 }
 </script>
+<script src="assets/analytics.js"></script>
 </head>
 <body data-page="catalog">
 
@@ -316,7 +319,7 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
     <div class="p-gallery">
       <div class="gl-label" data-th="Gallery · ภาพสินค้า" data-en="Gallery · Product Photos">Gallery · ภาพสินค้า</div>
       <div class="gl-grid">
-        <img src="assets/catalog/3d-sofa-brown.webp" alt="โซฟา TOGO SOFA BLOOK สีน้ำตาล" loading="lazy" decoding="async"><img src="assets/catalog/3d-sofa-orange.webp" alt="โซฟา TOGO SOFA BLOOK สีส้ม" loading="lazy" decoding="async"><img src="assets/catalog/3d-sofa-white.webp" alt="โซฟา TOGO SOFA BLOOK สีขาว" loading="lazy" decoding="async"><img src="assets/catalog/3d-sofa-yellow.webp" alt="โซฟา TOGO SOFA BLOOK สีเหลือง" loading="lazy" decoding="async">
+        <img src="assets/catalog/3d-sofa-brown.webp" alt="โซฟา TOGO SOFA BLOOK สีน้ำตาล" loading="lazy" decoding="async"><img src="assets/catalog/togo-orange-room.webp" alt="โซฟา TOGO SOFA BLOOK สีส้ม" loading="lazy" decoding="async"><img src="assets/catalog/3d-sofa-white.webp" alt="โซฟา TOGO SOFA BLOOK สีขาว" loading="lazy" decoding="async"><img src="assets/catalog/togo-yellow-room.webp" alt="โซฟา TOGO SOFA BLOOK สีเหลือง" loading="lazy" decoding="async">
         <img src="assets/catalog/sofa-overview-2.jpg" alt="โซฟา TOGO SOFA BLOOK จัดวางในห้องนั่งเล่น — ภาพสินค้าที่ 2" loading="lazy" decoding="async"><img src="assets/catalog/sofa-overview-3.jpg" alt="โซฟา TOGO SOFA BLOOK จัดวางในห้องนั่งเล่น — ภาพสินค้าที่ 3" loading="lazy" decoding="async"><img src="assets/catalog/sofa-overview-4.jpg" alt="โซฟา TOGO SOFA BLOOK จัดวางในห้องนั่งเล่น — ภาพสินค้าที่ 4" loading="lazy" decoding="async">
       </div>
     </div>
@@ -415,6 +418,9 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
 <script src="assets/contact-widget.js"></script>
 <!-- V7.2: ต้องมาหลัง contact-widget.js เพราะไปแทนไอคอนในวิดเจ็ตที่สคริปต์นั้นสร้าง -->
 <script src="living-72.js"></script>
+<!-- V7.11: last script. It attaches to buttons and sections that studio.js,
+     living-71.js and living-72.js build first, so it must not be async. -->
+<script src="living-materials.js"></script>
 <script>
 // สลับภาษา TH/EN (ใช้ร่วม localStorage กับทั้งเว็บ) — "catalog 2 เล่ม" ในไฟล์เดียว
 (function(){

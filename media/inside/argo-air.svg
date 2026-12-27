@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="ice" x1="0" y1=".4" x2="1" y2=".6">
+   <stop stop-color="#fff"/><stop offset=".24" stop-color="#f9fdff"/><stop offset=".55" stop-color="#dff1ff"/><stop offset=".86" stop-color="#c7e5fb"/><stop offset="1" stop-color="#eff9ff"/>
+  </linearGradient>
+  <linearGradient id="gauze" x1=".1" y1=".25" x2=".6" y2="1">
+   <stop stop-color="#fff" stop-opacity="0"/><stop offset=".83" stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/>
+  </linearGradient>
+  <linearGradient id="fold" x1=".6" y1="0" x2=".3" y2="1">
+    <stop stop-color="#c1e3ff" stop-opacity="0"/><stop offset=".44" stop-color="#fff" stop-opacity=".75"/><stop offset=".9" stop-color="#fff" stop-opacity=".96"/>
+  </linearGradient>
+  <radialGradient id="veil" cx=".24" cy=".41" r=".5"><stop stop-color="#fff"/><stop offset=".56" stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="edge" x1=".5" y1="0" x2=".9" y2=".6"><stop stop-color="#fff" stop-opacity=".92"/><stop offset=".3" stop-color="#fff" stop-opacity=".15"/><stop offset=".95" stop-color="#f5fcff" stop-opacity=".8"/></linearGradient>
+  <linearGradient id="bend" x1="0" y1="1" x2=".97" y2="0"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e2f4ff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity=".79"/></linearGradient>
+</defs>
+<path fill="url(#ice)" d="M0 0h1600v620H0z"/>
+<path d="M60-40h1210C960 48 929 259 573 333 310 388 167 272 60-40Z" fill="url(#gauze)"/>
+<path d="M0-30h1132C856 68 814 239 478 248 292 254 112 179 0 88Z" fill="url(#bend)"/>
+<path d="M1550-75Q1268 401 810 494T-40 330V-40H0V682H1640V-70Z" fill="url(#fold)"/>
+<path d="M-50 449C371 720 654 560 1029 458 1321 378 1462 415 1660 230V675H-50Z" fill="url(#edge)"/>
+<path d="M-10 546C378 687 569 485 913 460 1258 436 1480 629 1690 217V664H-10Z" fill="url(#fold)"/>
+<path d="M-4 585C480 663 529 425 863 455 1285 493 1404 681 1640 293" stroke="white" stroke-opacity=".66" stroke-width="1.4" fill="none"/>
+<path d="M1614 26C1538 304 1253 599 902 679H1624Z" fill="url(#gauze)"/>
+<path d="M-30 404Q196 595 488 501T981 472Q595 428 444 593T-30 651Z" fill="url(#bend)" opacity=".72"/>
+<path d="M0 0h1600v620H0z" fill="url(#veil)"/>
+</svg>
