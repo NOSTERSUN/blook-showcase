@@ -119,7 +119,7 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   footer{padding:30px 20px;flex-direction:column;text-align:center}
 }
 </style>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><script defer src="light.js"></script>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><!-- V7.2: ไอคอนแอปจริงในวิดเจ็ตลอย ต้องมาหลัง CSS เดิม --><link rel="stylesheet" href="living-72.css"><script defer src="light.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -169,6 +169,7 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
     <a href="gallery.html" data-th="แกลเลอรี" data-en="Gallery">แกลเลอรี</a>
     <a href="journal.html" data-th="บทความ" data-en="Journal" style="color:var(--primary)">บทความ</a>
     <a href="reviews.html" data-th="รีวิว" data-en="Reviews">รีวิว</a>
+    <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
     <a href="index.html#contact" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
     <a href="catalog.html" data-th="แคตตาล็อก" data-en="Catalog">แคตตาล็อก</a>
     <button id="lang-toggle" style="background:none;border:none;color:var(--gold);font-size:.8rem;letter-spacing:.15em;cursor:pointer;font-family:inherit;padding:0;opacity:.7;transition:opacity .3s" title="Toggle Language">EN</button>
@@ -372,6 +373,8 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
 })();
 </script>
 <script src="assets/contact-widget.js"></script>
+<!-- V7.2: ต้องมาหลัง contact-widget.js เพราะไปแทนไอคอนในวิดเจ็ตที่สคริปต์นั้นสร้าง -->
+<script src="living-72.js"></script>
 
 </body>
 </html>

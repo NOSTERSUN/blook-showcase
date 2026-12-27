@@ -176,3 +176,26 @@ header nav>.staff-link{margin-left:0}
 .headline h1{margin-bottom:0}
 @media(max-aspect-ratio:9/8){.headline .h1-line{margin-top:17px}}
 @media(min-aspect-ratio:9/8) and (max-height:590px){.headline .h1-line{margin-top:12px}}
+
+/* แถวเมนูรองใน header ของหน้าแรก (V7.2 เพิ่ม 2026-12-28)
+   โจทย์: จอกว้างต้องกดถึง 5 หน้าหลักได้โดยไม่ต้องเปิดเมนูก่อน
+   วิธี: เพิ่มแถวที่สองในกริดของ header โดยไม่แตะ studio.css เลย
+   ทุกกฎผูกกับ :has(.subnav) เพราะทั้ง 18 หน้าโหลด light.css ร่วมกัน
+   หน้าที่ไม่มี .subnav จึงไม่ได้รับผลกระทบแม้แต่ข้อเดียว
+   <=820px ซ่อน เพราะเป็นจุดที่ studio.css สลับไปใช้ hamburger ซึ่งมีลิงก์ชุดเดียวกันแล้ว */
+.subnav{display:none}
+@media(min-width:821px){
+  header:has(.subnav){--subnav-h:46px;height:calc(var(--head) + var(--subnav-h));
+    grid-template-rows:var(--head) var(--subnav-h)}
+  /* กำหนดความสูงตายตัว เพื่อให้ scroll-padding ข้างล่างคำนวณได้ตรงเป๊ะทุก breakpoint */
+  .subnav{grid-column:1/-1;display:flex;justify-content:center;align-items:center;
+    height:var(--subnav-h);gap:clamp(18px,2.7vw,42px);padding:0 0 11px;
+    font-size:13px;letter-spacing:.055em}
+  .subnav a{color:inherit;opacity:.74;text-decoration:none;padding:2px 1px;
+    transition:opacity .25s ease,color .25s ease}
+  .subnav a:hover,.subnav a:focus-visible{opacity:1;color:var(--champagne)}
+  /* ตอน header เป็นพื้นทึบ สีแชมเปญบนพื้นครีมจะจางเกินไป ใช้สีทองเข้มแทน */
+  header.paper .subnav a:hover,header.paper .subnav a:focus-visible{color:#9a7636}
+  /* หัวข้อต้องไม่โดน header บังตอนกดลิงก์ตรงไปยัง #id */
+  html:has(.subnav){scroll-padding-top:calc(var(--head) + 46px)}
+}
