@@ -277,7 +277,15 @@
     lbEl.querySelector('.bilb-share').addEventListener('click',function(){ window.bkIgStory(_list[_idx], document.title, pageUrl()); });
     document.addEventListener('keydown',function(e){ if(!lbEl.classList.contains('open'))return; if(e.key==='Escape')closeLb(); if(e.key==='ArrowLeft')navLb(-1); if(e.key==='ArrowRight')navLb(1); });
   }
-  function showLb(){ lbImg.src=_list[_idx]; var multi=_list.length>1; lbEl.querySelector('.bilb-prev').style.display=multi?'block':'none'; lbEl.querySelector('.bilb-next').style.display=multi?'block':'none'; }
+  function showLb(){ lbImg.src=_list[_idx];
+    /* คำบรรยายภาพ: เดิมรับ alt เข้ามาแล้วทิ้ง ทำให้ภาพขยายไม่มีคำบรรยายเลย
+       ดึง alt จากรูปในหน้าที่ src ตรงกันแทน ใช้ได้ทั้งตอนเปิดและตอนกดเลื่อนซ้าย-ขวา (แก้ 2026-12-28) */
+    var cur=_list[_idx], found='';
+    for(var i=0;i<document.images.length;i++){
+      var im=document.images[i];
+      if(srcOf(im)===cur && im.alt){ found=im.alt; break; }
+    }
+    lbImg.alt=found; var multi=_list.length>1; lbEl.querySelector('.bilb-prev').style.display=multi?'block':'none'; lbEl.querySelector('.bilb-next').style.display=multi?'block':'none'; }
   function navLb(d){ _idx=(_idx+d+_list.length)%_list.length; showLb(); }
   function closeLb(){ lbEl.classList.remove('open'); document.body.style.overflow=''; }
   window.bkLightbox=function(src,alt,list,idx){ buildLbUI(); _list=(list&&list.length)?list:[src]; _idx=(typeof idx==='number'&&idx>=0)?idx:0; showLb(); lbEl.classList.add('open'); document.body.style.overflow='hidden'; };

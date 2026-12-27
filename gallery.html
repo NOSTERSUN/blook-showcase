@@ -45,6 +45,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;
 
 /* Gallery masonry (cream) */
 .gallery-wrap{padding:60px;background:linear-gradient(180deg,var(--bg3),var(--bg2))}
+/* ย่อหน้าแนะนำเหนือกริด (เพิ่ม 2026-12-28) — เดิมหน้านี้มีข้อความที่ Google อ่านได้แค่ ~28 คำ */
+.gov-intro{max-width:760px;margin:0 auto 34px;text-align:center;font-size:.93rem;line-height:2;color:var(--neutral);font-weight:300}
+@media(max-width:768px){.gov-intro{font-size:.87rem;line-height:1.95;margin-bottom:26px}}
 .gov-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense;gap:16px;max-width:1500px;margin:0 auto}
 .gov-tile{position:relative;height:100%;border-radius:12px;overflow:hidden;cursor:zoom-in;border:1px solid var(--border);background:#fff;box-shadow:0 4px 18px rgba(120,90,40,.07);opacity:0;transform:translateY(18px)}
 .gov-tile.gov-big{grid-column:span 2;grid-row:span 2}
@@ -126,6 +129,249 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
         "name": "BLOOK LIVING",
         "url": "https://blookliving.com/"
       }
+    },
+    {
+      "@type": "ImageGallery",
+      "@id": "https://blookliving.com/gallery.html#images",
+      "name": "แกลเลอรีสินค้า BLOOK LIVING",
+      "inLanguage": "th-TH",
+      "description": "รวมภาพจริงของผลิตภัณฑ์ BLOOK LIVING ทุกคอลเลกชัน ทั้งก้านหอมปรับอากาศขนาด 250 มล. และ 50 มล. เซ็ทของขวัญ The Gift Set หมอนเพื่อสุขภาพ Argo Pillow และโซฟา TOGO SOFA พร้อมภาพบรรยากาศการใช้งานจริงในห้องนั่งเล่น ห้องนอน และมุมทำงาน คลิกที่รูปเพื่อดูภาพขยาย",
+      "image": [
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-01.jpg",
+          "name": "ห้องนั่งเล่นโทนขาวครีม โซฟาโมดูลาร์สีขาวกับโต๊ะกลางทรงกลม และโปสเตอร์ BLOOK บนผนัง",
+          "description": "ห้องนั่งเล่นโทนขาวครีม โซฟาโมดูลาร์สีขาวกับโต๊ะกลางทรงกลม และโปสเตอร์ BLOOK บนผนัง"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/living-pocket-04-knit.webp",
+          "name": "ก้านหอมปรับอากาศ BLOOK ขวดดำวางคู่เทียนหอมบนถาดไม้ มีผ้าถักสีครีมและแสงอุ่น",
+          "description": "ก้านหอมปรับอากาศ BLOOK ขวดดำวางคู่เทียนหอมบนถาดไม้ มีผ้าถักสีครีมและแสงอุ่น"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-02.png",
+          "name": "เก้าอี้บีนแบ็กสีครีมมุมห้อง โต๊ะข้างไม้วางก้านหอม BLOOK ใต้โปสเตอร์แบรนด์",
+          "description": "เก้าอี้บีนแบ็กสีครีมมุมห้อง โต๊ะข้างไม้วางก้านหอม BLOOK ใต้โปสเตอร์แบรนด์"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-03.jpg",
+          "name": "มือถือขวดก้านหอม BLOOK สีดำ ริมหิ้งไม้ที่มีไม้อวบน้ำ แสงแดดลอดบานเกล็ดตกบนผนัง",
+          "description": "มือถือขวดก้านหอม BLOOK สีดำ ริมหิ้งไม้ที่มีไม้อวบน้ำ แสงแดดลอดบานเกล็ดตกบนผนัง"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-04.jpg",
+          "name": "ผู้หญิงนั่งบนโซฟาโค้งสีขาวข้างต้นไม้ในกระถางขาว ใต้โลโก้ BLOOK The Class of Calm",
+          "description": "ผู้หญิงนั่งบนโซฟาโค้งสีขาวข้างต้นไม้ในกระถางขาว ใต้โลโก้ BLOOK The Class of Calm"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-05.jpg",
+          "name": "ขวดก้านหอม BLOOK และก้านไม้วางบนโต๊ะไม้ มีเงาใบไม้ทอดผ่าน",
+          "description": "ขวดก้านหอม BLOOK และก้านไม้วางบนโต๊ะไม้ มีเงาใบไม้ทอดผ่าน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-06.jpg",
+          "name": "โซฟาครีมกับหมอนอิงสีส้มอิฐ โต๊ะกลางไม้วางก้านหอม BLOOK และแจกันดอกไม้แห้ง ในแสงบ่าย",
+          "description": "โซฟาครีมกับหมอนอิงสีส้มอิฐ โต๊ะกลางไม้วางก้านหอม BLOOK และแจกันดอกไม้แห้ง ในแสงบ่าย"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-07.jpg",
+          "name": "ขวดก้านหอม BLOOK สีดำฝาทอง วางบนผ้าลินินสีครีม",
+          "description": "ขวดก้านหอม BLOOK สีดำฝาทอง วางบนผ้าลินินสีครีม"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-08.jpg",
+          "name": "ก้านหอมปรับอากาศ BLOOK บนโต๊ะทำงานข้างแล็ปท็อป แสงแดดเป็นลายตาราง",
+          "description": "ก้านหอมปรับอากาศ BLOOK บนโต๊ะทำงานข้างแล็ปท็อป แสงแดดเป็นลายตาราง"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-09.png",
+          "name": "ก้านหอม BLOOK ขวดอำพันข้างโคมไฟตั้งโต๊ะสีดำ ขณะมีคนนั่งอ่านนิตยสาร",
+          "description": "ก้านหอม BLOOK ขวดอำพันข้างโคมไฟตั้งโต๊ะสีดำ ขณะมีคนนั่งอ่านนิตยสาร"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-10.png",
+          "name": "ขวดก้านหอม BLOOK วางบนหมอนผ้าลินินสีเบจ พร้อมหนังสือศิลปะและถ้วยชา",
+          "description": "ขวดก้านหอม BLOOK วางบนหมอนผ้าลินินสีเบจ พร้อมหนังสือศิลปะและถ้วยชา"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-11.png",
+          "name": "ชุดก้านหอม BLOOK สามขนาดพร้อมกล่อง จัดวางบนแท่นสีขาว",
+          "description": "ชุดก้านหอม BLOOK สามขนาดพร้อมกล่อง จัดวางบนแท่นสีขาว"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-12.jpg",
+          "name": "กล่องหมอน BLOOK Argo Pillow ลายหินอ่อนขาวทอง วางบนพื้นหินอ่อน",
+          "description": "กล่องหมอน BLOOK Argo Pillow ลายหินอ่อนขาวทอง วางบนพื้นหินอ่อน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-13.jpg",
+          "name": "หมอนเพื่อสุขภาพ BLOOK Argo Pillow บนเตียง ในห้องนอนม่านโปร่งรับแสงเช้า",
+          "description": "หมอนเพื่อสุขภาพ BLOOK Argo Pillow บนเตียง ในห้องนอนม่านโปร่งรับแสงเช้า"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-14.jpg",
+          "name": "หมอน BLOOK Argo Pillow ผ้าสีขาวขอบเทา วางบนเตียงปูผ้าขาว",
+          "description": "หมอน BLOOK Argo Pillow ผ้าสีขาวขอบเทา วางบนเตียงปูผ้าขาว"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-15.jpg",
+          "name": "กล่องหมอน BLOOK Argo Pillow ริมหน้าต่าง ข้างม่านโปร่งและแจกันดอกไม้",
+          "description": "กล่องหมอน BLOOK Argo Pillow ริมหน้าต่าง ข้างม่านโปร่งและแจกันดอกไม้"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-16.jpg",
+          "name": "หมอน BLOOK Argo Pillow บนเตียง หัวเตียงบุผ้าสีเทาเข้ม ข้างหน้าต่างและต้นไม้",
+          "description": "หมอน BLOOK Argo Pillow บนเตียง หัวเตียงบุผ้าสีเทาเข้ม ข้างหน้าต่างและต้นไม้"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-17.jpg",
+          "name": "หมอน BLOOK Argo Pillow พิงหัวเตียงบุผ้าสีเทา ข้างโคมไฟตั้งโต๊ะ",
+          "description": "หมอน BLOOK Argo Pillow พิงหัวเตียงบุผ้าสีเทา ข้างโคมไฟตั้งโต๊ะ"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-18.jpg",
+          "name": "กล่องหมอน BLOOK Argo Pillow และกล่องสินค้าวางบนเตียง ในห้องนอนโทนครีม",
+          "description": "กล่องหมอน BLOOK Argo Pillow และกล่องสินค้าวางบนเตียง ในห้องนอนโทนครีม"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-19.jpg",
+          "name": "หมอน BLOOK Argo Pillow บนเตียงขาว ข้างโคมไฟตั้งโต๊ะและหน้าต่างแสงอุ่น",
+          "description": "หมอน BLOOK Argo Pillow บนเตียงขาว ข้างโคมไฟตั้งโต๊ะและหน้าต่างแสงอุ่น"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-20.jpg",
+          "name": "หมอน BLOOK Argo Pillow สามใบเรียงบนเตียง ในห้องนอนโทนขาวเทากับหมอนอิงสีน้ำเงิน",
+          "description": "หมอน BLOOK Argo Pillow สามใบเรียงบนเตียง ในห้องนอนโทนขาวเทากับหมอนอิงสีน้ำเงิน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-22.jpg",
+          "name": "หมอน BLOOK Argo Pillow สามใบบนเตียง มุมมองจากอีกด้านของห้องนอน",
+          "description": "หมอน BLOOK Argo Pillow สามใบบนเตียง มุมมองจากอีกด้านของห้องนอน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-24.jpg",
+          "name": "กล่องหมอน BLOOK Argo Pillow สองกล่องวางซ้อนบนตู้ไม้ ข้างโคมไฟและแจกัน",
+          "description": "กล่องหมอน BLOOK Argo Pillow สองกล่องวางซ้อนบนตู้ไม้ ข้างโคมไฟและแจกัน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-25.jpg",
+          "name": "หมอน BLOOK Argo Pillow สองใบบนเตียง หัวเตียงบุผ้าสีเทา ข้างต้นมอนสเตอรา",
+          "description": "หมอน BLOOK Argo Pillow สองใบบนเตียง หัวเตียงบุผ้าสีเทา ข้างต้นมอนสเตอรา"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-26.jpg",
+          "name": "หมอน BLOOK Argo Pillow สามใบวางซ้อนกัน เห็นขอบผ้าสีเทาและผิวผ้าสีขาว",
+          "description": "หมอน BLOOK Argo Pillow สามใบวางซ้อนกัน เห็นขอบผ้าสีเทาและผิวผ้าสีขาว"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-27.jpg",
+          "name": "ขวดก้านหอม BLOOK บนแท่นหินทราเวอร์ทีน ฉากหลังสีส้มอิฐ",
+          "description": "ขวดก้านหอม BLOOK บนแท่นหินทราเวอร์ทีน ฉากหลังสีส้มอิฐ"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-28.jpg",
+          "name": "ขวดก้านหอม BLOOK บนโต๊ะไม้ในห้องโทนเข้ม แสงแดดลอดหน้าต่างตกกระทบ",
+          "description": "ขวดก้านหอม BLOOK บนโต๊ะไม้ในห้องโทนเข้ม แสงแดดลอดหน้าต่างตกกระทบ"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-29.jpg",
+          "name": "หมอน BLOOK Argo Pillow บนเตียง หัวเตียงบุผ้าสีเทา ข้างโคมไฟพื้น",
+          "description": "หมอน BLOOK Argo Pillow บนเตียง หัวเตียงบุผ้าสีเทา ข้างโคมไฟพื้น"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-30.jpg",
+          "name": "ชุดก้านหอม BLOOK สามขนาดพร้อมกล่องสีม่วงเข้ม จัดวางบนแท่นหิน",
+          "description": "ชุดก้านหอม BLOOK สามขนาดพร้อมกล่องสีม่วงเข้ม จัดวางบนแท่นหิน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/lifestyle-31.jpg",
+          "name": "ขวดก้านหอม BLOOK หลายขวดพร้อมก้านไม้ วางบนกระดาษคราฟท์",
+          "description": "ขวดก้านหอม BLOOK หลายขวดพร้อมก้านไม้ วางบนกระดาษคราฟท์"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/sofa-01.jpg",
+          "name": "โซฟา TOGO SOFA BLOOK สีมัสตาร์ดและสีครีม ในห้องกระจกที่มองเห็นต้นมะกอก",
+          "description": "โซฟา TOGO SOFA BLOOK สีมัสตาร์ดและสีครีม ในห้องกระจกที่มองเห็นต้นมะกอก"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/sofa-02.jpg",
+          "name": "โซฟา TOGO SOFA BLOOK สีน้ำตาลและสีส้ม ในห้องผนังไม้ที่มองออกไปเห็นสวน",
+          "description": "โซฟา TOGO SOFA BLOOK สีน้ำตาลและสีส้ม ในห้องผนังไม้ที่มองออกไปเห็นสวน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/sofa-03.jpg",
+          "name": "โซฟา TOGO SOFA BLOOK ในห้องนั่งเล่นหรู มีโคมระย้าและชั้นหนังสือสองฝั่ง",
+          "description": "โซฟา TOGO SOFA BLOOK ในห้องนั่งเล่นหรู มีโคมระย้าและชั้นหนังสือสองฝั่ง"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/sofa-04.jpg",
+          "name": "โซฟา TOGO SOFA BLOOK สีน้ำตาลในห้องกระจกสูง มองเห็นวิวเมือง",
+          "description": "โซฟา TOGO SOFA BLOOK สีน้ำตาลในห้องกระจกสูง มองเห็นวิวเมือง"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/diffuser-250-01.png",
+          "name": "ก้านหอมปรับอากาศ BLOOK ขนาด 250 มล. บนโต๊ะ ฉากหลังโซฟาขาวและดอกไม้ขาว",
+          "description": "ก้านหอมปรับอากาศ BLOOK ขนาด 250 มล. บนโต๊ะ ฉากหลังโซฟาขาวและดอกไม้ขาว"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/diffuser-250-08.png",
+          "name": "ก้านหอมปรับอากาศ BLOOK ขนาด 250 มล. บนโต๊ะไม้กลม พร้อมแจกันกุหลาบขาวและเทียน",
+          "description": "ก้านหอมปรับอากาศ BLOOK ขนาด 250 มล. บนโต๊ะไม้กลม พร้อมแจกันกุหลาบขาวและเทียน"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/diffuser-50-01.png",
+          "name": "ก้านหอมปรับอากาศ BLOOK ขนาด 50 มล. ขวดดำฝาทอง พร้อมกล่องกลิ่น Shangri-La",
+          "description": "ก้านหอมปรับอากาศ BLOOK ขนาด 50 มล. ขวดดำฝาทอง พร้อมกล่องกลิ่น Shangri-La"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/gift-01.png",
+          "name": "เซ็ทของขวัญ BLOOK The Gift Set ก้านหอม 50 มล. สองขวดพร้อมกล่อง บนโต๊ะกลมสีขาว",
+          "description": "เซ็ทของขวัญ BLOOK The Gift Set ก้านหอม 50 มล. สองขวดพร้อมกล่อง บนโต๊ะกลมสีขาว"
+        },
+        {
+          "@type": "ImageObject",
+          "contentUrl": "https://blookliving.com/assets/gallery/gift-08.png",
+          "name": "กล่องของขวัญ BLOOK เปิดฝาเห็นก้านหอมสองขวดด้านใน วางบนโต๊ะเครื่องแป้ง",
+          "description": "กล่องของขวัญ BLOOK เปิดฝาเห็นก้านหอมสองขวดด้านใน วางบนโต๊ะเครื่องแป้ง"
+        }
+      ]
     }
   ]
 }
@@ -157,7 +403,51 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
 </section>
 
 <section class="gallery-wrap">
-  <div class="gov-grid" id="gov-grid"></div>
+  <p class="gov-intro" data-th="รวมภาพจริงของผลิตภัณฑ์ BLOOK LIVING ทุกคอลเลกชัน ทั้งก้านหอมปรับอากาศขนาด 250 มล. และ 50 มล. เซ็ทของขวัญ The Gift Set หมอนเพื่อสุขภาพ Argo Pillow และโซฟา TOGO SOFA พร้อมภาพบรรยากาศการใช้งานจริงในห้องนั่งเล่น ห้องนอน และมุมทำงาน คลิกที่รูปเพื่อดูภาพขยาย" data-en="Real photographs of every BLOOK LIVING collection — the 250 ml and 50 ml reed diffusers, The Gift Set, the Argo Pillow and the TOGO SOFA — together with room scenes from living rooms, bedrooms and work corners. Click any image to enlarge it.">รวมภาพจริงของผลิตภัณฑ์ BLOOK LIVING ทุกคอลเลกชัน ทั้งก้านหอมปรับอากาศขนาด 250 มล. และ 50 มล. เซ็ทของขวัญ The Gift Set หมอนเพื่อสุขภาพ Argo Pillow และโซฟา TOGO SOFA พร้อมภาพบรรยากาศการใช้งานจริงในห้องนั่งเล่น ห้องนอน และมุมทำงาน คลิกที่รูปเพื่อดูภาพขยาย</p>
+  <!-- รูปทุกใบเขียนเป็น HTML จริง พร้อมคำบรรยายใน alt (ไทยใน alt, อังกฤษใน data-en)
+       เดิม JS สร้างทั้งหมดและใส่ alt เป็นเลขลำดับ บอทจึงไม่รู้ว่าในรูปมีอะไรเลย (เขียนใหม่ 2026-12-28)
+       เพิ่มรูป = ก๊อปบรรทัด <figure> หนึ่งบรรทัดแล้วแก้ชื่อไฟล์กับคำบรรยาย -->
+  <div class="gov-grid" id="gov-grid">
+    <figure class="gov-tile gov-big" style="--d:0.0s"><img src="assets/gallery/lifestyle-01.jpg" loading="lazy" alt="ห้องนั่งเล่นโทนขาวครีม โซฟาโมดูลาร์สีขาวกับโต๊ะกลางทรงกลม และโปสเตอร์ BLOOK บนผนัง" data-en="A cream-white living room with a white modular sofa, round coffee table and a BLOOK poster on the wall"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.04s"><img src="assets/gallery/living-pocket-04-knit.webp" loading="lazy" alt="ก้านหอมปรับอากาศ BLOOK ขวดดำวางคู่เทียนหอมบนถาดไม้ มีผ้าถักสีครีมและแสงอุ่น" data-en="A black BLOOK reed diffuser beside a candle on a wooden tray, with a cream knit throw in warm light"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-tall" style="--d:0.08s"><img src="assets/gallery/lifestyle-02.png" loading="lazy" alt="เก้าอี้บีนแบ็กสีครีมมุมห้อง โต๊ะข้างไม้วางก้านหอม BLOOK ใต้โปสเตอร์แบรนด์" data-en="A cream bean-bag chair in a corner, a wooden side table with a BLOOK diffuser beneath the brand poster"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.12s"><img src="assets/gallery/lifestyle-03.jpg" loading="lazy" alt="มือถือขวดก้านหอม BLOOK สีดำ ริมหิ้งไม้ที่มีไม้อวบน้ำ แสงแดดลอดบานเกล็ดตกบนผนัง" data-en="A hand holding a black BLOOK diffuser on a wooden ledge with succulents, sunlight striping the wall"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.16s"><img src="assets/gallery/lifestyle-04.jpg" loading="lazy" alt="ผู้หญิงนั่งบนโซฟาโค้งสีขาวข้างต้นไม้ในกระถางขาว ใต้โลโก้ BLOOK The Class of Calm" data-en="A woman seated on a curved white sofa beside a potted tree, under the BLOOK “The Class of Calm” logo"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.2s"><img src="assets/gallery/lifestyle-05.jpg" loading="lazy" alt="ขวดก้านหอม BLOOK และก้านไม้วางบนโต๊ะไม้ มีเงาใบไม้ทอดผ่าน" data-en="A BLOOK diffuser bottle and reeds on a wooden table, dappled with leaf shadows"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.24s"><img src="assets/gallery/lifestyle-06.jpg" loading="lazy" alt="โซฟาครีมกับหมอนอิงสีส้มอิฐ โต๊ะกลางไม้วางก้านหอม BLOOK และแจกันดอกไม้แห้ง ในแสงบ่าย" data-en="A cream sofa with a terracotta cushion, a BLOOK diffuser and dried flowers on a wooden coffee table in afternoon light"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.28s"><img src="assets/gallery/lifestyle-07.jpg" loading="lazy" alt="ขวดก้านหอม BLOOK สีดำฝาทอง วางบนผ้าลินินสีครีม" data-en="A black BLOOK diffuser with a gold cap resting on cream linen"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.32s"><img src="assets/gallery/lifestyle-08.jpg" loading="lazy" alt="ก้านหอมปรับอากาศ BLOOK บนโต๊ะทำงานข้างแล็ปท็อป แสงแดดเป็นลายตาราง" data-en="A BLOOK reed diffuser on a desk beside a laptop, with grid-patterned sunlight"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.36s"><img src="assets/gallery/lifestyle-09.png" loading="lazy" alt="ก้านหอม BLOOK ขวดอำพันข้างโคมไฟตั้งโต๊ะสีดำ ขณะมีคนนั่งอ่านนิตยสาร" data-en="An amber BLOOK diffuser beside a black table lamp while someone reads a magazine"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-big" style="--d:0.0s"><img src="assets/gallery/lifestyle-10.png" loading="lazy" alt="ขวดก้านหอม BLOOK วางบนหมอนผ้าลินินสีเบจ พร้อมหนังสือศิลปะและถ้วยชา" data-en="A BLOOK diffuser on a beige linen cushion with an art book and a cup of tea"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.04s"><img src="assets/gallery/lifestyle-11.png" loading="lazy" alt="ชุดก้านหอม BLOOK สามขนาดพร้อมกล่อง จัดวางบนแท่นสีขาว" data-en="The BLOOK diffuser range in three sizes with their boxes, arranged on a white plinth"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-tall" style="--d:0.08s"><img src="assets/gallery/lifestyle-12.jpg" loading="lazy" alt="กล่องหมอน BLOOK Argo Pillow ลายหินอ่อนขาวทอง วางบนพื้นหินอ่อน" data-en="The BLOOK Argo Pillow box in white-and-gold marble finish on a marble surface"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.12s"><img src="assets/gallery/lifestyle-13.jpg" loading="lazy" alt="หมอนเพื่อสุขภาพ BLOOK Argo Pillow บนเตียง ในห้องนอนม่านโปร่งรับแสงเช้า" data-en="The BLOOK Argo Pillow on a bed in a bedroom with sheer curtains and morning light"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.16s"><img src="assets/gallery/lifestyle-14.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow ผ้าสีขาวขอบเทา วางบนเตียงปูผ้าขาว" data-en="The BLOOK Argo Pillow in white fabric with grey trim on white bedding"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.2s"><img src="assets/gallery/lifestyle-15.jpg" loading="lazy" alt="กล่องหมอน BLOOK Argo Pillow ริมหน้าต่าง ข้างม่านโปร่งและแจกันดอกไม้" data-en="The BLOOK Argo Pillow box by a window beside sheer curtains and a vase of flowers"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.24s"><img src="assets/gallery/lifestyle-16.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow บนเตียง หัวเตียงบุผ้าสีเทาเข้ม ข้างหน้าต่างและต้นไม้" data-en="The BLOOK Argo Pillow on a bed with a dark grey upholstered headboard, beside a window and plants"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.28s"><img src="assets/gallery/lifestyle-17.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow พิงหัวเตียงบุผ้าสีเทา ข้างโคมไฟตั้งโต๊ะ" data-en="The BLOOK Argo Pillow against a grey upholstered headboard beside a table lamp"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.32s"><img src="assets/gallery/lifestyle-18.jpg" loading="lazy" alt="กล่องหมอน BLOOK Argo Pillow และกล่องสินค้าวางบนเตียง ในห้องนอนโทนครีม" data-en="BLOOK Argo Pillow boxes arranged on a bed in a cream-toned bedroom"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.36s"><img src="assets/gallery/lifestyle-19.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow บนเตียงขาว ข้างโคมไฟตั้งโต๊ะและหน้าต่างแสงอุ่น" data-en="The BLOOK Argo Pillow on white bedding beside a table lamp and a warmly lit window"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-big" style="--d:0.0s"><img src="assets/gallery/lifestyle-20.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow สามใบเรียงบนเตียง ในห้องนอนโทนขาวเทากับหมอนอิงสีน้ำเงิน" data-en="Three BLOOK Argo Pillows lined up on a bed in a white-and-grey bedroom with a navy cushion"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.04s"><img src="assets/gallery/lifestyle-22.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow สามใบบนเตียง มุมมองจากอีกด้านของห้องนอน" data-en="Three BLOOK Argo Pillows on a bed, seen from the other side of the room"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-tall" style="--d:0.08s"><img src="assets/gallery/lifestyle-24.jpg" loading="lazy" alt="กล่องหมอน BLOOK Argo Pillow สองกล่องวางซ้อนบนตู้ไม้ ข้างโคมไฟและแจกัน" data-en="Two BLOOK Argo Pillow boxes stacked on a wooden cabinet beside a lamp and a vase"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.12s"><img src="assets/gallery/lifestyle-25.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow สองใบบนเตียง หัวเตียงบุผ้าสีเทา ข้างต้นมอนสเตอรา" data-en="Two BLOOK Argo Pillows on a bed with a grey upholstered headboard, beside a monstera plant"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.16s"><img src="assets/gallery/lifestyle-26.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow สามใบวางซ้อนกัน เห็นขอบผ้าสีเทาและผิวผ้าสีขาว" data-en="Three BLOOK Argo Pillows stacked, showing the grey trim and white fabric surface"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.2s"><img src="assets/gallery/lifestyle-27.jpg" loading="lazy" alt="ขวดก้านหอม BLOOK บนแท่นหินทราเวอร์ทีน ฉากหลังสีส้มอิฐ" data-en="A BLOOK diffuser on a travertine plinth against a terracotta backdrop"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.24s"><img src="assets/gallery/lifestyle-28.jpg" loading="lazy" alt="ขวดก้านหอม BLOOK บนโต๊ะไม้ในห้องโทนเข้ม แสงแดดลอดหน้าต่างตกกระทบ" data-en="A BLOOK diffuser on a wooden table in a dark-toned room, lit by sunlight through the window"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.28s"><img src="assets/gallery/lifestyle-29.jpg" loading="lazy" alt="หมอน BLOOK Argo Pillow บนเตียง หัวเตียงบุผ้าสีเทา ข้างโคมไฟพื้น" data-en="The BLOOK Argo Pillow on a bed with a grey upholstered headboard beside a floor lamp"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.32s"><img src="assets/gallery/lifestyle-30.jpg" loading="lazy" alt="ชุดก้านหอม BLOOK สามขนาดพร้อมกล่องสีม่วงเข้ม จัดวางบนแท่นหิน" data-en="The BLOOK diffuser range in three sizes with deep-plum boxes, arranged on a stone plinth"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.36s"><img src="assets/gallery/lifestyle-31.jpg" loading="lazy" alt="ขวดก้านหอม BLOOK หลายขวดพร้อมก้านไม้ วางบนกระดาษคราฟท์" data-en="Several BLOOK diffuser bottles and reeds laid on kraft paper"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-big" style="--d:0.0s"><img src="assets/gallery/sofa-01.jpg" loading="lazy" alt="โซฟา TOGO SOFA BLOOK สีมัสตาร์ดและสีครีม ในห้องกระจกที่มองเห็นต้นมะกอก" data-en="BLOOK TOGO sofas in mustard and cream in a glass-walled room with an olive tree"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.04s"><img src="assets/gallery/sofa-02.jpg" loading="lazy" alt="โซฟา TOGO SOFA BLOOK สีน้ำตาลและสีส้ม ในห้องผนังไม้ที่มองออกไปเห็นสวน" data-en="BLOOK TOGO sofas in brown and orange in a wood-panelled room looking out to a garden"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-tall" style="--d:0.08s"><img src="assets/gallery/sofa-03.jpg" loading="lazy" alt="โซฟา TOGO SOFA BLOOK ในห้องนั่งเล่นหรู มีโคมระย้าและชั้นหนังสือสองฝั่ง" data-en="BLOOK TOGO sofas in a luxurious living room with a chandelier and bookshelves on both sides"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.12s"><img src="assets/gallery/sofa-04.jpg" loading="lazy" alt="โซฟา TOGO SOFA BLOOK สีน้ำตาลในห้องกระจกสูง มองเห็นวิวเมือง" data-en="A brown BLOOK TOGO sofa in a floor-to-ceiling glass room overlooking the city"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.16s"><img src="assets/gallery/diffuser-250-01.png" loading="lazy" alt="ก้านหอมปรับอากาศ BLOOK ขนาด 250 มล. บนโต๊ะ ฉากหลังโซฟาขาวและดอกไม้ขาว" data-en="The 250 ml BLOOK reed diffuser on a table against a white sofa and white flowers"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.2s"><img src="assets/gallery/diffuser-250-08.png" loading="lazy" alt="ก้านหอมปรับอากาศ BLOOK ขนาด 250 มล. บนโต๊ะไม้กลม พร้อมแจกันกุหลาบขาวและเทียน" data-en="The 250 ml BLOOK reed diffuser on a round wooden table with white roses and a candle"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.24s"><img src="assets/gallery/diffuser-50-01.png" loading="lazy" alt="ก้านหอมปรับอากาศ BLOOK ขนาด 50 มล. ขวดดำฝาทอง พร้อมกล่องกลิ่น Shangri-La" data-en="The 50 ml BLOOK reed diffuser, black bottle with gold cap, beside its Shangri-La box"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile gov-wide" style="--d:0.28s"><img src="assets/gallery/gift-01.png" loading="lazy" alt="เซ็ทของขวัญ BLOOK The Gift Set ก้านหอม 50 มล. สองขวดพร้อมกล่อง บนโต๊ะกลมสีขาว" data-en="The BLOOK Gift Set — two 50 ml diffusers with their box on a round white table"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+    <figure class="gov-tile" style="--d:0.32s"><img src="assets/gallery/gift-08.png" loading="lazy" alt="กล่องของขวัญ BLOOK เปิดฝาเห็นก้านหอมสองขวดด้านใน วางบนโต๊ะเครื่องแป้ง" data-en="An opened BLOOK gift box revealing two diffusers inside, on a dressing table"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>
+  </div>
 </section>
 
 <footer>
@@ -171,7 +461,9 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
 // Language toggle (shared across pages via localStorage)
 (function(){
   var lang=localStorage.getItem('blook-lang')||'th', done=false;
-  function apply(l){ document.querySelectorAll('[data-th][data-en]').forEach(function(el){ var t=l==='th'?el.dataset.th:el.dataset.en; if(t!==undefined) el.innerHTML=t; }); var b=document.getElementById('lang-toggle'); if(b) b.textContent=l==='th'?'EN':'TH'; }
+  function apply(l){ document.querySelectorAll('[data-th][data-en]').forEach(function(el){ var t=l==='th'?el.dataset.th:el.dataset.en; if(t!==undefined) el.innerHTML=t; });
+    /* คำบรรยายรูป: ไทยอยู่ใน alt ตั้งแต่แรก อังกฤษอยู่ใน data-en (เพิ่ม 2026-12-28) */
+    document.querySelectorAll('img[data-en]').forEach(function(im){ if(im.dataset.th===undefined) im.dataset.th=im.alt; im.alt=(l==='th'?im.dataset.th:im.dataset.en); }); var b=document.getElementById('lang-toggle'); if(b) b.textContent=l==='th'?'EN':'TH'; }
   function init(){ if(done)return; done=true; var b=document.getElementById('lang-toggle'); apply(lang); if(b) b.addEventListener('click',function(e){e.preventDefault();lang=lang==='th'?'en':'th';localStorage.setItem('blook-lang',lang);apply(lang);}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
@@ -190,8 +482,7 @@ const ALL_GALLERY=[
 ];
 (function(){
   var g=document.getElementById('gov-grid');
-  g.innerHTML=ALL_GALLERY.map(function(src,i){ var m=i%10, sz=(m===0?' gov-big':(m===4||m===7)?' gov-wide':m===2?' gov-tall':''); return '<figure class="gov-tile'+sz+'" style="--d:'+((i%10)*0.04)+'s"><img src="'+src+'" loading="lazy" alt="BLOOK LIVING ไลฟ์สไตล์ '+(i+1)+'"><span class="gov-zoom"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 10-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1114 9.5 4.5 4.5 0 019.5 14zm.5-7v2H8v2H6V9h2V7z"/></svg></span></figure>'; }).join('');
-  // reveal on scroll
+  /* ไทล์เขียนเป็น HTML จริงไว้แล้ว ตรงนี้แค่ทำแอนิเมชันตอนเลื่อนถึง (แก้ 2026-12-28) */
   var tiles=g.querySelectorAll('.gov-tile');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
