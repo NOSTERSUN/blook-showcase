@@ -1,0 +1,129 @@
+/* BLOOK Living V7 / moving champagne glass.
+   Only the decoration moves. Existing content stays in normal flow. */
+@media screen {
+  :root {
+    --glass-cycle: 33s;
+    --beam-cycle: 29s;
+    --glass-start: -5s;
+    --beam-start: -6s;
+    --beam-power: .47;
+    --beam-direction: normal;
+    --lit-angle: 116deg;
+    --beam-range: 26%;
+    --warmth: 244 181 102;
+    --glint: 255 253 239;
+  }
+
+  /* At most 4.5% magnification. Individual transform properties preserve
+     each page's original orientation, including mirrored photography. */
+  @keyframes blook-fabric {
+    0%,100% { translate:-2.25% 1.5%; scale:1; rotate:-.38deg }
+    31%     { translate:1.45% .35%; scale:1.032; rotate:.28deg }
+    55%     { translate:2.1% -1.45%; scale:1.045; rotate:.52deg }
+    79%     { translate:-1.1% -.62%; scale:1.012; rotate:-.12deg }
+  }
+  @keyframes blook-reflection {
+    0%,100% { transform:translate3d(calc(-1 * var(--beam-range)),-3%,0) rotate(-4deg);opacity:.23 }
+    26% { transform:translate3d(-4%,3%,0) rotate(-.5deg);opacity:.88 }
+    55% { transform:translate3d(var(--beam-range),-2%,0) rotate(4deg);opacity:.44 }
+    79% { transform:translate3d(5%,1.5%,0) rotate(1deg);opacity:.77 }
+  }
+
+  /* Distinct timing stops the sections from brightening in unison. */
+  #stage { --beam-power:.115; --beam-cycle:38s; --beam-start:-14s }
+  #argo { --glass-cycle:30s; --glass-start:-4s; --beam-start:-9s; --beam-power:.55 }
+  #togo { --glass-cycle:38s; --glass-start:-9s; --beam-cycle:32s; --beam-power:.16; --beam-direction:reverse }
+  #collection { --glass-cycle:29s; --beam-cycle:26s; --beam-start:-2s; --beam-power:.61; --lit-angle:122deg }
+  #scents { --glass-cycle:35s; --beam-cycle:28s; --beam-direction:reverse; --lit-angle:108deg }
+  #voices,body[data-page="reviews"] { --glass-cycle:44s; --beam-cycle:41s; --beam-power:.22; --beam-range:16% }
+  #buy { --glass-cycle:33s; --beam-cycle:31s; --beam-power:.19; --lit-angle:125deg; --beam-start:-10s }
+  #gallery { --glass-cycle:42s; --glass-start:-13s }
+  #contact { --glass-cycle:31s; --beam-cycle:37s; --beam-direction:reverse; --beam-power:.43 }
+  #inside,.lab-body { --glass-cycle:36s; --beam-power:.33; --beam-start:-11s }
+  body[data-page="article"] { --glass-cycle:43s; --beam-cycle:42s; --beam-power:.24; --beam-range:17% }
+  body[data-page="journal"] { --glass-cycle:32s; --glass-start:-9s; --beam-start:-7s; --beam-direction:reverse }
+  body[data-page="gallery"] { --glass-cycle:29s; --beam-cycle:26s; --beam-start:-3s }
+  body[data-page="about"] { --glass-cycle:36s; --glass-start:-7s; --beam-cycle:31s; --lit-angle:131deg }
+  body[data-page="catalog"] { --glass-cycle:39s; --beam-power:.28; --beam-cycle:42s }
+  body[data-page="catalog"] .page:not(.cover) { --beam-power:.13; --beam-range:14% }
+  footer { --glass-cycle:36s; --beam-power:.12; --beam-cycle:33s; --beam-start:-13s }
+
+  /* Keep a static surface under the light if motion is off or JS is unavailable. */
+  .hero-mini::before { animation:none }
+  :is(footer,#gallery,.lab-body,#inside,.page) { isolation:isolate }
+  footer,.lab-body,#inside { position:relative }
+  footer,#gallery,.lab-body,#inside { overflow:clip }
+  .feature.seen .feature-copy,.stage .headline>*,.stage .hero-nav { animation:none }
+  :is(.hero-mini,.feature,.range,#voices,#scents,#buy,#contact,#gallery,footer,#inside,.lab-body,.page).light-ready::before {
+    inset:-5%;
+    transform-origin:48% 54%;
+    animation:blook-fabric var(--glass-cycle) cubic-bezier(.42,0,.58,1) var(--glass-start) infinite;
+    animation-play-state:paused;
+    pointer-events:none
+  }
+  :is(footer,#inside,.lab-body,.page).light-ready::before {
+    content:"";position:absolute;z-index:-1;
+    background:var(--silk,var(--fabric)) 50% 57% / cover no-repeat;
+    opacity:.13
+  }
+  footer.light-ready::before {opacity:.088;mask-image:linear-gradient(112deg,#000,transparent 72%)}
+  #inside.light-ready::before {opacity:.12;mask-image:linear-gradient(130deg,transparent 28%,#000)}
+  .lab-body.light-ready::before {opacity:.14}
+  .page.cover.light-ready::before {opacity:.24}
+  .page:not(.cover).light-ready::before {
+    opacity:.12;mask-image:linear-gradient(133deg,#000,transparent 24%,transparent 76%,#000)
+  }
+  .page:nth-child(even) {--glass-start:-12s;--beam-direction:reverse}
+  .exporting .page.light-ready::before,.exporting .page.light-ready::after {display:none}
+  body[data-page] {isolation:isolate}
+  body[data-page].light-ready::before {
+    content:"";position:fixed;pointer-events:none;inset:-6%;z-index:-1;
+    background:var(--fabric) center 64% / cover;
+    mask-image:linear-gradient(100deg,#000 0%,transparent 42%,transparent 56%,#000 100%);
+    opacity:.24;
+    animation:blook-fabric 42s cubic-bezier(.42,0,.58,1) -11s infinite paused
+  }
+  body[data-page="article"].light-ready::before {opacity:.16}
+  body[data-page="catalog"].light-ready::before {opacity:.52}
+  /* Off-axis bounces of window light and the fine, curved edge of glass.
+     Mask both ends so no rectangle is visible as the light travels. */
+  :is(#argo,#togo,#collection,#scents,#voices,#buy,#contact,.hero-mini,footer,.page,.lab-body,#inside).light-ready::after,
+  #stage.light-ready::before {
+    content:"";position:absolute;inset:-16% -9%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(ellipse 42% 88% at 42% -18%,transparent 67%,rgb(var(--glint) / calc(.28 * var(--beam-power))) 71%,rgb(var(--glint) / calc(.88 * var(--beam-power))) 72%,rgb(var(--warmth) / calc(.38 * var(--beam-power))) 72.6%,transparent 76%),
+      linear-gradient(var(--lit-angle),transparent 23%,rgb(var(--warmth) / calc(.35 * var(--beam-power))) 36%,rgb(var(--glint) / var(--beam-power)) 48%,rgb(var(--glint) / calc(.34 * var(--beam-power))) 53%,transparent 65%),
+      radial-gradient(ellipse 26% 45% at 47% 76%,rgb(var(--warmth) / calc(.65 * var(--beam-power))),transparent 90%);
+    mask-image:linear-gradient(90deg,transparent 12%,#000 39%,#000 65%,transparent 86%);
+    animation:blook-reflection var(--beam-cycle) ease-in-out var(--beam-start) infinite var(--beam-direction) paused
+  }
+  /* The glass lights the background, never the control or label itself. */
+  #argo.light-ready::after {left:43%;right:-24%;--beam-range:21%}
+  #togo.light-ready::after {right:50%;left:-22%}
+  #scents.light-ready::after,#buy.light-ready::after {left:24%;right:-19%}
+  #stage.light-ready::before {left:10%;z-index:0}
+  #stage .hero-nav {z-index:1}
+  .light-ready.light-playing::before,.light-ready.light-playing::after {animation-play-state:running!important}
+  html.light-hidden :is(.light-ready,#stage .solid,#stage .down i)::after,
+  html.light-hidden .light-ready::before,
+  #stage:not(.light-playing) :is(.solid,.down i)::after {animation-play-state:paused!important}
+  html.light-still .light-ready::before,html.light-still .light-ready::after {animation:none!important}
+  html.light-still :is(#stage,.page,#inside,footer,.lab-body,body[data-page]).light-ready::before,
+  html.light-still .light-ready:not(#stage,#gallery)::after {display:none}
+  @media(max-width:820px),(max-aspect-ratio:9/8) {
+    #argo.light-ready::after,#togo.light-ready::after,#scents.light-ready::after,#buy.light-ready::after {
+      left:-12%;right:-12%;top:32%
+    }
+    #stage.light-ready::before {left:-9%}
+    .hero-mini {--beam-range:19%}
+    body[data-page].light-ready::before {inset:-6%;opacity:.15}
+    #collection {--beam-power:.48}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto!important}
+  .light-ready::before,.light-ready::after,.hero-mini::before {animation:none!important}
+}
+@media print {
+  .light-ready::before,.light-ready::after {animation:none!important}
+}

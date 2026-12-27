@@ -2,8 +2,8 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BLOOK LIVING — เฟอร์นิเจอร์ & ของแต่งบ้านพรีเมียม | The Class of Calm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BLOOK LIVING — เฟอร์นิเจอร์ &amp; ของแต่งบ้านพรีเมียม | The Class of Calm</title>
 <meta name="description" content="BLOOK LIVING แบรนด์เฟอร์นิเจอร์และของแต่งบ้านระดับพรีเมียม — โซฟา TOGO, หมอนเพื่อสุขภาพ Argo, น้ำหอมปรับอากาศระดับโรงแรม และเซ็ทของขวัญ ภายใต้แนวคิด The Class of Calm">
 <meta name="keywords" content="BLOOK LIVING, บลู๊ค ลิฟวิ่ง, TOGO Sofa, โซฟา, หมอนเพื่อสุขภาพ, น้ำหอมปรับอากาศ, reed diffuser, ของแต่งบ้าน, The Class of Calm">
 <link rel="canonical" href="https://blookliving.com/">
@@ -15,747 +15,464 @@
 <meta property="og:url" content="https://blookliving.com/">
 <meta property="og:image" content="https://blookliving.com/assets/catalog/sofa-overview-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/ScrollTrigger.min.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="blook-ui.css">
+<script defer src="light.js"></script>
 <script src="assets/analytics.js"></script>
 <script src="assets/share-story.js?v=20260606-3"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --primary:#1A0F08;
-  --gold:#B8860B;
-  --gold-light:#DAA520;
-  --gold-dim:#8B6914;
-  --bg:#FFFFFF;
-  --bg2:#FAF8F5;
-  --bg3:#F2EDE6;
-  --neutral:#5C4E46;
-  --dim:#8B7D74;
-  --border:rgba(184,134,11,.15);
-  --border2:rgba(184,134,11,.35);
+<!-- BKSEO: structured data (Organization + WebSite + Product x5) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://blookliving.com/#organization",
+      "name": "BLOOK LIVING",
+      "alternateName": [
+        "บลู๊ค ลิฟวิ่ง",
+        "บริษัท บลู๊ค ลิฟวิ่ง จำกัด",
+        "blookliving"
+      ],
+      "url": "https://blookliving.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://blookliving.com/assets/Brand/logo-light.png"
+      },
+      "image": "https://blookliving.com/assets/catalog/sofa-overview-1.jpg",
+      "slogan": "The Class of Calm",
+      "description": "BLOOK LIVING แบรนด์น้ำหอมปรับอากาศ ก้านหอม (reed diffuser) ของหอมในบ้าน และเฟอร์นิเจอร์พรีเมียม ภายใต้คอนเซ็ปต์ The Class of Calm จุดเด่นคือกลิ่นที่ได้แรงบันดาลใจจากโรงแรมหรูระดับโลก",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Thailand"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+66-93-736-4796",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "th",
+            "en"
+          ]
+        }
+      ],
+      "sameAs": [
+        "https://www.tiktok.com/@blookliving",
+        "https://www.instagram.com/blook.living",
+        "https://www.lemon8-app.com/@blookliving",
+        "https://shopee.co.th/blookliving",
+        "https://www.etsy.com/people/8x3r7fi1d3zvgn4g",
+        "https://www.facebook.com/profile.php?id=61578744795967",
+        "https://line.me/R/ti/p/@blookliving"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://blookliving.com/#website",
+      "url": "https://blookliving.com/",
+      "name": "BLOOK LIVING",
+      "inLanguage": "th",
+      "publisher": {
+        "@id": "https://blookliving.com/#organization"
+      }
+    },
+    {
+      "@type": "Product",
+      "name": "ก้านหอมปรับอากาศ 250 มล. — Luxury Hotel Collection (Reed Diffuser)",
+      "description": "ก้านหอมปรับอากาศสไตล์อะโพเทคารีระดับพรีเมียม ในขวด Amber ได้แรงบันดาลใจจากโรงแรมหรูชั้นนำระดับโลก กลิ่นหอมยาวนาน 4–5 เดือน ครอบคลุมพื้นที่ 40–50 ตารางเมตร สูตรไม่ระคายเคือง มี 4 กลิ่นให้เลือก: Marriott, Sheraton, Four Seasons, Shangri-La",
+      "image": "https://blookliving.com/assets/diffuser_250/1.png",
+      "brand": {
+        "@type": "Brand",
+        "name": "BLOOK LIVING"
+      },
+      "category": "น้ำหอมปรับอากาศ / ก้านหอม / Reed Diffuser",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "ปริมาตร",
+          "value": "250 มล."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "กลิ่นหอมยาวนาน",
+          "value": "4–5 เดือน"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "พื้นที่ครอบคลุม",
+          "value": "40–50 ตารางเมตร"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "จำนวนกลิ่น",
+          "value": "4 กลิ่น"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "กลิ่นที่มี",
+          "value": "Marriott, Sheraton, Four Seasons, Shangri-La"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "วัสดุขวด",
+          "value": "แก้ว Amber"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "ก้านหอมปรับอากาศ 50 มล. — Pocket Hotel Collection (Reed Diffuser)",
+      "description": "ก้านหอมปรับอากาศสูตรระดับโรงแรมเดียวกับรุ่น 250 มล. ในขวดแมตต์แบล็คขนาดกะทัดรัด กลิ่นหอมยาวนาน 4–5 สัปดาห์ ครอบคลุม 20–30 ตารางเมตร เหมาะสำหรับโต๊ะทำงาน ห้องนอน และการเดินทาง",
+      "image": "https://blookliving.com/assets/diffuser_50/1.png",
+      "brand": {
+        "@type": "Brand",
+        "name": "BLOOK LIVING"
+      },
+      "category": "น้ำหอมปรับอากาศ / ก้านหอม / Reed Diffuser",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "ปริมาตร",
+          "value": "50 มล."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "กลิ่นหอมยาวนาน",
+          "value": "4–5 สัปดาห์"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "พื้นที่ครอบคลุม",
+          "value": "20–30 ตารางเมตร"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "จำนวนกลิ่น",
+          "value": "4 กลิ่น"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "วัสดุขวด",
+          "value": "แมตต์แบล็ค"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "เซ็ทของขวัญน้ำหอมปรับอากาศ — The Gift Set",
+      "description": "เซ็ทของขวัญน้ำหอมปรับอากาศ ประกอบด้วยขวดขนาด 50 มล. 2 ขวด เลือกคละกลิ่นได้ตามใจชอบ บรรจุในกล่องของขวัญแบบแม่เหล็กสุดหรู พร้อมมอบเป็นของขวัญ",
+      "image": "https://blookliving.com/assets/diffuser_gift/1.png",
+      "brand": {
+        "@type": "Brand",
+        "name": "BLOOK LIVING"
+      },
+      "category": "เซ็ทของขวัญ / ของขวัญพรีเมียม / Gift Set",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "จำนวน",
+          "value": "2 ขวด ขนาด 50 มล."
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "เลือกกลิ่น",
+          "value": "คละกลิ่นได้"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "บรรจุภัณฑ์",
+          "value": "กล่องของขวัญแบบแม่เหล็ก"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "หมอนเพื่อสุขภาพ BLOOK Argo Pillow (Ergonomic Pillow)",
+      "description": "หมอนเพื่อสุขภาพออกแบบตามหลักสรีรศาสตร์ รองรับสรีระศีรษะและคอ ผ้าพรีเมียมนุ่มระบายอากาศดี รับประกันโครงสร้าง 1 ปี พร้อมกล่องพรีเมียมสำหรับมอบเป็นของขวัญเพื่อสุขภาพ",
+      "image": "https://blookliving.com/assets/Pillow/1.jpg",
+      "brand": {
+        "@type": "Brand",
+        "name": "BLOOK LIVING"
+      },
+      "category": "หมอนเพื่อสุขภาพ / หมอน ergonomic",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "ประเภท",
+          "value": "หมอนเพื่อสุขภาพ ergonomic"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "วัสดุ",
+          "value": "ผ้าพรีเมียม ระบายอากาศดี"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "รับประกันโครงสร้าง",
+          "value": "1 ปี"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "โซฟา TOGO SOFA พรีเมียม (Premium Sofa)",
+      "description": "โซฟาพรีเมียม TOGO มี 4 สีให้เลือก ผ้าพรีเมียม โครงสร้าง Pocket Spring ออกแบบตามหลักสรีระ รับประกันโครงสร้าง 3 ปี",
+      "image": "https://blookliving.com/assets/Sofa/3d-sofa-brown.png",
+      "brand": {
+        "@type": "Brand",
+        "name": "BLOOK LIVING"
+      },
+      "category": "โซฟา / โซฟาพรีเมียม / TOGO Sofa",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "จำนวนสี",
+          "value": "4 สี"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "โครงสร้าง",
+          "value": "Pocket Spring"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "วัสดุ",
+          "value": "ผ้าพรีเมียม"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "รับประกันโครงสร้าง",
+          "value": "3 ปี"
+        }
+      ]
+    }
+  ]
 }
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:var(--bg);color:var(--primary);line-height:1.6;overflow-x:hidden;max-width:100vw;position:relative}
-::selection{background:var(--gold-light);color:#fff}
-
-/* -- NAV -- */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:80px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:all .4s;border-bottom:1px solid var(--border)}
-nav.scrolled{height:64px;box-shadow:0 2px 30px rgba(0,0,0,.06)}
-.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
-.nav-mark{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:2rem;color:var(--gold);font-style:italic;letter-spacing:-.03em;line-height:1}
-.nav-mark span{font-size:.55rem;display:block;font-style:normal;letter-spacing:.35em;color:var(--dim);margin-top:2px;font-family:'Inter','IBM Plex Sans Thai',sans-serif}
-.nav-links{display:flex;align-items:center;gap:40px}
-.nav-links a{text-decoration:none;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--neutral);transition:color .3s;position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
-.nav-links a:hover{color:var(--primary)}
-.nav-links a:hover::after{width:100%}
-.nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;z-index:1001}
-.lang-m{display:none;align-items:center;gap:5px;background:none;border:1px solid var(--border2);color:var(--gold);font-family:inherit;font-size:.72rem;font-weight:600;letter-spacing:.06em;padding:6px 11px;border-radius:20px;cursor:pointer}
-.lang-m svg{fill:currentColor}
-.nav-toggle span{width:24px;height:2px;background:var(--primary);display:block;transition:all .3s}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.nav-toggle.open span:nth-child(2){opacity:0}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.nav-exp{border:1px solid var(--border2);padding:10px 22px;font-size:.65rem;letter-spacing:.18em;color:var(--gold);transition:all .3s}
-.nav-exp:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
-.nav-exp::after{display:none}
-
-/* -- HERO -- */
-.hero{position:relative;min-height:auto;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:120px 60px 80px}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#FAF8F5 0%,#F5F0E8 40%,#EDE6DA 100%)}
-.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.12) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.hero-content{position:relative;z-index:2;text-align:center;max-width:900px}
-.hero-eyebrow{font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;opacity:0}
-.hero-title{font-family:'Fraunces','Noto Serif Thai',serif;font-size:clamp(2.2rem,5.5vw,3.8rem);font-weight:400;line-height:1.15;margin-bottom:12px;opacity:0;color:var(--primary)}
-.hero-title em{font-style:italic;color:var(--gold);font-weight:400}
-.hero-desc{font-size:.95rem;line-height:1.8;color:var(--neutral);max-width:580px;margin:0 auto 24px;font-weight:300;opacity:0}
-.hero-social{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 26px;max-width:620px;opacity:0}
-.hero-social a{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--border);border-radius:18px;text-decoration:none;color:var(--neutral);font-size:.72rem;font-weight:500;transition:all .3s;background:rgba(255,255,255,.55);white-space:nowrap}
-.hero-social a:hover{border-color:var(--gold);color:var(--gold);background:#fff;transform:translateY(-2px)}
-.hero-social svg{width:14px;height:14px;fill:var(--gold);flex-shrink:0}
-.hero-cta{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:#fff;padding:18px 44px;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:all .4s;font-family:inherit;border:none;cursor:pointer;opacity:0;font-weight:500}
-.hero-cta:hover{background:var(--gold-dim);transform:translateY(-3px);box-shadow:0 12px 40px rgba(160,120,74,.2)}
-.hero-cta svg{width:16px;height:16px;transition:transform .3s}
-.hero-cta:hover svg{transform:translateX(4px)}
-.hero-scroll{position:relative;margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0}
-.hero-scroll span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
-.scroll-line{width:1px;height:34px;background:linear-gradient(to bottom,var(--gold-light),transparent);animation:scrollPulse 2s ease-in-out infinite}
-@keyframes scrollPulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.3;transform:scaleY(.5)}}
-
-/* -- DIVIDER -- */
-.divider{display:flex;align-items:center;justify-content:center;gap:20px;padding:12px 60px}
-.div-line{flex:1;height:1px;background:var(--border)}
-.div-diamond{width:6px;height:6px;background:var(--gold-light);transform:rotate(45deg);opacity:.5}
-
-/* -- SECTION HEADER -- */
-.sec-header{text-align:center;padding:60px 60px 40px;max-width:800px;margin:0 auto}
-.sec-eyebrow{font-size:.68rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-.sec-title{font-family:'Fraunces','Noto Serif Thai',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;line-height:1.25;margin-bottom:14px;color:var(--primary)}
-.sec-title em{color:var(--gold);font-style:italic}
-.sec-desc{font-size:1.02rem;color:var(--neutral);line-height:1.85;max-width:560px;margin:0 auto;font-weight:300}
-
-/* -- PRODUCT SHOWCASE -- */
-.product-section{padding:0 0 100px}
-.product-block{max-width:1400px;margin:0 auto;padding:60px 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.product-block.alt .product-visual{order:2}
-.product-block.alt .product-info{order:1}
-
-.product-visual{position:relative}
-.product-carousel{position:relative;aspect-ratio:1;background:var(--bg3);overflow:hidden;border-radius:8px;border:1px solid var(--border)}
-.product-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
-.product-carousel img.active{opacity:1}
-.carousel-controls{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
-.carousel-dots{display:flex;gap:8px}
-.carousel-dot{width:8px;height:8px;border-radius:50%;background:rgba(45,32,22,.12);cursor:pointer;transition:all .3s;border:none}
-.carousel-dot.active{width:28px;border-radius:4px;background:var(--gold)}
-.carousel-arrows{display:flex;gap:8px}
-.carousel-arrow{width:40px;height:40px;border:1px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:var(--neutral);font-size:1.1rem;border-radius:4px}
-.carousel-arrow:hover{border-color:var(--gold);color:var(--gold);background:rgba(160,120,74,.06)}
-
-.product-info{padding:0}
-.prod-eyebrow{font-size:.68rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.prod-name{font-family:'Fraunces','Noto Serif Thai',serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:400;line-height:1.25;margin-bottom:6px;color:var(--primary)}
-.prod-sub{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:1rem;font-style:italic;color:var(--gold);margin-bottom:16px}
-.prod-desc{font-size:1.05rem;line-height:1.85;color:var(--neutral);font-weight:300;margin-bottom:24px;max-width:480px}
-.prod-features{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.prod-feat{padding:20px 24px;background:rgba(160,120,74,.05);border-left:2px solid var(--gold-light);transition:all .3s;border-radius:0 6px 6px 0}
-.prod-feat:hover{background:rgba(160,120,74,.1);transform:translateX(4px)}
-.prod-feat strong{font-size:1.05rem;color:var(--primary);display:block;margin-bottom:5px;font-weight:500}
-.prod-feat span{font-size:.95rem;color:var(--neutral);font-weight:300;line-height:1.5}
-
-/* -- SCENT CARDS -- */
-.scent-section{margin-top:50px}
-.scent-label{font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
-.scent-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.scent-card{border:1px solid var(--border);padding:18px 20px;transition:all .3s;cursor:default;border-radius:6px;background:var(--bg)}
-.scent-card:hover{border-color:var(--gold-light);background:rgba(160,120,74,.03)}
-.scent-name{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:1.2rem;color:var(--gold);font-weight:600;margin-bottom:10px}
-.scent-notes{font-size:.92rem;color:var(--neutral);line-height:1.85}
-.scent-notes strong{color:var(--primary);font-weight:500}
-
-/* -- BRAND STORY -- */
-.brand-strip{padding:60px 60px;background:var(--bg2);color:var(--primary);text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.brand-strip::before{content:'BK';position:absolute;font-family:'Cormorant Garamond',serif;font-size:30vw;font-style:italic;color:rgba(184,134,11,.05);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-.brand-quote{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:clamp(1.3rem,2.8vw,2rem);font-style:italic;line-height:1.65;max-width:750px;margin:0 auto 18px;position:relative;z-index:1;font-weight:300;color:var(--neutral)}
-.brand-attr{font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1}
-
-/* -- COLOR SWATCHES (Sofa) -- */
-.color-swatches{display:flex;gap:12px;margin-top:20px;align-items:center}
-.color-swatch-label{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-right:4px}
-.color-swatch{width:26px;height:26px;border-radius:50%;border:2px solid var(--border2);cursor:pointer;transition:all .3s;position:relative}
-.color-swatch:hover{transform:scale(1.15);border-color:var(--gold)}
-.color-swatch.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(160,120,74,.2)}
-.color-swatch.active::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--gold)}
-.swatch-brown{background:#7B5B3A}
-.swatch-orange{background:#D4874D}
-.swatch-white{background:#E8E4DF;border-color:#ccc}
-.swatch-yellow{background:#D4B84D}
-
-/* -- SOFA GALLERY (full-width row under sofa block) -- */
-.sofa-gallery-wrap{grid-column:1/-1;margin-top:10px}
-.sofa-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
-.sofa-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--border);cursor:zoom-in;transition:all .3s}
-.sofa-gallery img:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 30px rgba(184,134,11,.18)}
-.sofa-gallery-label{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
-
-/* -- LIGHTBOX -- */
-/* -- GALLERY BUTTON + OVERLAY -- */
-.gallery-btn{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:12px 26px;border:1px solid var(--border2);border-radius:30px;background:transparent;color:var(--gold);font-family:inherit;font-size:.82rem;letter-spacing:.08em;cursor:pointer;transition:all .3s}
-.gallery-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 26px rgba(184,134,11,.22)}
-.gallery-btn svg{width:16px;height:16px}
-/* -- INLINE GALLERY SECTION (cream, landing-page style, masonry) -- */
-
-/* -- SHARE SHEET -- */
-#share-sheet{position:fixed;inset:0;z-index:10001;background:rgba(10,8,6,.6);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
-#share-sheet.open{display:flex;animation:lbFade .2s ease}
-.share-panel{background:#fff;width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:22px 24px 30px;animation:sheetUp .3s cubic-bezier(.34,1.3,.64,1)}
-@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.share-panel h4{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--primary);margin-bottom:4px}
-.share-panel .ss-sub{font-size:.78rem;color:var(--dim);margin-bottom:18px}
-.share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ss-item{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:.72rem;color:var(--neutral)}
-.ss-ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .2s}
-.ss-item:hover .ss-ic{transform:scale(1.1)}
-.ss-ic svg{width:26px;height:26px;fill:#fff}
-.ss-line{background:#06C755}.ss-fb{background:#1877F2}.ss-msg{background:#0084FF}.ss-ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.ss-tt{background:#111}.ss-wa{background:#25D366}.ss-wx{background:#07C160}.ss-mail{background:#8B6B3D}.ss-copy{background:#5C4E46}
-.share-close{margin-top:20px;width:100%;padding:13px;border:1px solid var(--border);background:var(--bg2);border-radius:10px;font-family:inherit;font-size:.85rem;color:var(--neutral);cursor:pointer}
-.share-close:hover{background:var(--bg3)}
-
-#lightbox{position:fixed;inset:0;z-index:10000;background:rgba(10,8,6,.94);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
-#lightbox.open{display:flex;animation:lbFade .25s ease}
-@keyframes lbFade{from{opacity:0}to{opacity:1}}
-#lightbox img{max-width:92%;max-height:92%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#lightbox .lb-close{position:absolute;top:20px;right:26px;color:#fff;font-size:2rem;cursor:pointer;opacity:.7;line-height:1}
-#lightbox .lb-close:hover{opacity:1}
-#lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:1.8rem;cursor:pointer;transition:all .2s}
-#lightbox .lb-nav:hover{background:var(--gold)}
-#lightbox .lb-prev{left:24px}
-#lightbox .lb-next{right:24px}
-
-/* -- FLOATING CONTACT FAB -- */
-.contact-fab{position:fixed;right:26px;bottom:26px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.fab-actions{display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;transition:all .3s cubic-bezier(.34,1.56,.64,1)}
-.contact-fab.open .fab-actions{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.fab-item{display:flex;align-items:center;gap:10px;text-decoration:none;justify-content:flex-end}
-.fab-item .fab-tag{background:#fff;color:var(--primary);font-size:.78rem;font-weight:500;padding:7px 12px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap}
-.fab-icon{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.2);flex-shrink:0;transition:transform .2s}
-.fab-icon:hover{transform:scale(1.1)}
-.fab-icon svg{width:23px;height:23px;fill:#fff}
-.fab-call{background:#2E7D32}
-.fab-line{background:#06C755}
-.fab-fb{background:#0084FF}
-.fab-share{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.12);transition:all .3s;align-self:flex-end;margin-right:7px}
-.fab-share:hover{background:var(--gold);transform:scale(1.08)}
-.fab-share svg{width:20px;height:20px;fill:var(--gold);transition:fill .3s}
-.fab-share:hover svg{fill:#fff}
-.fab-toggle{width:60px;height:60px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(184,134,11,.4);transition:all .3s}
-.fab-toggle:hover{background:var(--gold-dim)}
-.fab-toggle svg{width:28px;height:28px;fill:#fff;transition:transform .3s}
-.fab-row{display:flex;align-items:center;gap:8px;justify-content:flex-end;background:rgba(255,255,255,.97);padding:8px 10px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
-.fab-row-label{font-size:.7rem;font-weight:700;color:#5C4E46;margin-right:2px;white-space:nowrap;letter-spacing:.05em}
-.fab-row #fab-order-mini{display:flex;gap:8px}
-.fab-mini{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;border:none;text-decoration:none;transition:transform .2s;padding:0}
-.fab-mini:hover{transform:scale(1.12)}
-.fab-mini svg{width:21px;height:21px;fill:#fff}
-.contact-fab.open .fab-toggle{background:var(--primary)}
-.contact-fab.open .fab-toggle .fab-open-ic{display:none}
-.fab-close-ic{display:none}
-.contact-fab.open .fab-toggle .fab-close-ic{display:block}
-
-/* -- E-COMMERCE STANDALONE -- */
-.ecommerce{padding:50px 60px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center}
-.ecommerce .shop-grid{margin-top:0}
-
-/* -- REVIEWS -- */
-.reviews{padding:50px 60px;background:var(--bg);border-top:1px solid var(--border)}
-.reviews-header{text-align:center;margin-bottom:50px}
-.reviews-header .sec-eyebrow{margin-bottom:18px}
-.reviews-header .sec-title{margin-bottom:16px}
-.reviews-header .sec-desc{max-width:500px;margin:0 auto}
-.reviews-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.review-card{border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:all .4s;background:var(--bg)}
-.review-card:hover{border-color:var(--gold-light);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.06)}
-.review-card img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block;background:linear-gradient(160deg,#FAF8F5 0%,#F2EDE6 100%)}
-.review-card-label{padding:10px 12px;font-size:.75rem;color:var(--neutral);display:flex;align-items:center;gap:6px}
-.review-card-label .stars{color:var(--gold);font-size:.85rem;letter-spacing:1px}
-.reviews-more-wrap{text-align:center;margin-top:44px}
-.reviews-more{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:15px 40px;border-radius:6px;transition:all .3s;font-weight:500}
-.reviews-more:hover{background:var(--gold);color:#fff}
-
-/* -- E-COMMERCE -- */
-.shop-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.shop-link{display:flex;align-items:center;gap:10px;padding:16px 28px;border:1px solid var(--border2);text-decoration:none;color:var(--primary);font-size:.92rem;font-weight:500;transition:all .3s;min-width:180px;justify-content:center;border-radius:6px}
-.shop-link:hover{border-color:var(--bc,var(--gold));background:rgba(160,120,74,.05);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
-.shop-link svg{width:22px;height:22px;fill:var(--bc,var(--gold));flex-shrink:0}
-.shop-link span{letter-spacing:.05em}
-
-/* -- CONTACT -- */
-.contact{padding:45px 60px 40px;text-align:center;background:var(--bg2);border-top:1px solid var(--border)}
-.contact-inner{max-width:900px;margin:0 auto}
-.contact-top{display:flex;justify-content:center;align-items:flex-start;gap:60px;flex-wrap:wrap;margin-bottom:40px}
-.contact-block{text-align:center}
-.contact-block h4{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:1.1rem;margin-bottom:8px;color:var(--primary)}
-.contact-block a{color:var(--gold);text-decoration:none;font-size:.95rem;transition:color .3s}
-.contact-block a:hover{color:var(--primary)}
-.contact-block p{color:var(--neutral);font-size:.82rem;line-height:1.7}
-.contact-addr{font-size:.8rem!important;color:var(--dim)!important;margin-top:4px}
-
-/* -- LINE QR -- */
-.line-qr-row{display:flex;align-items:center;justify-content:center;gap:30px;margin:30px 0;flex-wrap:wrap}
-.line-qr-img{width:140px;height:140px;border-radius:10px;border:2px solid var(--border);background:#fff;padding:6px;transition:all .3s}
-.line-qr-img:hover{border-color:var(--gold-light);box-shadow:0 6px 20px rgba(160,120,74,.1)}
-.line-btn{display:inline-flex;align-items:center;gap:10px;background:#06C755;color:#fff;padding:14px 28px;border-radius:8px;font-size:.92rem;font-weight:500;text-decoration:none;transition:all .3s}
-.line-btn:hover{background:#05b34d;transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,199,85,.25)}
-.line-btn svg{width:22px;height:22px;fill:#fff}
-
-/* -- SOCIAL -- */
-.social-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-.social-chip{display:flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid var(--border);text-decoration:none;color:var(--primary);font-size:.85rem;transition:all .3s;border-radius:20px;font-weight:500}
-.social-chip:hover{border-color:var(--gold);background:rgba(184,134,11,.08);color:var(--gold)}
-.social-chip svg{width:18px;height:18px;fill:var(--gold);flex-shrink:0}
-
-/* -- FOOTER -- */
-footer{background:var(--primary);border-top:1px solid var(--border);padding:40px 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-.foot-brand{font-family:'Cormorant Garamond','Noto Serif Thai',serif;font-size:1.3rem;color:var(--gold-light);font-style:italic}
-.foot-copy{font-size:.7rem;color:rgba(255,255,255,.35);letter-spacing:.12em}
-.foot-links{display:flex;gap:24px}
-.foot-links a{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s}
-.foot-links a:hover{color:var(--gold-light)}
-
-/* -- RESPONSIVE -- */
-@media(max-width:1024px){
-  .product-block{grid-template-columns:1fr 1fr;gap:50px;padding:60px 40px}
-  .scent-grid{grid-template-columns:1fr}
-  .reviews-grid{grid-template-columns:repeat(4,1fr)}
-  .ecommerce{padding:80px 40px}
-  nav{padding:0 36px}
-  .hero{padding:110px 40px 70px;min-height:auto}
-  .contact-top{gap:40px}
-  #admin-btn svg{width:12px;height:12px}
-}
-@media(max-width:768px){
-  nav{padding:0 16px;height:60px}
-  .nav-mark{font-size:1.4rem}
-  .nav-mark span{font-size:.45rem;letter-spacing:.2em}
-  .nav-toggle{display:flex}
-  .lang-m{display:inline-flex;margin-left:auto;margin-right:10px}
-  .nav-links{position:fixed;top:60px;left:0;right:0;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-direction:column;align-items:flex-start;gap:0;padding:6px 22px 16px;border-bottom:1px solid var(--border);box-shadow:0 14px 30px rgba(0,0,0,.1);display:none}
-  .nav-links.open{display:flex}
-  .nav-links a{font-size:.92rem;letter-spacing:.1em;padding:14px 2px;width:100%;border-bottom:1px solid var(--border)}
-  .nav-exp{display:none}
-  #lang-toggle{font-size:.92rem!important;letter-spacing:.1em!important;padding:14px 2px!important;text-align:left;width:100%;opacity:1}
-  #admin-btn{opacity:.7;padding:12px 2px;width:100%}
-  #admin-btn svg{width:14px;height:14px;fill:#B8860B!important}
-  .hero{padding:100px 20px 60px;min-height:auto}
-  .hero-title{font-size:clamp(2.2rem,8vw,3.5rem)}
-  .hero-eyebrow{font-size:.65rem;letter-spacing:.35em}
-  .hero-desc{font-size:1rem;line-height:1.8}
-  .hero-cta{padding:16px 32px;font-size:.72rem}
-  .sec-header{padding:70px 20px 40px}
-  .sec-title{font-size:clamp(1.8rem,6vw,2.8rem)}
-  .sec-desc{font-size:.95rem}
-  .divider{padding:16px 20px}
-  .product-block{padding:36px 20px;gap:36px;grid-template-columns:1fr}
-  .prod-name{font-size:clamp(1.6rem,5vw,2.4rem)}
-  .prod-sub{font-size:1.1rem}
-  .prod-desc{font-size:1rem}
-  .prod-features{grid-template-columns:1fr}
-  .sofa-gallery{grid-template-columns:repeat(2,1fr)}
-  .prod-feat{padding:16px 18px}
-  .carousel-arrow{width:36px;height:36px}
-  .brand-strip{padding:60px 20px}
-  .brand-quote{font-size:clamp(1.2rem,4vw,1.8rem)}
-  .reviews{padding:60px 20px}
-  .reviews-grid{grid-template-columns:repeat(3,1fr);gap:12px}
-  .ecommerce{padding:60px 20px}
-  .contact{padding:50px 20px}
-  .contact-top{flex-direction:column;align-items:center;gap:24px}
-  .line-qr-row{flex-direction:column;gap:16px}
-  .social-row{gap:8px}
-  .social-chip{font-size:.75rem;padding:8px 14px}
-  footer{padding:30px 20px;flex-direction:column;text-align:center;gap:14px}
-  .foot-links{flex-wrap:wrap;justify-content:center;gap:16px}
-}
-@media(max-width:390px){
-  .hero-title{font-size:1.8rem;line-height:1.2}
-  .hero-desc{font-size:.85rem;padding:0 8px}
-  .hero-cta{padding:14px 24px;font-size:.7rem;width:100%;justify-content:center}
-  .prod-name{font-size:1.5rem}
-  .prod-desc{font-size:.96rem}
-  .prod-feat{padding:14px 16px}
-  .prod-feat strong{font-size:1rem}
-  .prod-feat span{font-size:.86rem}
-  .reviews-grid{grid-template-columns:repeat(2,1fr);gap:8px}
-  .social-row{gap:6px}
-  .social-chip{min-width:auto;padding:7px 11px;font-size:.7rem}
-  .social-chip svg{width:14px;height:14px}
-  .nav-mark{font-size:1.2rem}
-  .nav-mark span{font-size:.4rem}
-  .line-btn{padding:12px 24px;font-size:.85rem}
-  .line-qr-img{width:120px;height:120px}
-  .contact-block h4{font-size:1rem}
-  .contact-addr{font-size:.78rem!important}
-  .sec-title{font-size:1.6rem}
-}
-</style>
+</script>
 </head>
-<body>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
-    <div class="nav-mark">BLOOK<span>THE CLASS OF CALM</span></div>
-  </a>
-  <button class="lang-m" type="button" aria-label="เปลี่ยนภาษา" onclick="document.getElementById('lang-toggle').click()"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.93 6h-2.95a15.7 15.7 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4c.83 1.2 1.48 2.53 1.91 4h-3.82c.43-1.47 1.08-2.8 1.91-4zM4.26 14a7.96 7.96 0 010-4h3.38a16.6 16.6 0 000 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 014.33-3.56A15.7 15.7 0 008.02 8zM12 20c-.83-1.2-1.48-2.53-1.91-4h3.82A13.6 13.6 0 0112 20zm2.34-6H9.66a14.7 14.7 0 010-4h4.68a14.7 14.7 0 010 4zm.27 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.6 16.6 0 000-4h3.38a7.96 7.96 0 010 4h-3.38z"/></svg><span class="lm-txt">EN</span></button>
-  <button class="nav-toggle" id="nav-toggle" aria-label="เมนู" onclick="this.classList.toggle('open');document.getElementById('nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
-  <div class="nav-links" id="nav-links">
-    <a href="#products" data-th="สินค้า" data-en="Products">สินค้า</a>
-    <a href="gallery.html" data-th="แกลเลอรี" data-en="Gallery">แกลเลอรี</a>
-    <a href="journal.html" data-th="บทความ" data-en="Journal">บทความ</a>
-    <a href="reviews.html" data-th="รีวิว" data-en="Reviews">รีวิว</a>
-    <a href="#contact" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
-    <a href="catalog.html" data-th="แคตตาล็อก" data-en="Catalog">แคตตาล็อก</a>
-    <button id="lang-toggle" style="background:none;border:none;color:var(--gold);font-size:.8rem;letter-spacing:.15em;cursor:pointer;font-family:inherit;padding:0;opacity:.7;transition:opacity .3s" title="Toggle Language">EN</button>
-    <a id="admin-btn" href="admin.html" style="text-decoration:none;opacity:.5;transition:opacity .3s;display:inline-flex;align-items:center;justify-content:center" title="BKTAX Admin">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#B8860B" style="display:block"><path d="M12 2L2 12l10 10 10-10z"/></svg>
-    </a>
+<body data-picker="off" data-choices="[1,1,0,1]" data-film="all">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="angle" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+ <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 1 1 8 0v3"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h14"/></symbol>
+</svg>
+<header>
+ <nav class="left">
+  <button class="small-menu" id="menuToggle" aria-label="เมนู" aria-controls="sub" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  <button class="desktop" id="productsToggle" aria-controls="sub" aria-expanded="false"><span data-t="products"></span><svg class="tiny"><use href="#angle"/></svg></button>
+  <a class="desktop" href="#scents" data-t="choose"></a>
+  <button class="desktop" data-product="gift" data-t="gifts"></button>
+  <a class="desktop quick-rv" data-t="shortRv" href="#voices"></a>
+ </nav>
+ <a class="brand" href="#top" aria-label="BLOOK Living">BLOOK<small>LIVING</small></a>
+ <nav class="right">
+  <button id="language" aria-label="Switch language"><span>TH</span><i></i><span>EN</span></button>
+  <button class="icon" id="searchOpen" aria-label="ค้นหาสินค้า"><svg><use href="#glass"/></svg></button>
+  <button class="shop" aria-label="ช่องทางสั่งซื้อ"><svg><use href="#bag"/></svg><span data-t="shop"></span></button>
+ </nav>
+ <div id="sub" hidden></div>
+</header>
+<main id="top">
+ <section id="stage" class="stage s0" aria-label="BLOOK Living">
+  <div class="scene motion-scene">
+   <picture><source media="(max-aspect-ratio: 9/8)" srcset="media/portrait.webp"><img src="media/nocturne.webp" alt="ก้านหอม BLOOK กับแสงเทียน" data-en="BLOOK diffuser in candlelight" fetchpriority="high"></picture>
+   <video id="heroFilm" muted loop playsinline preload="none" aria-hidden="true"></video>
   </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow" data-th="THE CLASS OF CALM" data-en="THE CLASS OF CALM">THE CLASS OF CALM</p>
-    <h1 class="hero-title" data-th="พื้นที่แห่ง<br><em>การพักผ่อน</em>อย่างมีรสนิยม" data-en="A Sanctuary of<br><em>Refined Calm</em>">พื้นที่แห่ง<br><em>การพักผ่อน</em>อย่างมีรสนิยม</h1>
-    <p class="hero-desc" data-th="BLOOK LIVING สร้างสรรค์ผลิตภัณฑ์เพื่อชีวิตที่ผ่อนคลายและหรูหรา ตั้งแต่หมอนเพื่อสุขภาพ โซฟา TOGO น้ำหอมบ้าน ไปจนถึงเซ็ทของขวัญ ทุกชิ้นออกแบบเพื่อนำความสงบและความหรูหราเข้าสู่ทุกมุมพักผ่อนของคุณ" data-en="BLOOK LIVING crafts products for a relaxed and luxurious life — from ergonomic pillows and TOGO sofas to home fragrances and gift sets. Every piece is designed to bring serenity and elegance into every corner of your retreat.">BLOOK LIVING สร้างสรรค์ผลิตภัณฑ์เพื่อชีวิตที่ผ่อนคลายและหรูหรา ตั้งแต่หมอนเพื่อสุขภาพ โซฟา TOGO น้ำหอมบ้าน ไปจนถึงเซ็ทของขวัญ ทุกชิ้นออกแบบเพื่อนำความสงบและความหรูหราเข้าสู่ทุกมุมพักผ่อนของคุณ</p>
-    <div class="hero-social">
-      <a href="https://www.tiktok.com/@blookliving" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
-      <a href="https://www.facebook.com/profile.php?id=61578744795967" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook BLOOK</a>
-      <a href="https://www.facebook.com/profile.php?id=61587451205315" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook Pillow</a>
-      <a href="https://www.instagram.com/blook.living?igsh=ZTF6eTQ2OWIweGNm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>Instagram</a>
-      <a href="https://www.lemon8-app.com/@blookliving?language=th&region=th" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5c0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 2a5 5 0 0 0-5 5c0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>Lemon8</a>
-    </div>
-    <a href="#products" class="hero-cta">
-      <span data-th="เลื่อนชมความหรูหรา" data-en="Explore Our Collection">เลื่อนชมความหรูหรา</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-    <div class="hero-scroll">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
+  <div class="headline">
+    <div id="chapter" class="micro">Home Fragrance</div>
+    <h1 id="heroTitle">The Class <br><em>of Calm</em></h1>
+    <p id="heroLine" data-t="aromaLine"></p>
+    <div class="actions">
+     <button id="go" class="solid light"><span data-t="aromaLink"></span><svg><use href="#arrow"/></svg></button>
     </div>
   </div>
+  <div class="hero-nav"><a href="#argo" class="down" aria-label="ดูคอลเลกชัน"><span>SCROLL</span><i></i></a></div>
+ </section>
+ <section id="argo" class="feature morning" aria-labelledby="pillowTitle">
+  <div class="landscape"><img class="gift-view" src="media/life-12.webp" alt="กล่องหมอน Argo สีขาวทองริมหน้าต่าง" data-en="White and gold BLOOK Argo box by the window" loading="lazy"><img class="pillow-view" alt="หมอน Argo" loading="lazy"></div>
+  <div class="feature-copy">
+    <div class="micro">The bedroom</div>
+    <h2 id="pillowTitle">Argo <em>Pillow</em></h2>
+    <p data-t="pillowLine"></p>
+    <button class="solid" data-product="pillow"><span data-t="pillowLink"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+ </section>
+ <section id="togo" class="feature evening" aria-labelledby="sofaTitle">
+  <div class="landscape"><img src="media/lounge.webp" alt="โซฟา TOGO สองสีในห้องนั่งเล่น" data-en="Two TOGO sofas in a sunlit living room" loading="lazy"></div>
+  <div class="feature-copy">
+    <div class="micro">TOGO Sofa</div>
+    <h2 id="sofaTitle">A Quiet <em>Corner</em></h2>
+    <p data-t="sofaLine"></p>
+    <button class="solid light" data-product="sofa"><span data-t="sofaLink"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+ </section>
+ <section id="collection" class="range">
+  <div class="heading"><h2>Our Collection</h2><a class="under" href="catalog.html"><span data-t="catalog"></span><svg><use href="#out"/></svg></a></div>
+  <div id="lineup"></div>
+ </section>
+ <section id="scents">
+  <div class="film-frame">
+    <video id="cut" preload="none" poster="media/film.webp" muted loop playsinline src="media/scent.mp4"></video>
+  </div>
+  <div class="finder">
+    <div class="micro">BLOOK · HOME FRAGRANCE</div>
+    <h2>Find your <em>scent</em></h2>
+    <p data-t="pick"></p>
+    <div id="profiles"></div>
+    <div id="sizes"></div>
+    <button class="solid" id="selected"><span></span><svg><use href="#arrow"/></svg></button>
+  </div>
+ </section>
+ <section id="voices">
+ <div class="heading"><div><div class="micro">BLOOK LIVING · REVIEWS</div><h2>รีวิวจาก<em>ลูกค้าจริง</em></h2></div>
+ <a class="under" href="reviews.html"><span data-t="seeReviews"></span><svg><use href="#out"/></svg></a></div>
+ <div class="stories">
+<button class="story" type="button" aria-haspopup="dialog" data-source="Shopee">
+ <span class="photo-square"><img style="width:361.44578313253015%;height:410.24096385542174%;left:-19.27710843373494%;top:-155.42168674698794%" alt="" loading="lazy" src="assets/reviews/shopee/shopee-2.webp"></span>
+ <span class="excerpt"><span class="score" role="img">★★★★★</span><q class="th-quote" lang="th">กลิ่นกระจายทั่วเลย หอมมาก บรรยากาศพิเศษขึ้นมาทันที</q><q class="en-quote" lang="en" hidden>The fragrance fills the space. It smells lovely and instantly makes the room feel special.</q>
+ <span class="credit"><span class="product-name" data-t="reeds">ก้านหอม</span> · <time>23.03.2026</time> · <span class="source">Shopee</span></span>
+ <span class="expand-link"><span class="zoom"></span><svg><use href="#plus"/></svg></span></span>
+</button>
+<button class="story" type="button" aria-haspopup="dialog" data-source="Shopee">
+ <span class="photo-square"><img style="width:354.97237569060775%;height:351.9337016574585%;left:-127.62430939226519%;top:-145.02762430939228%" alt="" loading="lazy" src="assets/reviews/shopee/shopee-1.webp"></span>
+ <span class="excerpt"><span class="score" role="img">★★★★★</span><q class="th-quote" lang="th">กล่องของเขาสวยมากๆ ตัวหนังสือทองเล่นกับแสง</q><q class="en-quote" lang="en" hidden>The box is beautiful. The gold lettering catches the light.</q>
+ <span class="credit"><span class="product-name" data-t="reeds">ก้านหอม</span> · <time>31.03.2026</time> · <span class="source">Shopee</span></span>
+ <span class="expand-link"><span class="zoom"></span><svg><use href="#plus"/></svg></span></span>
+</button>
+<button class="story" type="button" aria-haspopup="dialog" data-source="Facebook">
+ <span class="photo-square"><img style="width:356.9620253164557%;height:458.86075949367086%;left:-128.1645569620253%;top:-135.126582278481%" alt="" loading="lazy" src="assets/reviews/facebook/facebook-1.webp"></span>
+ <span class="excerpt"><span class="score" role="img">★★★★★</span><q class="th-quote" lang="th">นั่งสบายมากกกก มันพิงแบบไม่ยวบลงไป</q><q class="en-quote" lang="en" hidden>So comfortable to sit in. It supports my back without sinking in.</q>
+ <span class="credit"><span class="product-name">TOGO Sofa</span> · <time>04.03.2026</time> · <span class="source">Facebook</span></span>
+ <span class="expand-link"><span class="zoom"></span><svg><use href="#plus"/></svg></span></span>
+</button>
+<button class="story" type="button" aria-haspopup="dialog" data-source="TikTok">
+ <span class="photo-square"><img style="width:360.1973684210526%;height:349.67105263157896%;left:-18.092105263157894%;top:-136.51315789473685%" alt="" loading="lazy" src="assets/reviews/tiktok/tiktok-1.webp"></span>
+ <span class="excerpt"><span class="score" role="img">★★★★★</span><q class="th-quote" lang="th">วัสดุที่ใช้เกรดดี ไม่ยวบเลย</q><q class="en-quote" lang="en" hidden>The materials feel high quality and the pillow holds its shape.</q>
+ <span class="credit"><span class="product-name">Argo Pillow</span> · <time>27.03.2026</time> · <span class="source">TikTok</span></span>
+ <span class="expand-link"><span class="zoom"></span><svg><use href="#plus"/></svg></span></span>
+</button>
+<button class="story" type="button" aria-haspopup="dialog" data-source="TikTok">
+ <span class="photo-square"><img style="width:368.09815950920245%;height:459.5092024539877%;left:-124.53987730061348%;top:-125.76687116564418%" alt="" loading="lazy" src="assets/reviews/tiktok/tiktok-3.webp"></span>
+ <span class="excerpt"><span class="score" role="img">★★★★★</span><q class="th-quote" lang="th">ไม่ยวบ และไม่แข็ง ใส่ใจการออกแบบมาดีมากๆๆ</q><q class="en-quote" lang="en" hidden>It’s supportive without being hard. A lot of thought went into the design.</q>
+ <span class="credit"><span class="product-name">Argo Pillow</span> · <time>23.03.2026</time> · <span class="source">TikTok</span></span>
+ <span class="expand-link"><span class="zoom"></span><svg><use href="#plus"/></svg></span></span>
+</button>
+<button class="story" type="button" aria-haspopup="dialog" data-source="TikTok">
+ <span class="photo-square"><img style="width:368.09815950920245%;height:346.62576687116564%;left:-246.01226993865032%;top:-132.51533742331287%" alt="" loading="lazy" src="assets/reviews/tiktok/tiktok-2.webp"></span>
+ <span class="excerpt"><span class="score" role="img">★★★★★</span><q class="th-quote" lang="th">รองรับต้นคอ นอนสนิทมากๆ</q><q class="en-quote" lang="en" hidden>It supports my neck and I sleep soundly.</q>
+ <span class="credit"><span class="product-name">Argo Pillow</span> · <time>24.03.2026</time> · <span class="source">TikTok</span></span>
+ <span class="expand-link"><span class="zoom"></span><svg><use href="#plus"/></svg></span></span>
+</button></div>
 </section>
-
-<!-- PRODUCTS -->
-<section id="products">
-  <div class="sec-header">
-    <p class="sec-eyebrow" data-th="คอลเลกชันของเรา" data-en="OUR COLLECTION">คอลเลกชันของเรา</p>
-    <h2 class="sec-title" data-th="สร้างสรรค์เพื่อ<em>ความสงบ</em>" data-en="Crafted for <em>Serenity</em>">สร้างสรรค์เพื่อ<em>ความสงบ</em></h2>
-    <p class="sec-desc" data-th="5 ผลิตภัณฑ์ระดับพรีเมียม ออกแบบเพื่อยกระดับพื้นที่ของคุณด้วยความสง่างามและความสะดวกสบายเหนือกาลเวลา" data-en="5 premium products designed to elevate your space with timeless elegance and comfort">5 ผลิตภัณฑ์ระดับพรีเมียม ออกแบบเพื่อยกระดับพื้นที่ของคุณด้วยความสง่างามและความสะดวกสบายเหนือกาลเวลา</p>
-    <a href="gallery.html" class="gallery-btn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-      <span data-th="ดูแกลเลอรีทั้งหมด" data-en="View Full Gallery">ดูแกลเลอรีทั้งหมด</span>
-    </a>
-  </div>
-
-  <div class="product-section">
-
-    <!-- PRODUCT 1: Reed Diffuser 250ml -->
-    <div class="divider"><div class="div-line"></div><div class="div-diamond"></div><div class="div-line"></div></div>
-    <div class="product-block" data-product="0">
-      <div class="product-visual">
-        <div class="product-carousel" data-carousel="0">
-          <img src="assets/diffuser_250/1.png" alt="ก้านหอมปรับอากาศ 250ml" class="active">
-          <img src="assets/diffuser_250/2.png" alt="ก้านหอมปรับอากาศ 250ml">
-          <img src="assets/diffuser_250/3.png" alt="ก้านหอมปรับอากาศ 250ml">
-          <img src="assets/diffuser_250/4.png" alt="ก้านหอมปรับอากาศ 250ml">
-          <img src="assets/diffuser_250/5.png" alt="ก้านหอมปรับอากาศ 250ml">
-          <img src="assets/diffuser_250/6.png" alt="ก้านหอมปรับอากาศ 250ml">
-          <img src="assets/diffuser_250/7.png" alt="ก้านหอมปรับอากาศ 250ml">
-          <img src="assets/diffuser_250/8.png" alt="ก้านหอมปรับอากาศ 250ml">
-        </div>
-        <div class="carousel-controls">
-          <div class="carousel-dots" data-dots="0"></div>
-          <div class="carousel-arrows">
-            <button class="carousel-arrow" data-prev="0">&#8249;</button>
-            <button class="carousel-arrow" data-next="0">&#8250;</button>
-          </div>
-        </div>
-      </div>
-      <div class="product-info">
-        <p class="prod-eyebrow">Reed Diffuser · 250 ML</p>
-        <h3 class="prod-name">Luxury Hotel Collection</h3>
-        <p class="prod-sub" data-th="ขวด Amber สุดเอกลักษณ์" data-en="Signature Amber Bottle">ขวด Amber สุดเอกลักษณ์</p>
-        <p class="prod-desc" data-th="ก้านหอมปรับอากาศสไตล์อะโพเทคารี ระดับพรีเมียม ได้แรงบันดาลใจจากโรงแรมหรูชั้นนำระดับโลก กลิ่นหอมยาวนาน ไม่ระคายเคือง ดีไซน์สุดหรูเพื่อพื้นที่ที่ต้องการความสงบอีกระดับ" data-en="Premium apothecary-style reed diffuser inspired by world-class luxury hotels. Long-lasting, gentle fragrance with a refined design for spaces that demand serenity.">ก้านหอมปรับอากาศสไตล์อะโพเทคารี ระดับพรีเมียม ได้แรงบันดาลใจจากโรงแรมหรูชั้นนำระดับโลก กลิ่นหอมยาวนาน ไม่ระคายเคือง ดีไซน์สุดหรูเพื่อพื้นที่ที่ต้องการความสงบอีกระดับ</p>
-        <div class="prod-features">
-          <div class="prod-feat"><strong data-th="ไม่ระคายเคือง" data-en="Hypoallergenic">ไม่ระคายเคือง</strong><span data-th="สูตรปลอดภัย ผ่านการรับรอง" data-en="Safe & certified formula">สูตรปลอดภัย ผ่านการรับรอง</span></div>
-          <div class="prod-feat"><strong data-th="4–5 เดือน" data-en="4–5 Months">4–5 เดือน</strong><span data-th="กลิ่นหอมยาวนาน" data-en="Long-lasting fragrance">กลิ่นหอมยาวนาน</span></div>
-          <div class="prod-feat"><strong>40–50 ㎡</strong><span data-th="ครอบคลุมพื้นที่ห้อง" data-en="Room coverage">ครอบคลุมพื้นที่ห้อง</span></div>
-          <div class="prod-feat"><strong data-th="4 กลิ่น" data-en="4 Scents">4 กลิ่น</strong><span data-th="คัดสรรระดับโรงแรม" data-en="Hotel-grade selection">คัดสรรระดับโรงแรม</span></div>
-        </div>
-        <div class="scent-section">
-          <p class="scent-label" data-th="กลิ่นให้เลือก" data-en="Available Scents">กลิ่นให้เลือก</p>
-          <div class="scent-grid">
-            <div class="scent-card"><div class="scent-name">Marriott</div><div class="scent-notes"><strong>Top:</strong> Bergamot · Lime · Mandarin<br><strong>Mid:</strong> Lavender · Geranium · Jasmine<br><strong>Base:</strong> Rose · Musk</div></div>
-            <div class="scent-card"><div class="scent-name">Sheraton</div><div class="scent-notes"><strong>Top:</strong> Bergamot · Orange<br><strong>Mid:</strong> Rose · Jasmine · Peony<br><strong>Base:</strong> Ylang · Amber · Oakmoss</div></div>
-            <div class="scent-card"><div class="scent-name">Four Seasons</div><div class="scent-notes"><strong>Top:</strong> Citrus · Bergamot · Lemon<br><strong>Mid:</strong> Jasmine · Floral · Herbal<br><strong>Base:</strong> Driftwood · Musk · Amber</div></div>
-            <div class="scent-card"><div class="scent-name">Shangri-La</div><div class="scent-notes"><strong>Top:</strong> Green Tea · White Peach<br><strong>Mid:</strong> Lily · Muguet · Violet<br><strong>Base:</strong> White Musk · Sandalwood</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PRODUCT 2: Reed Diffuser 50ml -->
-    <div class="divider"><div class="div-line"></div><div class="div-diamond"></div><div class="div-line"></div></div>
-    <div class="product-block alt" data-product="1">
-      <div class="product-visual">
-        <div class="product-carousel" data-carousel="1">
-          <img src="assets/diffuser_50/1.png" alt="ก้านหอมปรับอากาศ 50ml" class="active">
-          <img src="assets/diffuser_50/2.png" alt="ก้านหอมปรับอากาศ 50ml">
-          <img src="assets/diffuser_50/3.png" alt="ก้านหอมปรับอากาศ 50ml">
-          <img src="assets/diffuser_50/4.png" alt="ก้านหอมปรับอากาศ 50ml">
-          <img src="assets/diffuser_50/5.png" alt="ก้านหอมปรับอากาศ 50ml">
-          <img src="assets/diffuser_50/6.png" alt="ก้านหอมปรับอากาศ 50ml">
-          <img src="assets/diffuser_50/7.png" alt="ก้านหอมปรับอากาศ 50ml">
-        </div>
-        <div class="carousel-controls">
-          <div class="carousel-dots" data-dots="1"></div>
-          <div class="carousel-arrows">
-            <button class="carousel-arrow" data-prev="1">&#8249;</button>
-            <button class="carousel-arrow" data-next="1">&#8250;</button>
-          </div>
-        </div>
-      </div>
-      <div class="product-info">
-        <p class="prod-eyebrow">Reed Diffuser · 50 ML</p>
-        <h3 class="prod-name">Pocket Hotel Collection</h3>
-        <p class="prod-sub" data-th="4 กลิ่นโรงแรมหรู" data-en="4 Luxury Hotel Scents">4 กลิ่นโรงแรมหรู</p>
-        <p class="prod-desc" data-th="สูตรระดับโรงแรมเดียวกัน ในขวดแมตต์แบล็คขนาดกะทัดรัด เหมาะสำหรับโต๊ะทำงาน ห้องนอน และพื้นที่ส่วนตัว สร้างสรรค์ความสงบไปทุกที่" data-en="Same hotel-grade formula in a compact matte black bottle. Perfect for desks, bedrooms, and personal spaces — bringing serenity wherever you go.">สูตรระดับโรงแรมเดียวกัน ในขวดแมตต์แบล็คขนาดกะทัดรัด เหมาะสำหรับโต๊ะทำงาน ห้องนอน และพื้นที่ส่วนตัว สร้างสรรค์ความสงบไปทุกที่</p>
-        <div class="prod-features">
-          <div class="prod-feat"><strong data-th="4 กลิ่น" data-en="4 Scents">4 กลิ่น</strong><span data-th="คัดสรรระดับโรงแรม" data-en="Hotel-grade selection">คัดสรรระดับโรงแรม</span></div>
-          <div class="prod-feat"><strong data-th="4–5 สัปดาห์" data-en="4–5 Weeks">4–5 สัปดาห์</strong><span data-th="กลิ่นหอมยาวนาน" data-en="Long-lasting fragrance">กลิ่นหอมยาวนาน</span></div>
-          <div class="prod-feat"><strong>20–30 ㎡</strong><span data-th="ครอบคลุมพื้นที่" data-en="Coverage area">ครอบคลุมพื้นที่</span></div>
-          <div class="prod-feat"><strong data-th="พกพาสะดวก" data-en="Portable">พกพาสะดวก</strong><span data-th="เหมาะสำหรับเดินทาง/ทดลองใช้" data-en="Travel-friendly / Trial size">เหมาะสำหรับเดินทาง/ทดลองใช้</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PRODUCT 3: Gift Set -->
-    <div class="divider"><div class="div-line"></div><div class="div-diamond"></div><div class="div-line"></div></div>
-    <div class="product-block" data-product="2">
-      <div class="product-visual">
-        <div class="product-carousel" data-carousel="2">
-          <img src="assets/diffuser_gift/1.png" alt="เซ็ทของขวัญ" class="active">
-          <img src="assets/diffuser_gift/2.png" alt="เซ็ทของขวัญ">
-          <img src="assets/diffuser_gift/3.png" alt="เซ็ทของขวัญ">
-          <img src="assets/diffuser_gift/4.png" alt="เซ็ทของขวัญ">
-          <img src="assets/diffuser_gift/5.png" alt="เซ็ทของขวัญ">
-          <img src="assets/diffuser_gift/6.png" alt="เซ็ทของขวัญ">
-          <img src="assets/diffuser_gift/7.png" alt="เซ็ทของขวัญ">
-          <img src="assets/diffuser_gift/8.png" alt="เซ็ทของขวัญ">
-        </div>
-        <div class="carousel-controls">
-          <div class="carousel-dots" data-dots="2"></div>
-          <div class="carousel-arrows">
-            <button class="carousel-arrow" data-prev="2">&#8249;</button>
-            <button class="carousel-arrow" data-next="2">&#8250;</button>
-          </div>
-        </div>
-      </div>
-      <div class="product-info">
-        <p class="prod-eyebrow">Gift Set · Premium</p>
-        <h3 class="prod-name">The Gift Set</h3>
-        <p class="prod-sub" data-th="เซ็ทของขวัญน้ำหอมปรับอากาศ" data-en="Premium Fragrance Gift Set">เซ็ทของขวัญน้ำหอมปรับอากาศ</p>
-        <p class="prod-desc" data-th="2 ขวดขนาด 50 มล. ในแบบแมตต์แบล็คสุดเท่ เลือกกลิ่นได้ตามใจ นำเสนอในกล่องของขวัญแม่เหล็กสุดหรู พร้อมมอบความสงบเป็นของขวัญที่สมบูรณ์แบบ" data-en="Two 50ml matte black bottles. Mix and match your favorite scents, presented in a luxurious magnetic gift box — the perfect way to gift serenity.">2 ขวดขนาด 50 มล. ในแบบแมตต์แบล็คสุดเท่ เลือกกลิ่นได้ตามใจ นำเสนอในกล่องของขวัญแม่เหล็กสุดหรู พร้อมมอบความสงบเป็นของขวัญที่สมบูรณ์แบบ</p>
-        <div class="prod-features">
-          <div class="prod-feat"><strong data-th="2 ขวด" data-en="2 Bottles">2 ขวด</strong><span data-th="50 มล. x 2" data-en="50ml x 2">50 มล. x 2</span></div>
-          <div class="prod-feat"><strong data-th="คละกลิ่นได้" data-en="Mix & Match">คละกลิ่นได้</strong><span data-th="เลือกตามใจชอบ" data-en="Pick your favorites">เลือกตามใจชอบ</span></div>
-          <div class="prod-feat"><strong data-th="กล่องแม่เหล็ก" data-en="Magnetic Box">กล่องแม่เหล็ก</strong><span data-th="แพ็คเกจพรีเมียม" data-en="Premium packaging">แพ็คเกจพรีเมียม</span></div>
-          <div class="prod-feat"><strong data-th="พร้อมมอบ" data-en="Gift-Ready">พร้อมมอบ</strong><span data-th="สำหรับเป็นของขวัญสุดพิเศษ" data-en="For a truly special gift">สำหรับเป็นของขวัญสุดพิเศษ</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PRODUCT 4: Pillow -->
-    <div class="divider"><div class="div-line"></div><div class="div-diamond"></div><div class="div-line"></div></div>
-    <div class="product-block alt" data-product="3">
-      <div class="product-visual">
-        <div class="product-carousel" data-carousel="3">
-          <img src="assets/Pillow/1.jpg" alt="BLOOK Argo Pillow" class="active">
-          <img src="assets/Pillow/2.jpg" alt="BLOOK Argo Pillow">
-          <img src="assets/Pillow/3.jpg" alt="BLOOK Argo Pillow">
-          <img src="assets/Pillow/4.jpg" alt="BLOOK Argo Pillow">
-          <img src="assets/Pillow/5.jpg" alt="BLOOK Argo Pillow">
-        </div>
-        <div class="carousel-controls">
-          <div class="carousel-dots" data-dots="3"></div>
-          <div class="carousel-arrows">
-            <button class="carousel-arrow" data-prev="3">&#8249;</button>
-            <button class="carousel-arrow" data-next="3">&#8250;</button>
-          </div>
-        </div>
-      </div>
-      <div class="product-info">
-        <p class="prod-eyebrow">Pillow · Ergonomic</p>
-        <h3 class="prod-name">BLOOK Argo Pillow</h3>
-        <p class="prod-sub" data-th="หมอนเพื่อสุขภาพ ออกแบบตามหลักสรีรศาสตร์" data-en="Ergonomic Health Pillow">หมอนเพื่อสุขภาพ ออกแบบตามหลักสรีรศาสตร์</p>
-        <p class="prod-desc" data-th="BLOOK Argo Pillow หมอนพรีเมียมที่ออกแบบมาเพื่อรองรับสรีระศีรษะและคออย่างสมบูรณ์แบบ ด้วยวัสดุคุณภาพสูงและดีไซน์ที่ผ่านการคิดมาอย่างพิถีพิถัน มอบการนอนหลับที่ผ่อนคลายและความสงบของ BLOOK สู่ทุกค่ำคืน" data-en="BLOOK Argo Pillow — a premium ergonomic pillow designed to perfectly support your head and neck. Crafted with high-quality materials and thoughtful design for restful sleep and BLOOK calm every night.">BLOOK Argo Pillow หมอนพรีเมียมที่ออกแบบมาเพื่อรองรับสรีระศีรษะและคออย่างสมบูรณ์แบบ ด้วยวัสดุคุณภาพสูงและดีไซน์ที่ผ่านการคิดมาอย่างพิถีพิถัน มอบการนอนหลับที่ผ่อนคลายและความสงบของ BLOOK สู่ทุกค่ำคืน</p>
-        <div class="prod-features">
-          <div class="prod-feat"><strong data-th="ผ้าพรีเมียม" data-en="Premium Fabric">ผ้าพรีเมียม</strong><span data-th="นุ่ม ระบายอากาศดี" data-en="Soft & breathable">นุ่ม ระบายอากาศดี</span></div>
-          <div class="prod-feat"><strong data-th="ออกแบบตามสรีระ" data-en="Ergonomic Design">ออกแบบตามสรีระ</strong><span data-th="รองรับสมบูรณ์ นอนหลับสบายตลอดคืน" data-en="Full support, restful sleep all night">รองรับสมบูรณ์ นอนหลับสบายตลอดคืน</span></div>
-          <div class="prod-feat"><strong data-th="รับประกันโครงสร้าง" data-en="Structure Warranty">รับประกันโครงสร้าง</strong><span data-th="หมอน 1 ปี" data-en="1-year pillow warranty">หมอน 1 ปี</span></div>
-          <div class="prod-feat"><strong data-th="พร้อมกล่องพรีเมี่ยม" data-en="Premium Box">พร้อมกล่องพรีเมี่ยม</strong><span data-th="สำหรับมอบเป็นของขวัญเพื่อสุขภาพ" data-en="A wellness gift to remember">สำหรับมอบเป็นของขวัญเพื่อสุขภาพ</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PRODUCT 5: Sofa -->
-    <div class="divider"><div class="div-line"></div><div class="div-diamond"></div><div class="div-line"></div></div>
-    <div class="product-block" data-product="4">
-      <div class="product-visual">
-        <div class="product-carousel" id="sofa-carousel">
-          <img src="assets/Sofa/3d-sofa-brown.png" alt="โซฟาสีน้ำตาล" class="active" data-color="brown">
-          <img src="assets/Sofa/3d-sofa-orange.png" alt="โซฟาสีส้ม" data-color="orange">
-          <img src="assets/Sofa/3d-sofa-white.png" alt="โซฟาสีขาว" data-color="white">
-          <img src="assets/Sofa/3d-sofa-yellow.png" alt="โซฟาสีเหลือง" data-color="yellow">
-        </div>
-        <div class="color-swatches">
-          <span class="color-swatch-label" data-th="เลือกสี:" data-en="Choose Color:">เลือกสี:</span>
-          <button class="color-swatch swatch-brown active" data-sofa-color="brown" title="น้ำตาล"></button>
-          <button class="color-swatch swatch-orange" data-sofa-color="orange" title="ส้ม"></button>
-          <button class="color-swatch swatch-white" data-sofa-color="white" title="ขาว"></button>
-          <button class="color-swatch swatch-yellow" data-sofa-color="yellow" title="เหลือง"></button>
-        </div>
-      </div>
-      <div class="product-info">
-        <p class="prod-eyebrow">Sofa · Premium</p>
-        <h3 class="prod-name">TOGO SOFA</h3>
-        <p class="prod-sub" data-th="มีสีสันให้เลือกหลากหลาย" data-en="Available in Multiple Colors">มีสีสันให้เลือกหลากหลาย</p>
-        <p class="prod-desc" data-th="สัมผัสความสมดุลแห่งสไตล์และความสะดวกสบาย คอลเลกชันโซฟาพรีเมียมของเรามี 4 สีสุดเนี้ยบ สร้างพื้นที่พักผ่อนในอุดมคติสำหรับช่วงเวลาแห่งความสงบ" data-en="Experience the perfect balance of style and comfort. Our premium sofa collection comes in 4 refined colors — creating the ideal retreat for moments of calm.">สัมผัสความสมดุลแห่งสไตล์และความสะดวกสบาย คอลเลกชันโซฟาพรีเมียมของเรามี 4 สีสุดเนี้ยบ สร้างพื้นที่พักผ่อนในอุดมคติสำหรับช่วงเวลาแห่งความสงบ</p>
-        <div class="prod-features">
-          <div class="prod-feat"><strong data-th="คุณภาพสูง" data-en="High Quality">คุณภาพสูง</strong><span data-th="ผ้าพรีเมียม / โครงสร้าง Pocket Spring" data-en="Premium fabric / Pocket Spring structure">ผ้าพรีเมียม / โครงสร้าง Pocket Spring</span></div>
-          <div class="prod-feat"><strong data-th="รับประกันโครงสร้าง" data-en="Structure Warranty">รับประกันโครงสร้าง</strong><span data-th="3 ปี" data-en="3 years">3 ปี</span></div>
-          <div class="prod-feat"><strong data-th="ดีไซน์พรีเมียม" data-en="Premium Design">ดีไซน์พรีเมียม</strong><span data-th="สไตล์หรูหรา" data-en="Luxurious style">สไตล์หรูหรา</span></div>
-          <div class="prod-feat"><strong data-th="สะดวกสบายสูงสุด" data-en="Ultimate Comfort">สะดวกสบายสูงสุด</strong><span data-th="ออกแบบตามหลักสรีระ" data-en="Ergonomically designed">ออกแบบตามหลักสรีระ</span></div>
-        </div>
-      </div>
-      <div class="sofa-gallery-wrap">
-        <p class="sofa-gallery-label" data-th="แกลเลอรี TOGO SOFA" data-en="TOGO SOFA Gallery">แกลเลอรี TOGO SOFA</p>
-        <div class="sofa-gallery">
-          <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-1.jpg" alt="TOGO Sofa gallery 1" loading="lazy" onclick="openLightbox(0)">
-          <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-2.jpg" alt="TOGO Sofa gallery 2" loading="lazy" onclick="openLightbox(1)">
-          <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-3.jpg" alt="TOGO Sofa gallery 3" loading="lazy" onclick="openLightbox(2)">
-          <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-4.jpg" alt="TOGO Sofa gallery 4" loading="lazy" onclick="openLightbox(3)">
-        </div>
-      </div>
-    </div>
-
-  </div>
+<section id="buy">
+ <div class="shop-image"><img src="assets/gallery/living-pocket-04-knit.webp" alt="ก้านหอม BLOOK คู่กับผ้าถักในแสงเทียน" data-en="BLOOK reed diffuser and a knitted throw in candlelight" loading="lazy"></div>
+ <div class="buy-panel"><div class="micro">BLOOK LIVING &ensp; / &ensp; ONLINE</div><h2>Where to <em>buy</em></h2><p data-t="buyCopy"></p>
+ <div class="markets"><a class="where" href="https://www.tiktok.com/@blookliving" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok Shop</span><svg class="link-arrow"><use href="#out"/></svg></a>
+<a class="where" href="https://shopee.co.th/blookliving" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1.5c-2.3 0-4.15 1.94-4.15 4.32 0 .13 0 .25.02.38H4.4a1.6 1.6 0 00-1.6 1.5l-.7 12.2A2.1 2.1 0 004.2 22.2h15.6a2.1 2.1 0 002.1-2.3l-.7-12.2a1.6 1.6 0 00-1.6-1.5h-3.47c.02-.13.02-.25.02-.38C16.15 3.44 14.3 1.5 12 1.5zm0 1.7c1.36 0 2.45 1.18 2.45 2.62 0 .13-.01.25-.03.38H9.58a3.1 3.1 0 01-.03-.38C9.55 4.38 10.64 3.2 12 3.2zm-.02 6.5c1.5 0 2.72.5 2.72 2.02 0 1.18-1 1.78-2.12 2.18-.86.3-1.3.53-1.3.98 0 .4.36.62.96.62.62 0 1.14-.2 1.6-.46l.5 1.34c-.5.3-1.26.56-2.16.56-1.54 0-2.74-.66-2.74-2.04 0-1.2 1-1.82 2.06-2.2.9-.32 1.36-.52 1.36-1 0-.4-.4-.58-.92-.58-.66 0-1.22.24-1.66.5l-.52-1.32c.54-.32 1.32-.6 2.22-.6z"/></svg><span>Shopee</span><svg class="link-arrow"><use href="#out"/></svg></a>
+<a class="where" href="https://s.lazada.co.th/s.Z6Iput?c=b" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.1a.7.7 0 01.36.1l3.5 2.02 3.83 2.2c.2.12.31.33.31.56v6.55c0 .55-.29 1.05-.76 1.32l-6.86 3.96a.92.92 0 01-.92 0L4.56 15.85a1.53 1.53 0 01-.76-1.32V7.98c0-.23.12-.44.31-.56l3.83-2.2 3.5-2.02a.7.7 0 01.36-.1zm-5.3 5.93v5.07l4.6 2.66v-5.08L6.7 9.03zm10.6 0l-4.6 2.65v5.08l4.6-2.66V9.03zM12 4.86L8.1 7.11 12 9.36l3.9-2.25L12 4.86z"/></svg><span>Lazada</span><svg class="link-arrow"><use href="#out"/></svg></a>
+<a class="where" href="https://app.thaimart.com/s/blook-living-1eAZ2Y" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20l1.4 6a3 3 0 0 1-5.7 1 3 3 0 0 1-5.7 0 3 3 0 0 1-5.7 0 3 3 0 0 1-5.7-1zM3 14a5 5 0 0 0 2 0v6h5v-5h4v5h5v-6a5 5 0 0 0 2 0v8H3z"/></svg><span>Thaimart</span><svg class="link-arrow"><use href="#out"/></svg></a>
+<a class="where" href="https://www.etsy.com/people/8x3r7fi1d3zvgn4g" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.16 4.2v6.06s2.05.02 3.14-.06c.86-.13 1.02-.22 1.2-1.32h.62v3.96h-.62c-.18-1.1-.34-1.18-1.2-1.31-1.09-.09-3.14-.07-3.14-.07v4.88c0 .96.16 1.18 1.27 1.18h2.93c1.78 0 2.45-.34 3.4-2.27h.63c-.24 1.06-.7 3.07-.93 3.55 0 0-3.5-.08-5.16-.08H6.84l-2.6.08v-.6c1.74-.18 1.9-.3 1.9-1.55V6.7c0-1.25-.16-1.37-1.9-1.5v-.6l2.6.07h5.83c1.65 0 3.04-.07 3.04-.07s.04 1.27.13 3.15h-.6c-.43-1.86-.86-2.43-2.65-2.43H9.16z"/></svg><span>Etsy</span><svg class="link-arrow"><use href="#out"/></svg></a>
+<a class="where" href="https://line.me/R/ti/p/@blookliving" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.64 2 10.14c0 4.03 3.57 7.4 8.4 8.52.33.07.77.22.88.5.1.26.07.66.03.92l-.14.87c-.04.26-.2 1.01.88.55s5.87-3.46 8.01-5.93C21.94 13.38 22 11.74 22 10.14 22 5.64 17.52 2 12 2z"/></svg><span>LINE</span><svg class="link-arrow"><use href="#out"/></svg></a></div>
+ </div>
 </section>
-
-<!-- BRAND STORY -->
-<div class="brand-strip">
-  <p class="brand-quote" data-th="&quot;เราเชื่อว่าความสงบคือความหรูหราที่ทุกคนสมควรได้รับ ทุกผลิตภัณฑ์คือเครื่องเตือนใจให้ชะลอก้าว หายใจลึกๆ และเพลิดเพลินกับสิ่งดีๆ ในชีวิต&quot;" data-en="&quot;We believe calm is a luxury everyone deserves. Each product is a gentle reminder to slow down, breathe deeply, and embrace the finer things in life.&quot;">"เราเชื่อว่าความสงบคือความหรูหราที่ทุกคนสมควรได้รับ ทุกผลิตภัณฑ์คือเครื่องเตือนใจให้ชะลอก้าว หายใจลึกๆ และเพลิดเพลินกับสิ่งดีๆ ในชีวิต"</p>
-  <p class="brand-attr" data-th="— BLOOK · The Class of Calm" data-en="— BLOOK · The Class of Calm">— BLOOK · The Class of Calm</p>
-</div>
-
-<!-- E-COMMERCE -->
-<section class="ecommerce" id="shop">
-  <p class="sec-eyebrow" data-th="ช้อปออนไลน์" data-en="SHOP ONLINE">ช้อปออนไลน์</p>
-  <h2 class="sec-title" style="margin-bottom:40px" data-th="สั่งซื้อ<em>สินค้า</em>" data-en="Order Our <em>Products</em>">สั่งซื้อ<em>สินค้า</em></h2>
-  <div class="shop-grid">
-    <a href="https://www.tiktok.com/@blookliving" class="shop-link" style="--bc:#010101" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-      <span>TikTok Shop</span>
-    </a>
-    <a href="https://shopee.co.th/blookliving" class="shop-link" style="--bc:#EE4D2D" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 1.5c-2.3 0-4.15 1.94-4.15 4.32 0 .13 0 .25.02.38H4.4a1.6 1.6 0 00-1.6 1.5l-.7 12.2A2.1 2.1 0 004.2 22.2h15.6a2.1 2.1 0 002.1-2.3l-.7-12.2a1.6 1.6 0 00-1.6-1.5h-3.47c.02-.13.02-.25.02-.38C16.15 3.44 14.3 1.5 12 1.5zm0 1.7c1.36 0 2.45 1.18 2.45 2.62 0 .13-.01.25-.03.38H9.58a3.1 3.1 0 01-.03-.38C9.55 4.38 10.64 3.2 12 3.2zm-.02 6.5c1.5 0 2.72.5 2.72 2.02 0 1.18-1 1.78-2.12 2.18-.86.3-1.3.53-1.3.98 0 .4.36.62.96.62.62 0 1.14-.2 1.6-.46l.5 1.34c-.5.3-1.26.56-2.16.56-1.54 0-2.74-.66-2.74-2.04 0-1.2 1-1.82 2.06-2.2.9-.32 1.36-.52 1.36-1 0-.4-.4-.58-.92-.58-.66 0-1.22.24-1.66.5l-.52-1.32c.54-.32 1.32-.6 2.22-.6z"/></svg>
-      <span>Shopee</span>
-    </a>
-    <a href="https://s.lazada.co.th/s.Z6Iput?c=b" class="shop-link" style="--bc:#1A1A8C" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M12 3.1a.7.7 0 01.36.1l3.5 2.02 3.83 2.2c.2.12.31.33.31.56v6.55c0 .55-.29 1.05-.76 1.32l-6.86 3.96a.92.92 0 01-.92 0L4.56 15.85a1.53 1.53 0 01-.76-1.32V7.98c0-.23.12-.44.31-.56l3.83-2.2 3.5-2.02a.7.7 0 01.36-.1zm-5.3 5.93v5.07l4.6 2.66v-5.08L6.7 9.03zm10.6 0l-4.6 2.65v5.08l4.6-2.66V9.03zM12 4.86L8.1 7.11 12 9.36l3.9-2.25L12 4.86z"/></svg>
-      <span>Lazada</span>
-    </a>
-    <a href="https://www.etsy.com/people/8x3r7fi1d3zvgn4g" class="shop-link" style="--bc:#F1641E" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24"><path d="M9.16 4.2v6.06s2.05.02 3.14-.06c.86-.13 1.02-.22 1.2-1.32h.62v3.96h-.62c-.18-1.1-.34-1.18-1.2-1.31-1.09-.09-3.14-.07-3.14-.07v4.88c0 .96.16 1.18 1.27 1.18h2.93c1.78 0 2.45-.34 3.4-2.27h.63c-.24 1.06-.7 3.07-.93 3.55 0 0-3.5-.08-5.16-.08H6.84l-2.6.08v-.6c1.74-.18 1.9-.3 1.9-1.55V6.7c0-1.25-.16-1.37-1.9-1.5v-.6l2.6.07h5.83c1.65 0 3.04-.07 3.04-.07s.04 1.27.13 3.15h-.6c-.43-1.86-.86-2.43-2.65-2.43H9.16z"/></svg>
-      <span>Etsy</span>
-    </a>
-  </div>
-  <a href="catalog.html" class="hero-cta" style="opacity:1;margin-top:36px;display:inline-flex">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-    <span data-th="ดูแคตตาล็อกสินค้า" data-en="View Product Catalog">ดูแคตตาล็อกสินค้า</span>
-  </a>
+<section class="living" id="gallery">
+  <img src="media/sofa.webp" data-en="TOGO chair in the morning light" alt="เก้าอี้ TOGO กับแสงเช้าในห้องนั่งเล่น" loading="lazy">
+  <div><span class="micro">AT HOME WITH BLOOK</span><h2>The art of <em>living</em></h2><a class="under" href="gallery.html"><span data-t="gallery"></span><svg><use href="#out"/></svg></a></div>
+ </section>
+<section id="contact">
+ <div class="contact-intro"><div class="micro">BLOOK LIVING</div><h2>Get in <em>touch</em></h2><p data-t="helpLine"></p></div>
+ <div class="reach">
+  <a href="tel:+66937364796"><span data-t="call"></span>093-736-4796<svg aria-hidden="true"><use href="#out"/></svg></a>
+  <a href="mailto:info@blookliving.com"><span data-t="mail"></span>info@blookliving.com<svg aria-hidden="true"><use href="#out"/></svg></a>
+  <a href="https://m.me/61587451205315" target="_blank" rel="noopener noreferrer"><span data-t="message"></span>Messenger<svg aria-hidden="true"><use href="#out"/></svg></a>
+  <details><summary data-t="office"></summary><address data-t="officeText"></address></details>
+ </div>
+ <a class="line-qr" href="https://line.me/R/ti/p/@blookliving" target="_blank" rel="noopener noreferrer"><img alt="BLOOK LINE OA" loading="lazy" src="Line%20OA/QR%20Scan%20to%20add%20friend.jpg"><span data-t="ask"></span><svg aria-hidden="true"><use href="#out"/></svg></a>
 </section>
+</main>
+<footer>
+ <div><a class="brand" href="#top">BLOOK<small>LIVING</small></a></div>
+ <nav id="footlinks"></nav>
+ <nav><a href="https://www.instagram.com/blook.living?igsh=ZTF6eTQ2OWIweGNm" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@blookliving" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.facebook.com/profile.php?id=61578744795967" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.facebook.com/profile.php?id=61587451205315" target="_blank" rel="noopener noreferrer">Facebook · Pillow</a><a href="https://www.lemon8-app.com/@blookliving?language=th&amp;region=th" target="_blank" rel="noopener noreferrer">Lemon8</a><a href="https://line.me/R/ti/p/@blookliving" target="_blank" rel="noopener noreferrer">LINE</a></nav>
+ <div class="fine">&copy; 2026 BLOOK LIVING — The Class of Calm</div>
+</footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"><button id="closeSheet" aria-label="ปิด"><svg><use href="#cross"/></svg></button><div id="inside"></div></dialog>
 
-<!-- CUSTOMER REVIEWS -->
-<section class="reviews" id="reviews">
-  <div class="reviews-header">
-    <p class="sec-eyebrow" data-th="เสียงจากลูกค้า" data-en="CUSTOMER VOICES">เสียงจากลูกค้า</p>
-    <h2 class="sec-title" data-th="รีวิวจาก<em>ลูกค้าจริง</em>" data-en="Reviews from <em>Real Customers</em>">รีวิวจาก<em>ลูกค้าจริง</em></h2>
-    <p class="sec-desc" data-th="ความประทับใจจากลูกค้าที่ไว้วางใจเลือกใช้ผลิตภัณฑ์ BLOOK" data-en="Impressions from customers who trust BLOOK products">ความประทับใจจากลูกค้าที่ไว้วางใจเลือกใช้ผลิตภัณฑ์ BLOOK</p>
-  </div>
-  <div class="reviews-grid">
-    <div class="review-card">
-      <img src="Customer%20Review/Reed%20Diffuser/S__5570567_0.jpg" alt="รีวิว Reed Diffuser" loading="lazy">
-      <div class="review-card-label"><span class="stars">★★★★★</span> Reed Diffuser</div>
-    </div>
-    <div class="review-card">
-      <img src="Customer%20Review/Reed%20Diffuser/S__5570571_0.jpg" alt="รีวิว Reed Diffuser" loading="lazy">
-      <div class="review-card-label"><span class="stars">★★★★★</span> Reed Diffuser</div>
-    </div>
-    <div class="review-card">
-      <img src="Customer%20Review/Pillow/S__5570568_0.jpg" alt="รีวิวหมอน" loading="lazy">
-      <div class="review-card-label"><span class="stars">★★★★★</span> Pillow</div>
-    </div>
-    <div class="review-card">
-      <img src="Customer%20Review/Pillow/S__5570569_0.jpg" alt="รีวิวหมอน" loading="lazy">
-      <div class="review-card-label"><span class="stars">★★★★★</span> Pillow</div>
-    </div>
-    <div class="review-card">
-      <img src="Customer%20Review/Pillow/S__5570570_0.jpg" alt="รีวิวหมอน" loading="lazy">
-      <div class="review-card-label"><span class="stars">★★★★★</span> Pillow</div>
-    </div>
-    <div class="review-card">
-      <img src="Customer%20Review/Sofa/S__5570572_0.jpg" alt="รีวิวโซฟา" loading="lazy">
-      <div class="review-card-label"><span class="stars">★★★★★</span> Sofa</div>
-    </div>
-  </div>
-  <div class="reviews-more-wrap">
-    <a class="reviews-more" href="reviews.html" data-th="ดูรีวิวทั้งหมด →" data-en="See All Reviews →">ดูรีวิวทั้งหมด →</a>
-  </div>
-</section>
+<!-- Product photography kept in the page, as on the live site, so the owner can
+     edit it here. A <template> is inert: nothing below is fetched until a
+     product sheet is opened. data-focus / data-zoom frame the shot. -->
+<template id="shots">
+ <div data-set="250">
+  <img src="assets/diffuser_250/1.webp" data-th="ขวดแก้วอำพัน 250 มล." data-en="Amber glass bottle, 250 ml">
+  <img src="assets/diffuser_250/2.webp" data-th="ก้านหอมพร้อมกล่อง" data-en="Reed diffuser with its box">
+  <img src="assets/diffuser_250/3.webp" data-th="รายละเอียดฉลาก" data-en="Label detail">
+  <img src="assets/diffuser_250/4.webp" data-th="มุมด้านข้าง" data-en="Side view">
+  <img src="assets/diffuser_250/5.webp" data-th="ก้านไม้รีด" data-en="Rattan reeds">
+  <img src="assets/diffuser_250/6.webp" data-th="ขวดกับกล่องพรีเมียม" data-en="Bottle and premium box">
+  <img src="assets/diffuser_250/7.webp" data-th="จัดวางในห้อง" data-en="Styled in a room">
+  <img src="assets/diffuser_250/8.webp" data-th="ชุดเต็ม 250 มล." data-en="The full 250 ml set">
+ </div>
+ <div data-set="50">
+  <img src="assets/diffuser_50/1.webp" data-th="ขวดแมตต์แบล็ค 50 มล." data-en="Matte black bottle, 50 ml">
+  <img src="assets/diffuser_50/2.webp" data-th="ขวดพร้อมกล่อง" data-en="Bottle with its box">
+  <img src="assets/diffuser_50/3.webp" data-th="รายละเอียดฉลาก" data-en="Label detail">
+  <img src="assets/diffuser_50/4.webp" data-th="มุมด้านข้าง" data-en="Side view">
+  <img src="assets/diffuser_50/5.webp" data-th="ก้านไม้รีด" data-en="Rattan reeds">
+  <img src="assets/diffuser_50/6.webp" data-th="ขนาดเทียบมือ" data-en="Shown in the hand">
+  <img src="assets/diffuser_50/7.webp" data-th="ชุดเต็ม 50 มล." data-en="The full 50 ml set">
+  <img src="media/pack50.webp" data-th="กล่องและก้านจัดชุด" data-en="Box and reeds, styled">
+  <img src="media/life-06.webp" data-th="วางข้างโซฟา" data-en="By the sofa" data-focus="68% 61%">
+  <img src="media/life-07.webp" data-th="บนผ้าซาติน" data-en="On champagne satin">
+ </div>
+ <div data-set="gift">
+  <img src="assets/diffuser_gift/1.webp" data-th="กล่องของขวัญฝาแม่เหล็ก" data-en="Magnetic gift box">
+  <img src="assets/diffuser_gift/2.webp" data-th="เปิดกล่อง" data-en="Box opened">
+  <img src="assets/diffuser_gift/3.webp" data-th="สองขวดในกล่อง" data-en="Two bottles inside">
+  <img src="assets/diffuser_gift/4.webp" data-th="รายละเอียดกล่อง" data-en="Box detail">
+  <img src="assets/diffuser_gift/5.webp" data-th="พร้อมก้านไม้รีด" data-en="With the rattan reeds">
+  <img src="assets/diffuser_gift/6.webp" data-th="มุมด้านข้าง" data-en="Side view">
+  <img src="assets/diffuser_gift/7.webp" data-th="จัดวางเป็นของขวัญ" data-en="Styled as a gift">
+  <img src="assets/diffuser_gift/8.webp" data-th="ชุดของขวัญเต็มชุด" data-en="The complete gift set">
+ </div>
+ <div data-set="pillow">
+  <img src="assets/Pillow/1.jpg" data-th="หมอน Argo" data-en="Argo Pillow">
+  <img src="assets/Pillow/2.jpg" data-th="ทรงโค้งรับต้นคอ" data-en="The neck contour">
+  <img src="assets/Pillow/3.jpg" data-th="ปลอกหมอน" data-en="Pillow cover">
+  <img src="assets/Pillow/4.jpg" data-th="ชั้นวัสดุ" data-en="Material layers">
+  <img src="assets/Pillow/5.jpg" data-th="บนเตียง" data-en="On the bed">
+  <img src="media/life-12.webp" data-th="กล่องของขวัญ" data-en="Gift box" data-focus="50% 60%">
+  <img src="media/life-14.webp" data-th="บนผ้าปูสีขาว" data-en="On fresh linen" data-focus="50% 60%">
+ </div>
+ <div data-set="sofa">
+  <img src="assets/Sofa/3d-sofa-brown.webp" data-th="น้ำตาล" data-en="Brown" data-swatch="#68432c">
+  <img src="assets/Sofa/3d-sofa-orange.webp" data-th="ส้ม" data-en="Orange" data-swatch="#bd5e2e">
+  <img src="assets/Sofa/3d-sofa-white.webp" data-th="ขาว" data-en="White" data-swatch="#fffdf4">
+  <img src="assets/Sofa/3d-sofa-yellow.webp" data-th="เหลือง" data-en="Yellow" data-swatch="#d5ae56">
+ </div>
+ <div data-set="sofa-rooms">
+  <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-1.jpg" data-th="มุมห้องนั่งเล่น 1" data-en="Living room 1">
+  <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-2.jpg" data-th="มุมห้องนั่งเล่น 2" data-en="Living room 2">
+  <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-3.jpg" data-th="มุมห้องนั่งเล่น 3" data-en="Living room 3">
+  <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-4.jpg" data-th="มุมห้องนั่งเล่น 4" data-en="Living room 4">
+ </div>
+</template>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <div class="contact-inner">
-    <p class="sec-eyebrow" data-th="ติดต่อเรา" data-en="CONTACT US">ติดต่อเรา</p>
-    <h2 class="sec-title" style="margin-bottom:30px" data-th="มา<em>เชื่อมต่อ</em>กัน" data-en="Let's <em>Connect</em>">มา<em>เชื่อมต่อ</em>กัน</h2>
-
-    <div class="contact-top">
-      <div class="contact-block">
-        <h4 data-th="อีเมล" data-en="Email">อีเมล</h4>
-        <a href="mailto:info@blookliving.com">info@blookliving.com</a>
-      </div>
-      <div class="contact-block">
-        <h4 data-th="โทรศัพท์" data-en="Phone">โทรศัพท์</h4>
-        <a href="tel:+66937364796">093-736-4796</a>
-      </div>
-      <div class="contact-block">
-        <h4 data-th="สำนักงานใหญ่" data-en="Head Office">สำนักงานใหญ่</h4>
-        <p style="color:var(--gold);font-weight:500" data-th="<strong>บริษัท บลู๊ค ลิฟวิ่ง จำกัด (สำนักงานใหญ่)</strong>" data-en="<strong>BLOOK LIVING Co., Ltd. (Head Office)</strong>"><strong>บริษัท บลู๊ค ลิฟวิ่ง จำกัด (สำนักงานใหญ่)</strong></p>
-        <p style="color:var(--gold)" data-th="เลขที่ 3/134 ตำบลบางสมัคร<br>อำเภอบางปะกง จังหวัดฉะเชิงเทรา 24180" data-en="3/134 Bang Samak Sub-district,<br>Bang Pakong District, Chachoengsao 24180">เลขที่ 3/134 ตำบลบางสมัคร<br>อำเภอบางปะกง จังหวัดฉะเชิงเทรา 24180</p>
-        <p style="color:var(--gold);margin-top:10px" data-th="<strong>เลขประจำตัวผู้เสียภาษี:</strong> 0245568003791" data-en="<strong>Tax ID:</strong> 0245568003791"><strong>เลขประจำตัวผู้เสียภาษี:</strong> 0245568003791</p>
-      </div>
-    </div>
-
-    <!-- LINE OA -->
-    <div class="line-qr-row">
-      <a href="https://line.me/R/ti/p/@blookliving" class="line-btn" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 5.64 2 10.14c0 4.03 3.57 7.4 8.4 8.52.33.07.77.22.88.5.1.26.07.66.03.92l-.14.87c-.04.26-.2 1.01.88.55s5.87-3.46 8.01-5.93C21.94 13.38 22 11.74 22 10.14 22 5.64 17.52 2 12 2z"/></svg>
-        Add LINE
-      </a>
-      <a href="https://line.me/R/ti/p/@blookliving" target="_blank" rel="noopener">
-        <img class="line-qr-img" src="Line%20OA/QR%20Scan%20to%20add%20friend.jpg" alt="LINE OA QR Code">
-      </a>
-    </div>
-
-    <!-- SOCIAL -->
-    <div class="social-row">
-      <a href="https://www.tiktok.com/@blookliving" class="social-chip" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-        <span>TikTok</span>
-      </a>
-      <a href="https://www.facebook.com/profile.php?id=61578744795967" class="social-chip" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        <span>Facebook BLOOK</span>
-      </a>
-      <a href="https://www.facebook.com/profile.php?id=61587451205315" class="social-chip" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        <span>Facebook Pillow</span>
-      </a>
-      <a href="https://www.instagram.com/blook.living?igsh=ZTF6eTQ2OWIweGNm" class="social-chip" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-        <span>Instagram</span>
-      </a>
-      <a href="https://www.lemon8-app.com/@blookliving?language=th&region=th" class="social-chip" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5c0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 2a5 5 0 0 0-5 5c0 2.76 2.24 5 5 5s5-2.24 5-5-2.24-5-5-5zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-        <span>Lemon8</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" onclick="if(event.target.id==='lightbox')closeLightbox()">
-  <span class="lb-close" onclick="closeLightbox()">&times;</span>
-  <button class="lb-nav lb-prev" onclick="lbNav(-1)">&#8249;</button>
+<!-- LIGHTBOX — unchanged behaviour from the live site -->
+<dialog id="lightbox" aria-label="ภาพขยาย" onclick="if(event.target.id==='lightbox')closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="ปิด">&times;</button>
+  <button class="lb-nav lb-prev" onclick="lbNav(-1)" aria-label="ก่อนหน้า">&#8249;</button>
   <img id="lightbox-img" src="" alt="">
-  <button class="lb-nav lb-next" onclick="lbNav(1)">&#8250;</button>
-</div>
+  <button class="lb-nav lb-next" onclick="lbNav(1)" aria-label="ถัดไป">&#8250;</button>
+  <div class="lb-cap" id="lb-cap"></div>
+</dialog>
 
 <!-- SHARE SHEET -->
 <div id="share-sheet" onclick="if(event.target.id==='share-sheet')closeShare()">
@@ -767,7 +484,7 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   </div>
 </div>
 
-<!-- FLOATING CONTACT BUTTON -->
+<!-- FLOATING CONTACT / ORDER BUTTON -->
 <div class="contact-fab" id="contact-fab">
   <div class="fab-actions">
     <div class="fab-row">
@@ -778,268 +495,17 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
       <span class="fab-row-label" data-th="ติดต่อ" data-en="Contact">ติดต่อ</span>
       <a class="fab-mini" style="background:#2E7D32" href="tel:+66937364796" title="โทร" aria-label="โทร"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
       <a class="fab-mini" style="background:#06C755" href="https://line.me/R/ti/p/@blookliving" target="_blank" rel="noopener" title="LINE" aria-label="LINE"><svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.63V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a>
-      <a class="fab-mini" style="background:#0084FF" href="https://m.me/61587451205315" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.13 2 11.23c0 2.9 1.36 5.49 3.5 7.19V22l3.2-1.76c.85.24 1.76.36 2.7.36 5.52 0 10-4.13 10-9.23S17.52 2 12 2zm1.01 12.43l-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg></a>
+      <a class="fab-mini" style="background:#0084FF" href="https://m.me/61587451205315" target="_blank" rel="noopener" title="Messenger" aria-label="Messenger"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.13 2 11.23c0 2.9 1.36 5.49 3.5 7.19V22l3.2-1.76c.85.24 1.76.36 2.7.36 5.52 0 10-4.13 10-9.23S17.52 2 12 2zm1.01 12.43l-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg></a>
     </div>
   </div>
-  <button class="fab-share" onclick="shareSite()" aria-label="แชร์" title="แชร์"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
-  <button class="fab-toggle" id="fab-toggle" aria-label="แชท และ สั่งซื้อ" title="แชท & สั่งซื้อ" onclick="event.stopPropagation();document.getElementById('contact-fab').classList.toggle('open')">
+  <button class="fab-share" onclick="shareSite()" aria-label="แชร์เว็บไซต์" title="แชร์"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
+  <button class="fab-toggle" id="fab-toggle" aria-label="แชท และ สั่งซื้อ" title="แชท &amp; สั่งซื้อ" onclick="event.stopPropagation();document.getElementById('contact-fab').classList.toggle('open')">
     <svg class="fab-open-ic" viewBox="0 0 24 24"><path d="M2.8 2.2h6.8A1.6 1.6 0 0111.2 3.8v3.2A1.6 1.6 0 019.6 8.6H5.9L3.1 10.7V8.6H2.8A1.6 1.6 0 011.2 7V3.8A1.6 1.6 0 012.8 2.2z"/><g transform="translate(9.6 10) scale(0.56)"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></g></svg>
     <svg class="fab-close-ic" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
   </button>
 </div>
 
-<!-- FOOTER -->
-<footer>
-  <div class="foot-brand">BLOOK</div>
-  <div class="foot-links">
-    <a href="#products" data-th="สินค้า" data-en="Products">สินค้า</a>
-    <a href="journal.html" data-th="บทความ" data-en="Journal">บทความ</a>
-    <a href="about.html" data-th="เกี่ยวกับเรา" data-en="About">เกี่ยวกับเรา</a>
-    <a href="#shop" data-th="ช้อป" data-en="Shop">ช้อป</a>
-    <a href="#reviews" data-th="รีวิว" data-en="Reviews">รีวิว</a>
-    <a href="#contact" data-th="ติดต่อ" data-en="Contact">ติดต่อ</a>
-    <a href="admin.html" style="font-size:.6rem;opacity:.5" title="BKTAX Admin">⚙</a>
-  </div>
-  <div class="foot-copy">&copy; 2026 BLOOK — The Class of Calm</div>
-</footer>
-
-<script>
-// ============ LANGUAGE TOGGLE ============
-(function(){
-  let currentLang = localStorage.getItem('blook-lang') || 'th';
-  let initialized = false;
-
-  function applyLanguage(lang){
-    const langElements = document.querySelectorAll('[data-th][data-en]');
-    langElements.forEach(el => {
-      const txt = lang === 'th' ? el.dataset.th : el.dataset.en;
-      if(txt !== undefined) el.innerHTML = txt;
-    });
-    const langBtn = document.getElementById('lang-toggle');
-    const lt = lang === 'th' ? 'EN' : 'TH';
-    if(langBtn) langBtn.textContent = lt;
-    const lmTxt = document.querySelector('.lang-m .lm-txt');
-    if(lmTxt) lmTxt.textContent = lt;
-  }
-
-  function initLanguage(){
-    if(initialized) return;
-    initialized = true;
-
-    const langBtn = document.getElementById('lang-toggle');
-    if(!langBtn) return;
-
-    // Apply initial language
-    applyLanguage(currentLang);
-
-    // Single click handler
-    langBtn.addEventListener('click', function(e){
-      e.preventDefault();
-      currentLang = currentLang === 'th' ? 'en' : 'th';
-      localStorage.setItem('blook-lang', currentLang);
-      applyLanguage(currentLang);
-    });
-  }
-
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', initLanguage);
-  } else {
-    initLanguage();
-  }
-})();
-
-gsap.registerPlugin(ScrollTrigger);
-
-window.addEventListener('scroll',()=>{
-  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
-});
-
-const tl=gsap.timeline({delay:.3});
-tl.to('.hero-eyebrow',{opacity:1,y:0,duration:.8,ease:'power3.out'})
-  .to('.hero-title',{opacity:1,y:0,duration:1,ease:'power3.out'},'-=.5')
-  .to('.hero-desc',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.6')
-  .to('.hero-social',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=.5')
-  .to('.hero-cta',{opacity:1,y:0,duration:.7,ease:'power3.out'},'-=.4')
-  .to('.hero-scroll',{opacity:1,duration:.6},'-=.3');
-gsap.set(['.hero-eyebrow','.hero-title','.hero-desc','.hero-social','.hero-cta'],{y:30});
-
-document.querySelectorAll('.sec-header').forEach(h=>{
-  gsap.from(h.children,{scrollTrigger:{trigger:h,start:'top 80%'},y:40,opacity:0,duration:.8,stagger:.15,ease:'power3.out'});
-});
-
-document.querySelectorAll('.product-block').forEach(b=>{
-  const vis=b.querySelector('.product-visual');
-  const info=b.querySelector('.product-info');
-  gsap.from(vis,{scrollTrigger:{trigger:b,start:'top 75%'},x:b.classList.contains('alt')?60:-60,opacity:0,duration:1,ease:'power3.out'});
-  gsap.from(info,{scrollTrigger:{trigger:b,start:'top 75%'},x:b.classList.contains('alt')?-60:60,opacity:0,duration:1,delay:.2,ease:'power3.out'});
-});
-
-gsap.from('.brand-quote',{scrollTrigger:{trigger:'.brand-strip',start:'top 75%'},y:40,opacity:0,duration:1,ease:'power3.out'});
-gsap.from('.brand-attr',{scrollTrigger:{trigger:'.brand-strip',start:'top 70%'},opacity:0,duration:.8,delay:.3,ease:'power3.out'});
-gsap.from('.ecommerce',{scrollTrigger:{trigger:'.ecommerce',start:'top 85%'},y:30,opacity:0,duration:.8,ease:'power3.out'});
-gsap.from('.reviews-header',{scrollTrigger:{trigger:'.reviews',start:'top 80%'},y:40,opacity:0,duration:.8,ease:'power3.out'});
-gsap.from('.reviews-grid',{scrollTrigger:{trigger:'.reviews-grid',start:'top 90%'},y:30,opacity:0,duration:.8,ease:'power3.out'});
-
-document.querySelectorAll('[data-carousel]').forEach(carousel=>{
-  const id=carousel.dataset.carousel;
-  const imgs=carousel.querySelectorAll('img');
-  const dotsContainer=document.querySelector(`[data-dots="${id}"]`);
-  let current=0;
-  let autoInterval=null;
-  imgs.forEach((_,i)=>{
-    const dot=document.createElement('button');
-    dot.className='carousel-dot'+(i===0?' active':'');
-    dot.onclick=()=>{goTo(i);resetAuto();};
-    dotsContainer.appendChild(dot);
-  });
-  function goTo(idx){
-    imgs[current].classList.remove('active');
-    dotsContainer.children[current].classList.remove('active');
-    current=idx;
-    imgs[current].classList.add('active');
-    dotsContainer.children[current].classList.add('active');
-  }
-  function nextSlide(){goTo((current+1)%imgs.length);}
-  function startAuto(){autoInterval=setInterval(nextSlide,4000);}
-  function resetAuto(){clearInterval(autoInterval);startAuto();}
-  const prev=document.querySelector(`[data-prev="${id}"]`);
-  const next=document.querySelector(`[data-next="${id}"]`);
-  if(prev) prev.onclick=()=>{goTo((current-1+imgs.length)%imgs.length);resetAuto();};
-  if(next) next.onclick=()=>{nextSlide();resetAuto();};
-  // Pause on hover, resume on leave
-  carousel.addEventListener('mouseenter',()=>clearInterval(autoInterval));
-  carousel.addEventListener('mouseleave',()=>resetAuto());
-  startAuto();
-});
-
-// Auto-slide for Sofa carousel
-(function(){
-  const sofa=document.getElementById('sofa-carousel');
-  if(!sofa) return;
-  const imgs=sofa.querySelectorAll('img');
-  const swatches=document.querySelectorAll('.color-swatch');
-  let idx=0;
-  const colors=['brown','orange','white','yellow'];
-  function nextSofa(){
-    idx=(idx+1)%colors.length;
-    const color=colors[idx];
-    swatches.forEach(s=>s.classList.remove('active'));
-    const targetSwatch=document.querySelector(`[data-sofa-color="${color}"]`);
-    if(targetSwatch) targetSwatch.classList.add('active');
-    imgs.forEach(img=>{img.classList.remove('active');if(img.dataset.color===color) img.classList.add('active');});
-  }
-  let sofaInterval=setInterval(nextSofa,4000);
-  sofa.addEventListener('mouseenter',()=>clearInterval(sofaInterval));
-  sofa.addEventListener('mouseleave',()=>{sofaInterval=setInterval(nextSofa,4000);});
-})();
-
-document.querySelectorAll('.color-swatch').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const color=btn.dataset.sofaColor;
-    const carousel=document.getElementById('sofa-carousel');
-    const imgs=carousel.querySelectorAll('img');
-    const swatches=document.querySelectorAll('.color-swatch');
-    swatches.forEach(s=>s.classList.remove('active'));
-    btn.classList.add('active');
-    imgs.forEach(img=>{img.classList.remove('active');if(img.dataset.color===color) img.classList.add('active');});
-  });
-});
-
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const target=document.querySelector(a.getAttribute('href'));
-    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
-  });
-});
-// Close mobile menu when a nav link is tapped
-document.querySelectorAll('#nav-links a').forEach(a=>a.addEventListener('click',()=>{
-  document.getElementById('nav-links').classList.remove('open');
-  document.getElementById('nav-toggle').classList.remove('open');
-}));
-
-// ============ LIGHTBOX (generic, array-based) ============
-const SOFA_GALLERY=['assets/Sofa/SOFA_OVERVIEW/sofa-overview-1.jpg','assets/Sofa/SOFA_OVERVIEW/sofa-overview-2.jpg','assets/Sofa/SOFA_OVERVIEW/sofa-overview-3.jpg','assets/Sofa/SOFA_OVERVIEW/sofa-overview-4.jpg'];
-let lbImages=SOFA_GALLERY, lbIdx=0;
-function openLightbox(i,arr){ lbImages=arr||SOFA_GALLERY; lbIdx=i; document.getElementById('lightbox-img').src=lbImages[i]; document.getElementById('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
-function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
-function lbNav(d){if(window.event)window.event.stopPropagation();lbIdx=(lbIdx+d+lbImages.length)%lbImages.length;document.getElementById('lightbox-img').src=lbImages[lbIdx];}
-document.addEventListener('keydown',e=>{
-  if(!document.getElementById('lightbox').classList.contains('open'))return;
-  if(e.key==='Escape')closeLightbox();
-  if(e.key==='ArrowLeft')lbNav(-1);
-  if(e.key==='ArrowRight')lbNav(1);
-});
-
-// ============ SHARE SHEET (channel-first) ============
-const SHARE_CHANNELS=[
-  {k:'line', label:'LINE', cls:'ss-line', svg:'<path d="M12 2C6.48 2 2 5.64 2 10.14c0 4.03 3.57 7.4 8.4 8.52.33.07.77.22.88.5.1.26.07.66.03.92l-.14.87c-.04.26-.2 1.01.88.55s5.87-3.46 8.01-5.93C21.94 13.38 22 11.74 22 10.14 22 5.64 17.52 2 12 2z"/>', url:(u,t)=>`https://social-plugins.line.me/lineit/share?url=${u}&text=${t}`},
-  {k:'fb', label:'Facebook', cls:'ss-fb', svg:'<path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/>', url:(u)=>`https://www.facebook.com/sharer/sharer.php?u=${u}`},
-  {k:'ig', label:'Instagram', cls:'ss-ig', svg:'<path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85C2.38 3.93 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.41-10.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/>', copy:true},
-  {k:'tt', label:'TikTok', cls:'ss-tt', svg:'<path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>', copy:true},
-  {k:'wa', label:'WhatsApp', cls:'ss-wa', svg:'<path d="M.06 24l1.68-6.13A11.86 11.86 0 01.16 11.9C.16 5.34 5.5 0 12.06 0a11.82 11.82 0 018.41 3.49 11.82 11.82 0 013.48 8.42c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 01-5.69-1.45L.06 24zM6.6 20.13c1.68.99 3.28 1.59 5.4 1.59 5.45 0 9.89-4.43 9.89-9.88a9.86 9.86 0 00-9.88-9.89c-5.46 0-9.89 4.43-9.89 9.88 0 2.23.65 3.9 1.74 5.65l-.99 3.63 3.73-.98zm11.36-5.55c-.07-.12-.27-.2-.57-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.42z"/>', url:(u,t)=>`https://wa.me/?text=${t}%20${u}`},
-  {k:'mail', label:'Email', cls:'ss-mail', svg:'<path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>', url:(u,t)=>`mailto:?subject=${t}&body=${u}`}
-];
-let _shareCtx={url:'https://blookliving.com',text:'BLOOK LIVING — The Class of Calm'};
-function openShare(url,text){
-  const _oi=document.querySelector('meta[property="og:image"]');
-  _shareCtx={url:url||'https://blookliving.com', text:text||'BLOOK LIVING — The Class of Calm', image:(_oi&&_oi.content)||'https://blookliving.com/assets/catalog/sofa-overview-1.jpg'};
-  ['#share-sheet h4','#share-sheet .ss-sub'].forEach(function(sel){var el=document.querySelector(sel); if(el&&el.dataset&&el.dataset.th){el.textContent=(localStorage.getItem('blook-lang')==='en'?el.dataset.en:el.dataset.th);}});
-  const g=document.getElementById('share-grid');
-  const _igsvg=(SHARE_CHANNELS.find(c=>c.k==='ig')||{}).svg||'';
-  let html=`<button class="ss-item" onclick="shareVia('igstory')"><span class="ss-ic" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)"><svg viewBox="0 0 24 24">${_igsvg}</svg></span>IG Story</button>`;
-  html+=SHARE_CHANNELS.map(c=>`<button class="ss-item" onclick="shareVia('${c.k}')"><span class="ss-ic ${c.cls}"><svg viewBox="0 0 24 24">${c.svg}</svg></span>${c.label}</button>`).join('');
-  html+=`<button class="ss-item" onclick="shareVia('copy')"><span class="ss-ic ss-copy"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></span>คัดลอกลิงก์</button>`;
-  g.innerHTML=html;
-  document.getElementById('share-sheet').classList.add('open');
-}
-function closeShare(){document.getElementById('share-sheet').classList.remove('open');}
-async function shareVia(k){
-  const u=encodeURIComponent(_shareCtx.url), t=encodeURIComponent(_shareCtx.text);
-  if(k==='igstory'){ closeShare(); if(window.bkIgStory){ window.bkIgStory(_shareCtx.image,_shareCtx.text,_shareCtx.url); } else { alert('กำลังเตรียมรูป Story… ลองอีกครั้งนะคะ'); } return; }
-  if(k==='copy'){ try{await navigator.clipboard.writeText(_shareCtx.url);alert('คัดลอกลิงก์แล้ว');}catch(e){} closeShare(); return; }
-  const ch=SHARE_CHANNELS.find(c=>c.k===k);
-  if(ch.copy){ try{await navigator.clipboard.writeText(_shareCtx.url);alert('คัดลอกลิงก์แล้ว — เปิด '+ch.label+' แล้ววางเพื่อแชร์');}catch(e){} closeShare(); return; }
-  window.open(ch.url(u,t),'_blank','noopener'); closeShare();
-}
-// Prefer the native OS share sheet (shows LINE/Facebook/TikTok/IG ranked by use);
-// fall back to the custom channel sheet on desktop.
-async function doShare(url,text){
-  if(navigator.share){
-    try{ await navigator.share({title:'BLOOK LIVING',text,url}); return; }
-    catch(e){ if(e&&e.name==='AbortError') return; }
-  }
-  openShare(url,text);
-}
-function shareSite(){ var cu=(document.querySelector('link[rel="canonical"]')||{}).href||location.href; var ot=document.querySelector('meta[property="og:title"]'); var tt=(ot&&ot.content)||document.title||'BLOOK LIVING — The Class of Calm'; doShare(cu,tt); }
-// ปุ่มสั่งซื้อ (FAB) — เปิดชีตช่องทางสั่งซื้อ (ใช้ชีตเดียวกับแชร์)
-const ORDER_CH=[
-  {l:'TikTok Shop',c:'#010101',u:'https://www.tiktok.com/@blookliving',s:'<path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>'},
-  {l:'Shopee',c:'#EE4D2D',u:'https://shopee.co.th/blookliving',s:'<path d="M12 1.5c-2.3 0-4.15 1.94-4.15 4.32 0 .13 0 .25.02.38H4.4a1.6 1.6 0 00-1.6 1.5l-.7 12.2A2.1 2.1 0 004.2 22.2h15.6a2.1 2.1 0 002.1-2.3l-.7-12.2a1.6 1.6 0 00-1.6-1.5h-3.47c.02-.13.02-.25.02-.38C16.15 3.44 14.3 1.5 12 1.5zm0 1.7c1.36 0 2.45 1.18 2.45 2.62 0 .13-.01.25-.03.38H9.58a3.1 3.1 0 01-.03-.38C9.55 4.38 10.64 3.2 12 3.2zm-.02 6.5c1.5 0 2.72.5 2.72 2.02 0 1.18-1 1.78-2.12 2.18-.86.3-1.3.53-1.3.98 0 .4.36.62.96.62.62 0 1.14-.2 1.6-.46l.5 1.34c-.5.3-1.26.56-2.16.56-1.54 0-2.74-.66-2.74-2.04 0-1.2 1-1.82 2.06-2.2.9-.32 1.36-.52 1.36-1 0-.4-.4-.58-.92-.58-.66 0-1.22.24-1.66.5l-.52-1.32c.54-.32 1.32-.6 2.22-.6z"/>'},
-  {l:'Lazada',c:'#1A1A8C',u:'https://s.lazada.co.th/s.Z6Iput?c=b',s:'<path d="M12 3.1a.7.7 0 01.36.1l3.5 2.02 3.83 2.2c.2.12.31.33.31.56v6.55c0 .55-.29 1.05-.76 1.32l-6.86 3.96a.92.92 0 01-.92 0L4.56 15.85a1.53 1.53 0 01-.76-1.32V7.98c0-.23.12-.44.31-.56l3.83-2.2 3.5-2.02a.7.7 0 01.36-.1zm-5.3 5.93v5.07l4.6 2.66v-5.08L6.7 9.03zm10.6 0l-4.6 2.65v5.08l4.6-2.66V9.03zM12 4.86L8.1 7.11 12 9.36l3.9-2.25L12 4.86z"/>'},
-  {l:'Etsy',c:'#F1641E',u:'https://www.etsy.com/people/8x3r7fi1d3zvgn4g',s:'<path d="M9.16 4.2v6.06s2.05.02 3.14-.06c.86-.13 1.02-.22 1.2-1.32h.62v3.96h-.62c-.18-1.1-.34-1.18-1.2-1.31-1.09-.09-3.14-.07-3.14-.07v4.88c0 .96.16 1.18 1.27 1.18h2.93c1.78 0 2.45-.34 3.4-2.27h.63c-.24 1.06-.7 3.07-.93 3.55 0 0-3.5-.08-5.16-.08H6.84l-2.6.08v-.6c1.74-.18 1.9-.3 1.9-1.55V6.7c0-1.25-.16-1.37-1.9-1.5v-.6l2.6.07h5.83c1.65 0 3.04-.07 3.04-.07s.04 1.27.13 3.15h-.6c-.43-1.86-.86-2.43-2.65-2.43H9.16z"/>'}
-];
-function openOrder(){
-  const h4=document.querySelector('#share-sheet h4'); if(h4)h4.textContent='สั่งซื้อสินค้า BLOOK';
-  const sub=document.querySelector('#share-sheet .ss-sub'); if(sub)sub.textContent='เลือกช่องทางสั่งซื้อ';
-  const g=document.getElementById('share-grid');
-  g.innerHTML=ORDER_CH.map(o=>`<a class="ss-item" href="${o.u}" target="_blank" rel="noopener" style="text-decoration:none"><span class="ss-ic" style="background:${o.c}"><svg viewBox="0 0 24 24">${o.s}</svg></span>${o.l}</a>`).join('');
-  document.getElementById('share-sheet').classList.add('open');
-}
-
-// Collapse the contact FAB to a single button while scrolling
-window.addEventListener('scroll',()=>{
-  const fab=document.getElementById('contact-fab');
-  if(fab&&fab.classList.contains('open')) fab.classList.remove('open');
-},{passive:true});
-// เติมปุ่มย่อย "สั่งซื้อ" ใน FAB (จาก ORDER_CH) + ปิดเมื่อกดปุ่มย่อย / คลิกที่อื่น
-(function(){
-  var om=document.getElementById('fab-order-mini');
-  if(om && typeof ORDER_CH!=='undefined') om.innerHTML=ORDER_CH.map(o=>`<a class="fab-mini" style="background:${o.c}" href="${o.u}" target="_blank" rel="noopener" title="${o.l}" aria-label="${o.l}"><svg viewBox="0 0 24 24">${o.s}</svg></a>`).join('');
-  var fab=document.getElementById('contact-fab');
-  var fa=fab&&fab.querySelector('.fab-actions');
-  if(fa) fa.addEventListener('click',function(e){ if(e.target.closest('.fab-mini')) fab.classList.remove('open'); });
-  document.addEventListener('click',function(e){ if(fab&&fab.classList.contains('open')&&!fab.contains(e.target)) fab.classList.remove('open'); });
-})();
-</script>
+<script src="studio.js"></script>
+<script src="blook-ui.js"></script>
 </body>
 </html>

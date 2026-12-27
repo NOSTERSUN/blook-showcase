@@ -1,0 +1,61 @@
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-style:italic;font-weight:500;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2);unicode-range:U+0E00-0E7F;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-thai-500-normal.woff2);unicode-range:U+0E00-0E7F;font-weight:500;font-display:swap}
+@media screen {
+ :root{--gold:#835c32;--primary:#2e231c;--neutral:#493e33;--dim:#725f4a;--border:#a0835d45;--fabric:url("media/silk.webp");--bg:#fffbf5;--bg2:#fbf3e7;--bg3:#f3e9dd}
+ body[data-page]{font-family:Plex,"Segoe UI",sans-serif;background-color:#f9f4eb}
+ body[data-page]{background:linear-gradient(115deg,#fffaf5eb,#fffbf3e0),var(--fabric) center/cover fixed}
+ body[data-page="catalog"]{background:linear-gradient(90deg,#efe5d49e,#fcf1e4aa),var(--fabric) center/cover fixed}
+
+ body[data-page] nav{background:#fffbf4ed;border-bottom:1px solid #97723b38;box-shadow:0 6px 26px #4738200a;backdrop-filter:blur(12px);padding-inline:5vw}
+ body[data-page] nav .nav-mark{font:500 30px/1 Cormorant,Georgia,serif;letter-spacing:.155em;color:#32251c}
+ body[data-page] nav .nav-mark span{font:500 8px/1.3 Plex,sans-serif;letter-spacing:.29em;text-align:center}
+ nav .nav-links{gap:clamp(12px,2.4vw,46px)}
+ nav .nav-links a,nav #lang-toggle{font-family:Plex,sans-serif!important;font-size:15px;letter-spacing:.035em}
+ .hero-mini{position:relative;isolation:isolate;background:#f6ebdf;overflow:hidden;padding:145px 5vw 64px}
+ .hero-mini:before{content:'';position:absolute;inset:-4%;z-index:-1;background:linear-gradient(90deg,#fff8ec20,#fff7edeb 41%,#fff7edc9 60%,#ffe8c230),var(--fabric) center 58%/cover;animation:veil 24s ease-in-out infinite alternate}
+ [data-page="journal"] .hero-mini:before{transform:scaleX(-1);background-position:center 72%}
+ [data-page="reviews"] .hero-mini:before{background-position:center 83%}
+ [data-page="article"] .hero-mini:before{background-position:center 94%;opacity:.7}
+ [data-page="about"] .hero-mini:before{background-position:center 39%;opacity:.79}
+ .hero-mini h1,.article h2,.journal h2,.story-sec h2,.about h2,.company-info h2,.rv-platform h2{font-family:Cormorant,Plex,Georgia,serif;line-height:1.24;font-weight:500}
+ .hero-mini h1 em{color:#845b30}
+ .hero-mini .eyebrow{color:#714b27;font-size:12px;letter-spacing:.32em}
+ .hero-mini p{color:#514438}
+ .hero-mini h1,.hero-mini p{white-space:normal;overflow-wrap:anywhere;text-wrap:balance;word-break:normal}
+ .hero-mini h1:lang(th) em{font-style:normal}
+ body[data-page="catalog"] .page.cover{background:linear-gradient(90deg,#fffaf1b8,#fff7eddb),var(--fabric) center/cover}
+ #bk-fab .fab-toggle{background:#573b22}
+ #bk-fab .fab-share svg{fill:#684821}
+ .gallery-wrap,.journal,.rv-platform,.about,.article{background:transparent}
+ .rv-platform:nth-of-type(odd),.story-sec,.company-info{background:#efe1d277}
+ .gallery-wrap{padding:clamp(22px,4.4vw,80px) 5vw}
+ .gov-grid .gov-tile{border-radius:5px;border:none;box-shadow:0 12px 28px -19px #4a2c0d80}
+ .article h2,.article p,.article-lead,.jcard-body{font-family:Plex,sans-serif}
+ .article p,.article-lead{font-size:17px;line-height:1.98;color:#372b22}
+ body[data-page] footer{background:linear-gradient(90deg,#25180eeb,#35281ffa),var(--fabric) center/cover;color:#fbf5ec}
+ body[data-page] footer .foot-copy{color:#f5e5cd}
+ @keyframes veil{from{scale:1}to{scale:1.085}}
+ @media(max-width:1080px){
+  nav .nav-links{gap:14px}
+  nav .nav-links a{font-size:14px}
+ }
+ @media(max-width:900px){
+  .hero-mini{padding:108px 6vw 49px}
+  .nav-links.open{gap:0;background:#fff9ef;max-height:calc(100dvh - 60px);overflow:auto}
+  body[data-page] nav .nav-mark{font-size:24px}
+ }
+ @media(max-width:520px){
+  body[data-page]{background-attachment:scroll}
+  .hero-mini h1{font-size:clamp(27px,7.5vw,36px)}.hero-mini p{font-size:16px}
+  #bk-fab{right:12px;bottom:14px;gap:8px}
+  #bk-fab .fab-toggle,#bk-fab .fab-share{width:44px;height:44px}
+  #bk-fab .fab-toggle svg{width:20px;height:20px}
+  [data-page="article"] .hero-mini h1{font-size:29px}
+  .cat-bar-actions{gap:4px}
+ }
+ @media(prefers-reduced-motion:reduce){.hero-mini:before{animation:none}}
+}

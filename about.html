@@ -14,8 +14,7 @@
 <meta property="og:url" content="https://blookliving.com/about.html">
 <meta property="og:image" content="https://blookliving.com/assets/Sofa/SOFA_OVERVIEW/sofa-overview-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -94,7 +93,7 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   .nav-links.open{display:flex}
   .nav-links a{font-size:.92rem;letter-spacing:.1em;padding:14px 2px;width:100%;border-bottom:1px solid var(--border)}
   #lang-toggle{font-size:.92rem!important;letter-spacing:.1em!important;padding:14px 2px!important;text-align:left;width:100%;opacity:1}
-  #admin-btn{padding:12px 2px;width:100%}
+
   .nav-exp{display:none}
   .hero-mini{padding:100px 20px 50px}
   .about{padding:60px 20px}
@@ -103,8 +102,9 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   footer{padding:30px 20px;flex-direction:column;text-align:center}
 }
 </style>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><script defer src="light.js"></script>
 </head>
-<body>
+<body data-page="about">
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -112,16 +112,13 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   </a>
   <button class="nav-toggle" id="nav-toggle" aria-label="เมนู" onclick="this.classList.toggle('open');document.getElementById('nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
   <div class="nav-links" id="nav-links">
-    <a href="index.html#products" data-th="สินค้า" data-en="Products">สินค้า</a>
+    <a href="index.html#collection" data-th="สินค้า" data-en="Products">สินค้า</a>
     <a href="gallery.html" data-th="แกลเลอรี" data-en="Gallery">แกลเลอรี</a>
     <a href="journal.html" data-th="บทความ" data-en="Journal">บทความ</a>
     <a href="reviews.html" data-th="รีวิว" data-en="Reviews">รีวิว</a>
     <a href="index.html#contact" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
     <a href="catalog.html" data-th="แคตตาล็อก" data-en="Catalog">แคตตาล็อก</a>
     <button id="lang-toggle" style="background:none;border:none;color:var(--gold);font-size:.8rem;letter-spacing:.15em;cursor:pointer;font-family:inherit;padding:0;opacity:.7;transition:opacity .3s" title="Toggle Language">EN</button>
-    <a id="admin-btn" href="admin.html" style="text-decoration:none;opacity:.5;transition:opacity .3s;display:inline-flex;align-items:center;justify-content:center" title="BKTAX Admin">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#B8860B" style="display:block"><path d="M12 2L2 12l10 10 10-10z"/></svg>
-    </a>
   </div>
 </nav>
 

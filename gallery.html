@@ -14,8 +14,7 @@
 <meta property="og:url" content="https://blookliving.com/gallery.html">
 <meta property="og:image" content="https://blookliving.com/assets/Sofa/SOFA_OVERVIEW/sofa-overview-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Noto+Serif+Thai:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--primary:#2D2016;--gold:#A0784A;--gold-light:#C9A96E;--gold-dim:#8B6B3D;--bg:#FFFFFF;--bg2:#FAF8F5;--bg3:#F2EDE6;--neutral:#6B5E50;--dim:#9A8E7F;--border:rgba(160,120,74,.12);--border2:rgba(160,120,74,.30)}
@@ -87,15 +86,16 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   .nav-links.open{display:flex}
   .nav-links a{font-size:.92rem;letter-spacing:.1em;padding:14px 2px;width:100%;border-bottom:1px solid var(--border)}
   #lang-toggle{font-size:.92rem!important;letter-spacing:.1em!important;padding:14px 2px!important;text-align:left;width:100%;opacity:1}
-  #admin-btn{padding:12px 2px;width:100%}
+
   .hero-mini{padding:100px 20px 44px}
   .hero-mini p{font-size:clamp(.55rem,2.9vw,1.05rem);white-space:nowrap;letter-spacing:0}
   .gov-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.gallery-wrap{padding:36px 16px}
   footer{padding:30px 20px;flex-direction:column;text-align:center}
 }
 </style>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><script defer src="light.js"></script>
 </head>
-<body>
+<body data-page="gallery">
 
 <nav>
   <a href="index.html" class="nav-logo">
@@ -103,16 +103,13 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
   </a>
   <button class="nav-toggle" id="nav-toggle" aria-label="เมนู" onclick="this.classList.toggle('open');document.getElementById('nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
   <div class="nav-links" id="nav-links">
-    <a href="index.html#products" data-th="สินค้า" data-en="Products">สินค้า</a>
+    <a href="index.html#collection" data-th="สินค้า" data-en="Products">สินค้า</a>
     <a href="gallery.html" data-th="แกลเลอรี" data-en="Gallery" style="color:var(--primary)">แกลเลอรี</a>
     <a href="journal.html" data-th="บทความ" data-en="Journal">บทความ</a>
     <a href="reviews.html" data-th="รีวิว" data-en="Reviews">รีวิว</a>
     <a href="index.html#contact" data-th="ติดต่อเรา" data-en="Contact">ติดต่อเรา</a>
     <a href="catalog.html" data-th="แคตตาล็อก" data-en="Catalog">แคตตาล็อก</a>
     <button id="lang-toggle" style="background:none;border:none;color:var(--gold);font-size:.8rem;letter-spacing:.15em;cursor:pointer;font-family:inherit;padding:0;opacity:.7;transition:opacity .3s" title="Toggle Language">EN</button>
-    <a id="admin-btn" href="admin.html" style="text-decoration:none;opacity:.5;transition:opacity .3s;display:inline-flex;align-items:center;justify-content:center" title="BKTAX Admin">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#B8860B" style="display:block"><path d="M12 2L2 12l10 10 10-10z"/></svg>
-    </a>
   </div>
 </nav>
 
@@ -147,7 +144,7 @@ footer{background:var(--primary);border-top:1px solid var(--border);padding:40px
 // วิธีจัดการ: เพิ่มรูปใหม่ลงโฟลเดอร์ assets/gallery/ แล้วเพิ่มชื่อไฟล์ในลิสต์นี้ / ลบออกจากลิสต์เพื่อเอารูปออกจากเว็บ (ดู assets/gallery/README.txt)
 const ALL_GALLERY=[
   // ไลฟ์สไตล์ (รูปจริง/บรรยากาศจริง) — แสดงก่อน
-  'assets/gallery/lifestyle-01.jpg','assets/gallery/lifestyle-02.png','assets/gallery/lifestyle-03.jpg','assets/gallery/lifestyle-04.jpg','assets/gallery/lifestyle-05.jpg','assets/gallery/lifestyle-06.jpg','assets/gallery/lifestyle-07.jpg','assets/gallery/lifestyle-08.jpg','assets/gallery/lifestyle-09.png','assets/gallery/lifestyle-10.png','assets/gallery/lifestyle-11.png',
+  'assets/gallery/lifestyle-01.jpg','assets/gallery/living-pocket-04-knit.webp','assets/gallery/lifestyle-02.png','assets/gallery/lifestyle-03.jpg','assets/gallery/lifestyle-04.jpg','assets/gallery/lifestyle-05.jpg','assets/gallery/lifestyle-06.jpg','assets/gallery/lifestyle-07.jpg','assets/gallery/lifestyle-08.jpg','assets/gallery/lifestyle-09.png','assets/gallery/lifestyle-10.png','assets/gallery/lifestyle-11.png',
   'assets/gallery/lifestyle-12.jpg','assets/gallery/lifestyle-13.jpg','assets/gallery/lifestyle-14.jpg','assets/gallery/lifestyle-15.jpg','assets/gallery/lifestyle-16.jpg','assets/gallery/lifestyle-17.jpg','assets/gallery/lifestyle-18.jpg','assets/gallery/lifestyle-19.jpg','assets/gallery/lifestyle-20.jpg','assets/gallery/lifestyle-22.jpg','assets/gallery/lifestyle-24.jpg','assets/gallery/lifestyle-25.jpg','assets/gallery/lifestyle-26.jpg','assets/gallery/lifestyle-27.jpg','assets/gallery/lifestyle-28.jpg','assets/gallery/lifestyle-29.jpg','assets/gallery/lifestyle-30.jpg','assets/gallery/lifestyle-31.jpg',
   // สินค้า (เหลือเฉพาะไฟล์ที่มีจริงในโฟลเดอร์ หลังคัดออก)
   'assets/gallery/sofa-01.jpg','assets/gallery/sofa-02.jpg','assets/gallery/sofa-03.jpg','assets/gallery/sofa-04.jpg',

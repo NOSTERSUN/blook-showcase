@@ -12,7 +12,7 @@
   var _selfBase='assets/';
   try{ var _cs0=document.currentScript; if(_cs0&&_cs0.src) _selfBase=_cs0.src.replace(/share-story\.js.*$/,''); }catch(e){}
   var LOGO=new Image(), LOGO_OK=false; LOGO.crossOrigin='anonymous';
-  LOGO.onload=function(){ LOGO_OK=true; }; LOGO.src=_selfBase+'blook-logo.png';
+  LOGO.onload=function(){ LOGO_OK=true; }; LOGO.src=_selfBase+'blook-logo.webp';
 
   function sameOrigin(src){ try{ var u=new URL(src, location.href); return (u.origin===location.origin)? u.href : u.pathname.replace(/^\//,''); }catch(e){ return src; } }
   function prettyUrl(u){ try{ return (u||'https://blookliving.com').replace(/^https?:\/\//,'').replace(/\/+$/,''); }catch(e){ return 'blookliving.com'; } }
