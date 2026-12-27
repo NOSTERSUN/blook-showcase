@@ -33,6 +33,8 @@ function renderChosen(){
   if(!pic)continue;
   const img=pic.querySelector('img');
   if(img.getAttribute('src')!==pickFile(slot))img.src=pickFile(slot);
+  /* alt: คำบรรยายภาพ + ชื่อสินค้า เพื่อให้ Google และ AI อ่านรูปออก (เพิ่ม 2026-12-27) */
+  img.alt=photoSets[slot][picks[slot]][lang?2:1]+' — '+(k==='50'?'BLOOK Pocket Hotel Collection':'BLOOK Argo Pillow');
   img.style.objectPosition=photoSets[slot][picks[slot]][3];
   pic.classList.toggle('packshot',slot===1&&picks[1]===1);
   if(slot===2){
@@ -154,7 +156,7 @@ function translate(){
  const nav=items.map(it=>`<button data-product="${it.k}">${it.card} ${icon('arrow')}</button>`).join('');
  sub.innerHTML=`<a href="#collection">${txt('collection')}</a>${nav}<a class="sm" href="#scents">${txt('choose')}</a><a class="sm" href="#voices">${txt('shortRv')}</a>${info()}`;
  $('#footlinks').innerHTML=info();
- $('#lineup').innerHTML=items.map(it=>`<button class="card" data-product="${it.k}"><span class="card-pic"><img loading="lazy" alt="" src="${asset(it.img)}"></span><span class="card-info"><strong>${it.card}</strong>${icon('plus')}</span><small>${it.cap[lang]}</small></button>`).join('');
+ $('#lineup').innerHTML=items.map(it=>`<button class="card" data-product="${it.k}"><span class="card-pic"><img loading="lazy" alt="${(it.cap[lang]+' — '+(it.full.includes('BLOOK')?it.full:'BLOOK '+it.full)).replace(/"/g,'&quot;')}" src="${asset(it.img)}"></span><span class="card-info"><strong>${it.card}</strong>${icon('plus')}</span><small>${it.cap[lang]}</small></button>`).join('');
  renderChosen();refreshHero();showScents();labels();
  document.dispatchEvent(new CustomEvent('blook:lang',{detail:lang?'en':'th'}));
 }
@@ -232,7 +234,7 @@ function search(){
     it.k==='pillow'?'หมอน หมอนสุขภาพ argo pillow':'',
     it.k==='sofa'?'โซฟา togo เก้าอี้ sofa น้ำตาล ส้ม ขาว เหลือง brown orange white yellow':''
    ].join(' ').toLowerCase().includes(term));
-  $('#matches').innerHTML=match.map(it=>`<button class="result" data-product="${it.k}"><img src="${asset(it.img)}" alt=""><span>${it.card} · ${it.cap[lang]}</span>${icon('arrow')}</button>`).join('')||'<p>'+txt('empty')+'</p>';
+  $('#matches').innerHTML=match.map(it=>`<button class="result" data-product="${it.k}"><img src="${asset(it.img)}" alt="${(it.cap[lang]+' — '+(it.full.includes('BLOOK')?it.full:'BLOOK '+it.full)).replace(/"/g,'&quot;')}"><span>${it.card} · ${it.cap[lang]}</span>${icon('arrow')}</button>`).join('')||'<p>'+txt('empty')+'</p>';
  };q.oninput();q.focus();
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');

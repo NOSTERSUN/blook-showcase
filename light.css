@@ -165,3 +165,14 @@ header nav>.staff-link{margin-left:0}
   .staff-link{transition:none}
   .staff-link:hover,.staff-link:focus-visible{transform:none}
 }
+
+/* บรรทัดคีย์เวิร์ดใน H1 หน้าแรก (เพิ่ม 2026-12-27)
+   ย้ายมาจาก <p id="heroLine"> เพื่อให้ H1 มีคำที่คนค้นหาจริง
+   ขนาด/สี/ความกว้าง ใช้กฎ .headline p เดิมใน studio.css ทุก breakpoint
+   ช่องไฟ: ย้าย margin-bottom เดิมของ h1 มาเป็น margin-top ของบรรทัดนี้
+   ผลคือระยะทุกจอเท่าของเดิมเป๊ะ (วัดเทียบแล้ว 1440 และ 375) */
+.headline .h1-line{display:block;font-family:Plex,"Segoe UI",sans-serif;font-weight:400;
+  letter-spacing:normal;text-transform:none;margin-top:clamp(22px,3.5svh,42px)}
+.headline h1{margin-bottom:0}
+@media(max-aspect-ratio:9/8){.headline .h1-line{margin-top:17px}}
+@media(min-aspect-ratio:9/8) and (max-height:590px){.headline .h1-line{margin-top:12px}}

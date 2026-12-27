@@ -50,7 +50,7 @@ nav .tiny{width:14px;height:14px}
 .headline .micro{color:#f3dec4}
 h1{font-size:clamp(92px,min(8.8vw,15svh),170px);line-height:.84;letter-spacing:-.04em;margin:30px 0 24px}
 h1 em{font-weight:500}
-.headline p{font-size:clamp(17px,1.25vw,24px);text-wrap:balance;color:#fff9f2;line-height:1.65;max-width:32em}
+.headline p,.headline .h1-line{font-size:clamp(17px,1.25vw,24px);text-wrap:balance;color:#fff9f2;line-height:1.65;max-width:32em}
 .actions{margin-top:32px;gap:31px}
 .solid{min-height:52px;padding:13px 24px;font-size:16px;font-weight:500;gap:34px;color:white;background:var(--ink);border-radius:2px;transition:background .23s,color .23s}
 .solid.light{color:#282119;background:var(--paper)}
@@ -148,7 +148,7 @@ dialog.cinema{width:min(48svh,88vw);background:#1d1610}
   nav{gap:20px;font-size:14px}
   .headline{width:68%}
   h1{font-size:89px}
-  .headline p{font-size:16px;max-width:385px}
+  .headline p,.headline .h1-line{font-size:16px;max-width:385px}
   .scene img{width:93%}
   .scene:after{background:linear-gradient(90deg,#281d14fa 1%,#281d14a1 42%,#281d1410 78%),linear-gradient(0deg,#190e036b,transparent 26%)}
   #lineup{grid-template-columns:repeat(3,1fr);row-gap:30px}
@@ -178,7 +178,7 @@ dialog.cinema{width:min(48svh,88vw);background:#1d1610}
   h2{font-size:41px}
   .stage{height:clamp(560px,77svh,720px);align-items:flex-start}
   .headline{padding:47px 6vw 0;width:100%}
-  .headline p{font-size:15.5px;max-width:82%;line-height:1.5}
+  .headline p,.headline .h1-line{font-size:15.5px;max-width:82%;line-height:1.5}
   h1{font-size:clamp(65px,17vw,85px);margin:18px 0}
   .micro{font-size:10px;gap:10px;letter-spacing:.18em}
   .micro:before{width:24px}
@@ -257,7 +257,7 @@ header nav{font-size:16px}
 .headline>*{animation:arrive 1.15s cubic-bezier(.17,.78,.26,1) backwards}
 .headline .micro{font-size:11px;letter-spacing:.26em;color:var(--champagne);animation-delay:.04s}
 .headline .micro:before{width:44px}
-.headline p{animation-delay:.26s;max-width:42vw;color:#fff8ef;font-size:clamp(16px,1.28vw,24px);font-weight:400;line-height:1.6}
+.headline p,.headline .h1-line{animation-delay:.26s;max-width:42vw;color:#fff8ef;font-size:clamp(16px,1.28vw,24px);font-weight:400;line-height:1.6}
 h1{font-size:clamp(78px,min(9.3vw,16svh),205px);line-height:.84;letter-spacing:-.045em;margin:clamp(20px,3.6svh,45px) 0 clamp(22px,3.5svh,42px);color:#fffaf2;animation-delay:.13s!important}
 h1 em{color:var(--champagne);font-weight:500;letter-spacing:-.043em}
 .actions{margin-top:clamp(22px,4svh,46px);animation-delay:.4s;gap:32px}
@@ -303,7 +303,7 @@ h1 em{color:var(--champagne);font-weight:500;letter-spacing:-.043em}
  .scene:nth-child(2) img,.scene:nth-child(3) img{width:100%;mask-image:none;object-position:center center}
  .headline{width:100%;padding:0 5vw max(104px,12svh);margin:0;text-align:center;display:flex;align-items:center;flex-direction:column}
  .headline .micro{display:none}
- .headline p{font-size:clamp(14px,3.7vw,18px);max-width:100%;line-height:1.5}
+ .headline p,.headline .h1-line{font-size:clamp(14px,3.7vw,18px);max-width:100%;line-height:1.5}
  h1{font-size:min(12vw,10.3svh);margin:0 0 17px;line-height:.98}
  h1 br{display:none}
  h1 em{margin-left:.23em}
@@ -330,7 +330,7 @@ h1 em{color:var(--champagne);font-weight:500;letter-spacing:-.043em}
  .nav-left>button{width:32px}
  #cinemaMotion{width:42px;height:42px}
  .dial{width:44px;height:44px}
- .headline p{max-width:82%;text-wrap:balance}
+ .headline p,.headline .h1-line{max-width:82%;text-wrap:balance}
 }
 @media(max-width:365px){
  header .brand{font-size:23px}
@@ -345,7 +345,7 @@ h1 em{color:var(--champagne);font-weight:500;letter-spacing:-.043em}
  .headline{margin-top:36px}
  .headline .micro,.down{display:none}
  .stage{height:max(380px,100svh)}
- .headline p{font-size:14px;max-width:47vw}
+ .headline p,.headline .h1-line{font-size:14px;max-width:47vw}
  h1{font-size:min(8vw,14svh);margin:0 0 12px;line-height:.91}
  .actions{margin-top:14px}
  .hero-nav{bottom:6px}
@@ -356,7 +356,7 @@ h1 em{color:var(--champagne);font-weight:500;letter-spacing:-.043em}
 @media(max-aspect-ratio:9/8){
  h1 em{margin-left:0}
  .s1 h1 em,.s2 h1 em{margin-left:.24em}
- .s0 .headline p{max-width:98%}
+ .s0 .headline p,.headline .h1-line{max-width:98%}
 }
 @media(min-aspect-ratio:3/4) and (max-aspect-ratio:9/8){
  .scene.motion-scene img,.scene.motion-scene video{object-position:50% 64%}
