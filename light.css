@@ -127,3 +127,41 @@
 @media print {
   .light-ready::before,.light-ready::after {animation:none!important}
 }
+
+/* ===============================================================
+   ปุ่มเพชร BLOOK Admin   (เพิ่ม 2026-12-27)
+   ปุ่มลับสำหรับทีมงาน -> https://packingrec.netlify.app/
+   วางไว้ที่ light.css เพราะทั้ง 18 หน้าที่มี nav โหลดไฟล์นี้ร่วมกัน
+   ไอคอนเป็น data-URI ของ SVG เพชรเจียระไน จะได้ไม่ต้องคัดลอกโค้ด SVG ซ้ำ 18 หน้า
+   =============================================================== */
+.staff-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;width:44px;height:44px;          /* พื้นที่กด 44x44 */
+  margin:0;padding:0;border:0;border-radius:50%;
+  background-color:transparent;                   /* โปร่งใส ไม่มีกรอบ */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C5A36A' stroke-width='1.15' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M8.2 2.9h7.6L21 9.1 12 21.2 3 9.1l5.2-6.2Z'/%3E%3Cpath d='M3 9.1h18'/%3E%3Cpath d='M8.2 2.9 6.2 9.1 12 21.2 17.8 9.1 15.8 2.9'/%3E%3Cpath d='M12 2.9v6.2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:50% 50%;
+  background-size:21px 21px;                      /* ขนาดไอคอน 21px */
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+  transition:transform .25s ease,filter .25s ease;/* 250ms */
+}
+.staff-link:hover,.staff-link:focus-visible{      /* แสงทองสะท้อนเบา ๆ */
+  transform:scale(1.08);
+  filter:drop-shadow(0 0 5px rgba(197,163,106,.60)) drop-shadow(0 0 13px rgba(197,163,106,.30));
+}
+.staff-link:active{transform:scale(1.02)}
+
+/* หน้ารอง+บทความ: nav เป็น flex/space-between
+   ดัน .nav-links (เดสก์ท็อป) และ .nav-toggle (มือถือ) ไปชิดขวา
+   ปุ่มเพชรจะได้ต่อท้ายขวาสุด โดยเมนูเดิมไม่เลื่อนไปกลางจอ */
+nav>.nav-links,nav>.nav-toggle{margin-left:auto}
+nav>.staff-link{margin-left:16px}                 /* เว้นจากปุ่มขวาสุด 16px */
+/* หน้าแรก: ใช้ระยะ gap ของ header เดิม ให้จังหวะตรงกับปุ่มภาษา/ค้นหา/ตะกร้า */
+header nav>.staff-link{margin-left:0}
+/* แคตตาล็อก: .cat-bar-actions มี gap 10px อยู่แล้ว เติมอีก 6 ให้ครบ 16 */
+.cat-bar-actions>.staff-link{margin-left:6px}
+
+@media(prefers-reduced-motion:reduce){
+  .staff-link{transition:none}
+  .staff-link:hover,.staff-link:focus-visible{transform:none}
+}
