@@ -431,6 +431,26 @@ async function downloadCatalog(){
   document.body.classList.add('exporting');
   var _catEl=document.querySelector('.catalog'); if(_catEl) _catEl.style.zoom='1';
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+
+  // บังคับโหลดรูป lazy ให้ครบก่อนวาด PDF  (เพิ่ม 2026-12-27)
+  // รูปในแคตตาล็อก 31 จาก 35 ใบเป็น loading="lazy" เพื่อให้หน้าเว็บเบา
+  // แต่ html2canvas วาดจาก DOM ตามที่เป็น รูปที่ยังไม่โหลดจะออกมาเป็นช่องว่างในไฟล์ PDF
+  // จึงต้องสลับเป็น eager แล้วรอให้โหลดเสร็จก่อน
+  {
+    const imgs = [...document.images];
+    imgs.forEach(im => { if (im.loading === 'lazy') im.loading = 'eager'; });
+    await Promise.all(imgs.map(im => {
+      if (im.complete && im.naturalWidth > 0) return Promise.resolve();
+      return new Promise(res => {
+        let done = false;
+        const fin = () => { if (done) return; done = true;
+          im.removeEventListener('load', fin); im.removeEventListener('error', fin); res(); };
+        im.addEventListener('load', fin); im.addEventListener('error', fin);
+        setTimeout(fin, 10000);   // กันค้าง ถ้ารูปใดโหลดไม่ได้ก็ไปต่อ
+      });
+    }));
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  }
   try{
     if(!window.jspdf||!window.html2canvas){window.print();return} const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
