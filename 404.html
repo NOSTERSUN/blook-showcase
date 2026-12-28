@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ไม่พบหน้านี้ | BLOOK LIVING — The Class of Calm</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#1A0F08">
+<meta name="description" content="ไม่พบหน้าที่คุณกำลังมองหา — กลับสู่หน้าแรกของ BLOOK LIVING หรือเลือกดูสินค้า แคตตาล็อก แกลเลอรี และบทความได้จากที่นี่">
+<!-- ทุกลิงก์และทุกไฟล์ในหน้านี้ใช้พาธแบบ absolute เพราะ GitHub Pages
+     เสิร์ฟหน้านี้ที่ URL ไหนก็ได้ เช่น /articles/xxx แล้ว path เดิมจะเพี้ยน -->
+<style>
+@font-face{font-family:BLSerif;src:url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:BLSerif;src:url(/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:BLText;src:url(/fonts/ibm-plex-sans-thai-thai-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0E00-0E7F}
+@font-face{font-family:BLText;src:url(/fonts/ibm-plex-sans-thai-thai-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0E00-0E7F}
+@font-face{font-family:BLText;src:url(/fonts/ibm-plex-sans-thai-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:BLText;src:url(/fonts/ibm-plex-sans-thai-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+2000-206F}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#2D2016;--gold:#A0784A;--gold-light:#C9A96E;--bg:#FFFFFF;--bg2:#FAF8F5;--bg3:#F2EDE6;--neutral:#6B5E50;--dim:#9A8E7F;--border:rgba(160,120,74,.14);--border2:rgba(160,120,74,.32)}
+html{overflow-x:hidden}
+body{font-family:BLText,'Inter','IBM Plex Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--primary);line-height:1.65;overflow-x:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+::selection{background:var(--gold-light);color:#fff}
+a{color:inherit}
+.wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px clamp(18px,5vw,56px) 56px;position:relative}
+.wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 440px at 50% 8%,rgba(201,169,110,.17),transparent 68%);pointer-events:none}
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;margin-bottom:clamp(30px,6vw,52px);position:relative}
+.brand b{font-family:BLSerif,'Cormorant Garamond',serif;font-size:clamp(1.6rem,5vw,2.1rem);font-weight:500;font-style:italic;color:var(--gold);letter-spacing:-.02em;line-height:1}
+.brand small{font-size:.5rem;letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+.code{font-family:BLSerif,'Cormorant Garamond',serif;font-size:clamp(5.4rem,21vw,10.5rem);font-weight:500;line-height:.86;letter-spacing:-.045em;background:linear-gradient(170deg,var(--gold-light),var(--gold) 52%,#7E5B33);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.rule{width:54px;height:1px;background:var(--border2);margin:clamp(22px,5vw,34px) auto clamp(18px,4vw,26px);position:relative}
+h1{font-family:BLSerif,'Cormorant Garamond',serif;font-size:clamp(1.5rem,5.4vw,2.3rem);font-weight:500;letter-spacing:-.015em;line-height:1.3;position:relative}
+.lead{color:var(--neutral);font-size:clamp(.92rem,2.6vw,1.02rem);max-width:30rem;margin:14px auto 0;position:relative}
+.asked{margin-top:18px;font-size:.78rem;color:var(--dim);word-break:break-all;max-width:32rem;position:relative}
+.asked code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:3px 8px;color:var(--neutral);display:inline-block;margin-top:5px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(28px,6vw,40px);position:relative}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:13px 26px;border-radius:999px;text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:.01em;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn.solid{background:var(--primary);color:#fff;box-shadow:0 8px 22px rgba(45,32,22,.2)}
+.btn.solid:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(45,32,22,.27)}
+.btn.ghost{border:1px solid var(--border2);color:var(--primary);background:#fff}
+.btn.ghost:hover{background:var(--bg2);transform:translateY(-2px)}
+.links{margin-top:clamp(38px,7vw,56px);width:100%;max-width:760px;position:relative}
+.links h2{font-size:.63rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px}
+.tile{display:flex;align-items:center;gap:11px;min-height:56px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--bg2);text-decoration:none;text-align:left;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.tile:hover{border-color:var(--border2);background:#fff;transform:translateY(-2px)}
+.tile svg{width:19px;height:19px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tile span{font-size:.87rem;font-weight:500;line-height:1.35}
+footer{border-top:1px solid var(--border);padding:22px 20px;text-align:center;font-size:.74rem;color:var(--dim);background:var(--bg2)}
+.lang{position:absolute;top:18px;right:clamp(16px,5vw,40px);display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 16px;border:1px solid var(--border2);border-radius:999px;background:rgba(255,255,255,.9);font:inherit;font-size:.76rem;font-weight:500;letter-spacing:.09em;color:var(--neutral);cursor:pointer;z-index:3}
+.lang:hover{background:#fff;color:var(--primary)}
+.lang svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<button class="lang" id="lang" type="button" aria-label="เปลี่ยนภาษา / Change language">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z"/></svg>
+  <em id="lang-label" style="font-style:normal">EN</em>
+</button>
+
+<main class="wrap">
+  <a class="brand" href="/"><b>BLOOK</b><small>The Class of Calm</small></a>
+
+  <div class="code" aria-hidden="true">404</div>
+  <div class="rule"></div>
+
+  <h1 data-th="ไม่พบหน้าที่คุณกำลังมองหา" data-en="We couldn’t find that page">ไม่พบหน้าที่คุณกำลังมองหา</h1>
+  <p class="lead" data-th="หน้านี้อาจถูกย้าย เปลี่ยนชื่อ หรือลิงก์ที่คุณกดมาอาจพิมพ์ไม่ครบ ลองเริ่มใหม่จากหน้าแรก หรือเลือกจากรายการด้านล่างได้เลย" data-en="This page may have moved or been renamed, or the link you followed was incomplete. Start again from the home page, or pick from the list below.">หน้านี้อาจถูกย้าย เปลี่ยนชื่อ หรือลิงก์ที่คุณกดมาอาจพิมพ์ไม่ครบ ลองเริ่มใหม่จากหน้าแรก หรือเลือกจากรายการด้านล่างได้เลย</p>
+
+  <p class="asked" id="asked" hidden><span data-th="ที่อยู่ที่เปิด" data-en="Address requested">ที่อยู่ที่เปิด</span><br><code id="asked-url"></code></p>
+
+  <div class="cta">
+    <a class="btn solid" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.3V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.3"/></svg>
+      <span data-th="กลับหน้าแรก" data-en="Back to home">กลับหน้าแรก</span>
+    </a>
+    <a class="btn ghost" href="/index.html#collection">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg>
+      <span data-th="ดูสินค้าทั้งหมด" data-en="See all products">ดูสินค้าทั้งหมด</span>
+    </a>
+  </div>
+
+  <nav class="links" aria-label="ลิงก์ที่ใช้บ่อย">
+    <h2 data-th="ไปต่อที่" data-en="Go to">ไปต่อที่</h2>
+    <div class="grid">
+      <a class="tile" href="/catalog.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v15c-2-2-6-3-10-2V4c4-1 8 0 10 2 2-2 6-3 10-2v15c-4-1-8 0-10 2"/></svg>
+        <span data-th="แคตตาล็อกสินค้า" data-en="Product catalogue">แคตตาล็อกสินค้า</span>
+      </a>
+      <a class="tile" href="/gallery.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg>
+        <span data-th="แกลเลอรี" data-en="Gallery">แกลเลอรี</span>
+      </a>
+      <a class="tile" href="/journal.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l4 4v14H5Zm11 0v4h4M8 12h8M8 16h5"/></svg>
+        <span data-th="บทความ" data-en="Journal">บทความ</span>
+      </a>
+      <a class="tile" href="/reviews.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>
+        <span data-th="รีวิวจากลูกค้า" data-en="Customer reviews">รีวิวจากลูกค้า</span>
+      </a>
+      <a class="tile" href="/about.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 11v6M12 7.5h.01"/></svg>
+        <span data-th="เกี่ยวกับเรา" data-en="About us">เกี่ยวกับเรา</span>
+      </a>
+      <a class="tile" href="https://line.me/R/ti/p/@blookliving" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a9.6 9.6 0 1 1 4 2.5L3 22ZM8 12h.3m3.5 0h.3m3.5 0h.3"/></svg>
+        <span data-th="สอบถามทาง LINE" data-en="Ask us on LINE">สอบถามทาง LINE</span>
+      </a>
+    </div>
+  </nav>
+</main>
+
+<footer>© <span id="yr">2026</span> BLOOK LIVING · <span data-th="บริษัท บลู๊ค ลิฟวิ่ง จำกัด" data-en="Blook Living Co., Ltd.">บริษัท บลู๊ค ลิฟวิ่ง จำกัด</span></footer>
+
+<script>
+(function(){
+  'use strict';
+  var html=document.documentElement;
+  /* แสดง URL ที่เปิดไม่เจอ ใช้ textContent เท่านั้น ไม่แตะ innerHTML */
+  try{
+    var path=location.pathname, p=path+location.search;
+    if(path && path!=='/' && path!=='/404.html' && path!=='/index.html'){
+      document.getElementById('asked-url').textContent=p;
+      document.getElementById('asked').hidden=false;
+    }
+  }catch(e){}
+
+  try{ document.getElementById('yr').textContent=new Date().getFullYear(); }catch(e){}
+
+  /* ใช้คีย์ภาษาเดียวกับทั้งเว็บ เพื่อให้ตรงกับที่ผู้เข้าชมเลือกไว้ */
+  var KEY='blook-lang';
+  function read(){ try{ return localStorage.getItem(KEY)||'th'; }catch(e){ return 'th'; } }
+  function apply(lang){
+    var en=lang==='en';
+    html.lang=en?'en':'th';
+    var n=document.querySelectorAll('[data-th]'),i;
+    for(i=0;i<n.length;i++){ n[i].textContent=en?n[i].getAttribute('data-en'):n[i].getAttribute('data-th'); }
+    document.getElementById('lang-label').textContent=en?'TH':'EN';
+  }
+  apply(read());
+  document.getElementById('lang').addEventListener('click',function(){
+    var next=read()==='en'?'th':'en';
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+    apply(next);
+  });
+})();
+</script>
+<script src="/assets/analytics.js"></script>
+</body>
+</html>
