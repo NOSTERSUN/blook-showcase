@@ -146,7 +146,7 @@
     return el;
   }
   const bed=section('pillow'), seat=section('sofa');
-  scent.after(bed,seat);
+  (q('#car-experience') || scent).after(bed,seat);
 
   // Hold the previous image underneath the next one while it decodes.
   function show(el,f,contain=false) {

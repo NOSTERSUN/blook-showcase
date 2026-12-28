@@ -115,7 +115,7 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><!-- V7.2: ไอคอนแอปจริงในวิดเจ็ตลอย ต้องมาหลัง CSS เดิม --><link rel="stylesheet" href="living-72.css">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><!-- V7.2: ไอคอนแอปจริงในวิดเจ็ตลอย ต้องมาหลัง CSS เดิม --><link rel="stylesheet" href="living-72.css?v=7161">
 <!-- V7.11: rabop watsadu - must load after living-72.css -->
 <link rel="stylesheet" href="living-materials.css"><script defer src="light.js"></script>
 <script type="application/ld+json">
@@ -156,7 +156,8 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
 </script>
 <link rel="stylesheet" href="construction.css?v=4">
 <link rel="stylesheet" href="catalog-edition.css?v=4">
-<link rel="stylesheet" href="catalog-inside.css?v=713">
+<link rel="stylesheet" href="catalog-inside.css?v=714">
+<link rel="stylesheet" href="blook-bar.css?v=715">
 </head>
 <body data-page="catalog">
 
@@ -486,7 +487,7 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
 </div>
 <script src="assets/contact-widget.js"></script>
 <!-- V7.2: ต้องมาหลัง contact-widget.js เพราะไปแทนไอคอนในวิดเจ็ตที่สคริปต์นั้นสร้าง -->
-<script src="living-72.js"></script>
+<script src="living-72.js?v=7161"></script>
 <!-- V7.11: last script. It attaches to buttons and sections that studio.js,
      living-71.js and living-72.js build first, so it must not be async. -->
 <script src="living-materials.js?v=r09m"></script>
@@ -595,5 +596,6 @@ async function downloadCatalog(){
   finally{ document.body.classList.remove('exporting'); if(typeof bkFitCatalog==='function') bkFitCatalog(); btn.disabled=false; btn.style.opacity=''; btn.innerHTML=orig; }
 }
 </script>
+<script src="blook-bar.js?v=715"></script>
 </body>
 </html>

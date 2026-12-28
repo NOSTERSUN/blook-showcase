@@ -2,18 +2,14 @@
  const one=s=>document.querySelector(s);
  const all=s=>Array.from(document.querySelectorAll(s));
  const root=document.documentElement;
- const scents=[
-  ['Four Seasons','#f4ecdf','#694426'],
-  ['Marriott','#f4e7e4','#702533'],
-  ['Shangri-La','#eaecdf','#414927'],
-  ['Sheraton','#e6ebef','#1c324c']
- ].map(([name,shade,accent])=>{
+ const scents=BLOOK_CAR.map(({name,shade,accent})=>{
    const {mood,thai,notes}=BLOOK_SCENTS[name];
    return [name,shade,accent,...mood,thai,notes];
  });
  const variants=all('.variants button'), views=all('.view-switch button'), zoom=one('#zoom');
  const localText=all('[data-en]').map(el=>[el,el.textContent,el.dataset.en]);
- let en=false, current=0, packed=false;
+ const initial=new URLSearchParams(location.search);
+ let en=false, current=carIndex(initial.get('car')), packed=initial.get('view')==='pack';
  try{en=localStorage.getItem('blook-lang')==='en'}catch{}
  const t=(th,eng)=>en?eng:th;
  const attr=(selector,value)=>one(selector).setAttribute('aria-label',value);
@@ -34,9 +30,11 @@
    const dt=document.createElement('dt'),dd=document.createElement('dd');
    dt.textContent=['Top','Middle','Base'][i];dd.textContent=v;dl.append(dt,dd);
   });
-  const link=one('#contact'),id='BLOOK Car Fragrance '+number+' '+name+' 8 ml';
+  const link=one('#contact');
+  const choice=carSelection(current,packed,en);
+  one('#shop-car').href='index.html?'+choice.query+'&buy=car#car-experience';
   link.querySelector('span').textContent=t('สอบถาม '+name+' ทาง LINE','Ask about '+name+' on LINE');
-  link.href='https://line.me/R/oaMessage/%40blookliving/?'+encodeURIComponent(t('สนใจ '+id+' ขอทราบราคาและช่องทางสั่งซื้อ','Hello, could you share the price and availability of '+id+'?'));
+  link.href=choice.line;
   if(animated&&!matchMedia('(prefers-reduced-motion: reduce)').matches)one('#portrait .scene').animate([{opacity:.4},{opacity:1}],{duration:360,easing:'ease-out'});
  }
  function language(){

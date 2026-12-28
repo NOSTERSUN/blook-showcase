@@ -144,3 +144,8 @@ html:has(dialog[open]){overflow:hidden}
 #zoom{width:min(94vw,calc(100dvh - 78px),960px);padding:50px 0 0;border:0;max-height:100dvh}
 #zoom button{width:44px;height:44px;top:0;right:0}
 #zoom .scene,#portrait .scene{transform:none}
+
+#shop-car{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--accent);color:white;min-height:50px;padding:13px 22px;font-weight:500}
+#shop-car:hover{filter:brightness(1.18)}
+#contact{width:fit-content;min-height:44px;gap:12px;background:none;color:var(--accent);padding:10px 0 5px;border-bottom:1px solid currentColor;margin-top:7px}
+#contact svg{width:17px}

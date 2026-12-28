@@ -58,7 +58,8 @@ function renderChosen(){
 }
 
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
-let lang=0,scent=0,size='50',expanded=true;
+const linkedSize = new URLSearchParams(location.search).get('size');
+let lang=0,scent=0,size=['50','250','gift'].includes(linkedSize)?linkedSize:'50',expanded=true;
 try{lang=Number(localStorage.getItem('blook-lang')==='en')}catch{}
 const words={
  helpLine:['ปรึกษาเรื่องกลิ่น สี หรือการเลือกของขวัญกับทีม BLOOK','Ask our team about scents, colours and gifts.'],
@@ -226,6 +227,93 @@ const carPhotos=[
  frame('media/car-hotel.jpg','ทั้ง 4 กลิ่น','All four scents','50% 50%'),
  frame('media/car-hero.jpg','บรรยากาศในรถ','Inside the car','50% 50%')
 ];
+// A collection card always keeps the store button and links to its own options.
+const productOptions={
+ '50':    ['scents','เลือกกลิ่น · 50 มล.','Choose a scent · 50 ml'],
+ gift:    ['scents','เลือกกลิ่นชุดของขวัญ','Choose a gift set scent'],
+ '250':   ['scents','เลือกกลิ่น · 250 มล.','Choose a scent · 250 ml'],
+ car:     ['car-experience','เลือกกลิ่นน้ำหอมรถ','Choose a car scent'],
+ pillow:  ['pillow-experience','เลือกดูหมอน Argo','Explore Argo Pillow'],
+ sofa:    ['sofa-experience','เลือกสีโซฟา','Choose a sofa colour']
+};
+function optionsUrl(k){
+ const [id]=productOptions[k],url=new URL(location.href);
+ for(const key of ['product','size','car','view','buy'])url.searchParams.delete(key);
+ if(id==='scents')url.searchParams.set('size',k);
+ if(k==='car'){
+   const choice=document.querySelector('#car-experience [data-car-choice][aria-pressed=true]');
+   if(choice)url.searchParams.set('car',choice.dataset.carChoice);
+   const view=document.getElementById(id)?.dataset.view;
+   if(view)url.searchParams.set('view',view);
+ }
+ url.hash=id;
+ return url;
+}
+function productActions(k){
+ const destination=productOptions[k];
+ const more=k==='car'?['car-fragrance.html',lang?'Product details':'รายละเอียดสินค้า']:
+   k==='pillow'||k==='sofa'?['catalog.html'+(k==='pillow'?'#argo-pillow':''),txt('catalog')]:null;
+ const row=document.createElement('div');
+ row.className='option-links';
+ const jump=document.createElement('a');
+ jump.href=optionsUrl(k).href;
+ jump.className='under';
+ jump.dataset.configure=k;
+ jump.textContent=destination[lang+1];
+ jump.insertAdjacentHTML('beforeend',icon('arrow'));
+ row.append(jump);
+ if(more){
+   const other=document.createElement('a');
+   other.href=more[0];
+   other.textContent=more[1];
+   other.insertAdjacentHTML('beforeend',icon('out'));
+   row.append(other);
+ }
+ return row.outerHTML;
+}
+function goToOptions(k){
+ const [id]=productOptions[k],target=document.getElementById(id);
+ if(!target)return;
+ if(id==='scents'){
+   size=k;
+   expanded=true;
+   showScents();
+ }else if(k==='sofa'){
+   const idx=colours.findIndex(f=>frameLabel(f)===colourLabel);
+   if(idx>=0)target.querySelector('[data-bk="chip"][data-n="'+idx+'"]')?.click();
+ }else if(k==='pillow'){
+   const src=document.getElementById('detailShot').getAttribute('src');
+   const idx=src==='assets/Pillow/argo-comfort.webp'?0:src==='media/life-12.webp'?2:1;
+   const choice=target.querySelector('[data-bk="pview"][data-n="'+idx+'"]');
+   if(choice?.getAttribute('aria-pressed')==='false')choice.click();
+ }
+ const url=optionsUrl(k);
+ panel.close();
+ // Wait for native dialog focus restoration before moving down the page.
+ requestAnimationFrame(()=>{
+   if(panel.open)return;
+   if(location.protocol!=='file:'&&url.href!==location.href)history.pushState(null,'',url);
+   const title=target.querySelector('h2');
+   title.tabIndex=-1;
+   title.focus({preventScroll:true});
+   // In a stacked layout the film can occupy an entire screen. Keep the
+   // controls visible under the masthead, preserving the photo where it fits.
+   const control=target.querySelector('#sizes,.car-swatches,.bk71-options,.bk71-chips');
+   const top=target.getBoundingClientRect().top;
+   const available=window.innerHeight-document.querySelector('header').offsetHeight;
+   const belowFold=control && control.getBoundingClientRect().bottom-top>available-12;
+   const stacked=matchMedia('(max-width:820px)').matches;
+   const start=stacked && (belowFold || id==='scents') ? target.querySelector('.finder') : target;
+   start.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+ });
+}
+window.addEventListener('popstate',()=>{
+ const val=new URLSearchParams(location.search).get('size');
+ if(location.hash==='#scents'&&['50','250','gift'].includes(val)){
+   size=val;
+   showScents();
+ }
+});
 function product(k,variant=false){
  const car=k==='car',it=car?carItem:items.find(x=>x.k===k),fragrance=['250','50','gift'].includes(k);
  const chosen=variant?' · '+blends[scent][0]:'',seat=k==='sofa';
@@ -236,7 +324,7 @@ function product(k,variant=false){
   return `<button type="button" data-frame="${i}" aria-pressed="false" aria-label="${label}" title="${label}">${f.swatch?`<i style="background:${f.swatch}"></i>`:`<img src="${f.src}" alt="" loading="lazy">`}</button>`;
  }).join('');
  const facts=it.feats.map(([ths,ens,thd,end])=>`<div><strong>${lang?ens:ths}</strong><span>${lang?end:thd}</span></div>`).join('');
- openSheet('details',`<div class="detail"><div class="product-media">
+ openSheet('details',`<div class="detail" data-picked="${variant?'yes':'no'}"><div class="product-media">
  <button type="button" class="photo" aria-label="${lang?'Enlarge image':'ขยายภาพสินค้า'}"><img id="detailShot" alt=""></button>
  <div class="frame-tools">
   <button type="button" data-step="-1" aria-label="${lang?'Previous image':'ภาพก่อนหน้า'}">${icon('arrow')}</button>
@@ -251,7 +339,8 @@ function product(k,variant=false){
  <p>${it.body[lang]}</p><div class="facts">${facts}</div>
 
  ${seat?`<small>${lang?'Room photos are illustrative. Please confirm the fabric shade before ordering.':'ภาพประกอบการจัดห้อง กรุณายืนยันสีผ้ากับร้านก่อนสั่งซื้อ'}</small>`:''}
- <button class="solid" data-order="${orderLabel}">${txt('shop')}${icon('arrow')}</button>${car?`<a class="under" href="car-fragrance.html">${lang?'Explore the scents':'ดูรายละเอียดและเลือกกลิ่น'}${icon('arrow')}</a>`:fragrance?`<button class="under" data-guide="${k}">${txt('choose')}${icon('arrow')}</button>`:`<a class="under" href="catalog.html${k==='pillow'?'#argo-pillow':''}">${txt('catalog')}${icon('arrow')}</a>`}</article></div>`);
+ <button class="solid" data-order="${orderLabel}">${txt('shop')}${icon('arrow')}</button>
+ ${productActions(k)}</article></div>`);
  positionSheetTitle();
  switchFrame($('#sheet .views [data-frame]'));
  const chooseFrame=step=>{
@@ -276,11 +365,12 @@ function product(k,variant=false){
  $('#sheet .expand-image').onclick=photo.onclick=()=>window.bkZoom?.(currentSet,Number($('#detailShot').dataset.index)||0,orderLabel);
 }
 
-function order(name=''){
+function order(name='',carChoice=null){
  /* Every link below opens a general storefront, not a pre-filled basket, so the
     buyer is told plainly that the size and colour must be chosen again there. */
- const again=name?`<div class="reselect">${txt('reselect')}</div>`:'';
- openSheet('channels',`<div class="channel"><div class="micro">BLOOK LIVING</div><h2 id="sheetTitle">Where to buy</h2>${name?'<b>'+name+'</b>':''}${again}<p>${txt('direct')}</p>${stores.map(([n,url])=>ext(url,n==='LINE'?txt('ask'):n,true)).join('')}</div>`);
+ const notice=carChoice ? (lang?'Store links open the main storefront. Choose this fragrance again there, or ask us on LINE.':'ลิงก์ร้านค้าจะเปิดหน้าร้าน กรุณาเลือกกลิ่นนี้อีกครั้ง หรือสอบถามทาง LINE') : txt('reselect');
+ const again=name?`<div class="reselect">${notice}</div>`:'';
+ openSheet('channels',`<div class="channel"><div class="micro">BLOOK LIVING</div><h2 id="sheetTitle">Where to buy</h2>${name?'<b>'+name+'</b>':''}${again}${carChoice?'':'<p>'+txt('direct')+'</p>'}${stores.map(([n,url])=>ext(n==='LINE' && carChoice?carChoice.line:url,n==='LINE'?txt('ask'):n,true)).join('')}</div>`);
 }
 function search(){
  openSheet('search',`<div class="channel"><h2 id="sheetTitle">Search</h2><input id="query" type="search" autocomplete="off" aria-label="${txt('find')}" placeholder="${txt('placeholder')}"><div id="matches" aria-live="polite"></div></div>`);
@@ -347,7 +437,10 @@ document.addEventListener('click',e=>{
   });
   updateVariant();
  }
- if('guide'in d){size=d.guide;expanded=true;showScents();panel.close();$('#scents').scrollIntoView({behavior:reduce.matches?'instant':'smooth'})}
+ if('configure' in d && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey){
+   e.preventDefault();
+   goToOptions(d.configure);
+ }
 });
 const reel=$('#heroFilm'),vertical=matchMedia('(max-aspect-ratio: 9/8)');
 const heroPanel=$('#stage');
@@ -419,6 +512,6 @@ document.querySelector('.shop').onclick=()=>{menu(false);$('#buy').scrollIntoVie
 translate();
 
 const linkedProduct = new URLSearchParams(location.search).get('product');
-if(['gift','250'].includes(linkedProduct)) {
+if(linkedProduct==='car'||items.some(it=>it.k===linkedProduct)) {
   window.addEventListener('load',()=>product(linkedProduct), {once:true});
 }

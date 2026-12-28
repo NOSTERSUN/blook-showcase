@@ -69,3 +69,21 @@ const BLOOK_SCENTS = {
     ]
   }
 };
+
+// Retail numbering is the order on the packaging, independent of home scents and samples.
+const BLOOK_CAR=[
+ {name:'Four Seasons',shade:'#f4ecdf',accent:'#694426',swatch:'#d9b787'},
+ {name:'Marriott',shade:'#f4e7e4',accent:'#702533',swatch:'#732a35'},
+ {name:'Shangri-La',shade:'#eaecdf',accent:'#414927',swatch:'#4c5032'},
+ {name:'Sheraton',shade:'#e6ebef',accent:'#1c324c',swatch:'#1b2a42'}
+];
+function carIndex(code){
+ return Math.max(0,BLOOK_CAR.findIndex((_,i)=>String(i+1).padStart(2,'0')===code));
+}
+function carSelection(index,packed,en){
+ const {name}=BLOOK_CAR[index],code=String(index+1).padStart(2,'0');
+ const id='BLOOK Car Fragrance '+code+' '+name+' 8 ml';
+ const message=en?'Hello, could you share the price and availability of '+id+'?':'สนใจ '+id+' ขอทราบราคาและช่องทางสั่งซื้อ';
+ return {id,code,query:'car='+code+'&view='+(packed?'pack':'bottle'),
+   line:'https://line.me/R/oaMessage/%40blookliving/?'+encodeURIComponent(message)};
+}

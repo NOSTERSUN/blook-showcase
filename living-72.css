@@ -82,6 +82,32 @@ footer nav img.bk72-logo {width:19px;height:19px}
   font:500 14px/1.4 Plex,"Leelawadee UI",sans-serif;color:#64452c;letter-spacing:0;
 }
 :is(#bk-fab,#contact-fab) .fab-row-label::after {content:"";height:1px;flex:1;background:#e8ddcf}
+/* Three distinct groups. Keep both Facebook account names readable on phones. */
+:is(#bk-fab,#contact-fab)[data-bk72] .fab-actions .fab-row{flex:none}
+:is(#bk-fab,#contact-fab)[data-bk72] .fab-actions .bk-social{align-items:stretch;row-gap:10px;grid-template-columns:repeat(6,minmax(0,1fr))}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini{grid-column:span 2}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini:nth-last-child(2){grid-column:2/span 2}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini[data-profile]{
+  justify-content:flex-start;align-items:center;white-space:normal;
+}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social .bk72-label{
+  display:block;white-space:normal;max-width:100%;text-wrap:balance;line-height:1.28;
+}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social [data-bk72=facebook] .bk72-label{max-width:7em}
+footer nav a[href*="61578744795967"]{min-width:0;white-space:normal}
+@media(min-width:355px) and (max-width:640px){
+  footer:has(#footlinks){grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+}
+@media(max-width:354px){
+  footer:has(#footlinks){grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);column-gap:10px}
+  footer:has(#footlinks) nav a{font-size:13px}
+}
+@media(max-height:680px) {
+  :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions:has(.bk-social){padding-block:10px;gap:8px}
+  :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions:has(.bk-social) .fab-row{row-gap:4px}
+  :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions:has(.bk-social) a.fab-mini[data-bk72]{gap:4px}
+  :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions:has(.bk-social) a.fab-mini[data-bk72] :is(img.bk72-logo,.bk72-phone){width:32px;height:32px}
+}
 :is(#bk-fab,#contact-fab) .fab-row :is(#fab-order-mini,#bk-order-mini) {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-column:1/-1;gap:0}
 :is(#bk-fab,#contact-fab) .fab-actions a.fab-mini[data-bk72] {
   box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;
@@ -109,6 +135,23 @@ footer nav img.bk72-logo {width:19px;height:19px}
 }
 @media(max-height:430px) {
   :is(#bk-fab,#contact-fab).open[data-bk72] .fab-actions {bottom:0;right:calc(100% + 12px);max-height:calc(100dvh - 52px);width:min(340px,calc(100vw - 110px))}
+}
+@media(min-width:560px) and (max-height:520px) {
+  :is(#bk-fab,#contact-fab).open[data-bk72] .fab-actions:has(.bk-social) {
+    display:grid;grid-template-columns:5fr 3fr;gap:8px 12px;
+    width:min(576px,calc(100vw - 110px));bottom:0;right:calc(100% + 12px);
+    max-height:calc(100dvh - 52px);padding:10px 12px;
+  }
+  :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions .bk-social{
+    grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr))
+  }
+  :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions .bk-social a.fab-mini[data-profile]{grid-column:auto}
+  :is(#bk-fab,#contact-fab)[data-bk72] .fab-mini .bk72-label{font-size:11px}
+}
+@media(min-width:560px) and (max-height:375px){
+  html.bl-ready body[data-bl-page=catalog] #bk-fab.open .fab-actions:has(.bk-social){
+    right:calc(100% + 10px)!important;bottom:0!important;max-height:calc(100dvh - 40px)
+  }
 }
 @media(prefers-reduced-motion:reduce) {
   .bk72-photo img,.bk72-caption svg,.contact-fab .bk72-logo,.contact-fab .bk72-phone {transition:none!important;transform:none!important}

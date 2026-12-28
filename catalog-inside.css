@@ -1,7 +1,20 @@
+/* Pages 05, 06 and 08 inherit the same silk.webp paper as the other pages
+   from catalog-edition.css. Keep the wash beneath all content in the isolated
+   A4 page. Use the same static layers for screen, print and html2canvas. */
+body[data-page=catalog] .catalog #argo-pillow {background-position:44% center}
+body[data-page=catalog] .catalog #argo-materials {background-position:21% center}
+body[data-page=catalog] .catalog #togo-materials {background-position:33% center}
+.catalog .page.argo-product > .paper-wash,
+.catalog .page.construction-page > .paper-wash {
+  background:linear-gradient(145deg,rgba(255,252,247,.44),rgba(255,252,247,.76) 30%,rgba(255,252,247,.80) 68%,rgba(255,252,247,.42));
+}
+.catalog .page.construction-page > .paper-wash {
+  background:linear-gradient(180deg,rgba(255,252,247,.40),rgba(255,252,247,.83) 14%,rgba(255,252,247,.51) 24%,rgba(255,252,247,.76) 52%,rgba(255,252,247,.84) 77%,rgba(255,252,247,.38) 100%);
+}
+
 /* BLOOK Living · catalog / material plates 06 and 08
    The catalog scales a single A4 layout. The export clone uses the same dimensions. */
 body[data-page=catalog] .catalog .page.construction-page {
-  background:#fff;
   color:#282522;
   scroll-margin-top:80px;
   --ci-ink:#282522;
@@ -11,10 +24,8 @@ body[data-page=catalog] .catalog .page.construction-page {
   --border:var(--ci-rule);
 }
 body[data-page=catalog] .catalog #togo-materials.construction-page {
-  background:#fdfbf8;
   --ci-height:344px;
 }
-.catalog .construction-page > .paper-wash {display:none}
 .catalog .construction-page .pg-cat {letter-spacing:.22em;font-size:10px}
 .catalog .construction-page .pg-foot {font-size:10px;letter-spacing:.13em}
 .catalog .construction-page .pg-head,.catalog .construction-page .pg-foot {color:#73614d}
@@ -182,7 +193,6 @@ body[data-page=catalog] .catalog #togo-materials.construction-page {
 
 /* 05 · Argo Pillow. One 3:4 portrait and the five original product shots. */
 body[data-page=catalog] .catalog .page#argo-pillow {
-  background:#fff;
   color:#282522;
   --border:#ded7cd;
   scroll-margin-top:80px;
@@ -190,7 +200,6 @@ body[data-page=catalog] .catalog .page#argo-pillow {
 .catalog #argo-pillow .pg-cat {letter-spacing:.22em;font-size:10px}
 .catalog #argo-pillow .pg-foot {font-size:10px;letter-spacing:.13em}
 .catalog #argo-pillow .pg-foot,.catalog #argo-pillow .pg-head {color:#73614d}
-.catalog #argo-pillow .paper-wash {display:none}
 .catalog #argo-pillow .p-top {
   grid-template-columns:396px 1fr;
   align-items:center;

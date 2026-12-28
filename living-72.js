@@ -98,6 +98,35 @@
     img.src=new URL(k+'.jpg',base).href;
     return img;
   }
+  // Social profiles are distinct from a share action and from the shop links.
+  const socialProfiles=[
+    ['Instagram','https://www.instagram.com/blook.living?igsh=ZTF6eTQ2OWIweGNm'],
+    ['TikTok','https://www.tiktok.com/@blookliving'],
+    ['Lemon8','https://www.lemon8-app.com/@blookliving?language=th&region=th'],
+    ['Facebook.Blook Living','https://www.facebook.com/profile.php?id=61578744795967'],
+    ['Facebook · Pillow','https://www.facebook.com/profile.php?id=61587451205315']
+  ];
+  function addSocial(actions){
+    if(actions.querySelector('.bk-social'))return;
+    const row=document.createElement('div');
+    row.className='fab-row bk-social';
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label','Social');
+    const heading=document.createElement('span');
+    heading.className='fab-row-label';
+    heading.textContent='Social';
+    row.append(heading);
+    for(const [name,url] of socialProfiles){
+      const a=document.createElement('a');
+      a.className='fab-mini';
+      a.dataset.profile=name;
+      a.href=url;
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      row.append(a);
+    }
+    actions.append(row);
+  }
   function mini(a){
     const k=key(a);
     if(!k || a.dataset.bk72) return;
@@ -106,8 +135,14 @@
     label.className='bk72-label';
     a.replaceChildren(logo(k),label);
     function translate(){
-      label.textContent=k==='phone'?pick('โทร','Call'):labels[k];
-      a.title=k==='tiktok'?'TikTok Shop':label.textContent;
+      label.textContent=a.dataset.profile||(k==='phone'?pick('โทร','Call'):labels[k]);
+      if(a.dataset.profile==='Facebook.Blook Living'){
+        label.replaceChildren('Facebook.',document.createElement('wbr'),'Blook Living');
+      }
+      if(a.dataset.profile==='Facebook · Pillow'){
+        label.replaceChildren('Facebook ·',document.createElement('br'),' Pillow');
+      }
+      a.title=a.dataset.profile||(k==='tiktok'?'TikTok Shop':label.textContent);
       a.setAttribute('aria-label',a.title);
     }
     translate();
@@ -161,17 +196,29 @@
     const send=fab.querySelector('.fab-share svg');
     if(send) send.innerHTML='<path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M7 10H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/>';
     ensureShop(actions.querySelector('#bk-order-mini'));
+    addSocial(actions);
     actions.querySelectorAll('a.fab-mini').forEach(mini);
     watch(actions.querySelector('#bk-order-mini,#fab-order-mini'),n=>n.querySelectorAll('a').forEach(mini));
+    const headings=actions.querySelectorAll('.fab-row:not(.bk-social) .fab-row-label');
     function sync(){
       const on=fab.classList.contains('open');
       actions.inert=!on;
+      if(!on)actions.scrollTop=0;
+      if(headings[0])headings[0].textContent=pick('สั่งซื้อ','Order');
+      if(headings[1])headings[1].textContent=pick('ติดต่อ','Contact');
+      const phone=actions.querySelector('[data-bk72="phone"]');
+      if(phone){
+        phone.title=pick('โทร','Call');
+        phone.setAttribute('aria-label',phone.title);
+        phone.querySelector('.bk72-label').textContent=phone.title;
+      }
       toggle.setAttribute('aria-expanded',String(on));
-      toggle.title=on?pick('ปิดเมนู','Close menu'):pick('แชท และ สั่งซื้อ','Chat and order');
+      toggle.title=on?pick('ปิดเมนู','Close menu'):pick('สั่งซื้อ ติดต่อ และ Social','Order, contact & social');
       toggle.setAttribute('aria-label',toggle.title);
     }
     sync();
     new MutationObserver(sync).observe(fab,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     document.addEventListener('blook:lang',sync);
     toggle.addEventListener('click',e=>{
       if(e.detail===0 && fab.classList.contains('open')) requestAnimationFrame(()=>actions.querySelector('a')?.focus({preventScroll:true}));

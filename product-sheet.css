@@ -79,3 +79,18 @@
  #sheet .frame-tools .expand-image{font-size:13px;padding:0}
  #sheet .detail>#sheetTitle{font-size:22px}
 }
+
+/* Keep decorative light inside the dialog instead of extending the scroll area. */
+#sheet.details #inside{overflow-x:hidden;overflow-y:auto}
+#sheet.details #inside.light-ready::before,#sheet.details #inside.light-ready::after{display:none}
+#sheet .option-links{display:flex;align-items:baseline;justify-content:space-between;gap:2px 18px;flex-wrap:wrap;margin-top:9px}
+#sheet .option-links a{min-height:44px;margin:0;gap:9px;font-size:14px;color:#645343}
+#sheet .option-links .under{color:#4f3219;font-size:15px;font-weight:500}
+#sheet .option-links svg{width:16px;height:16px}
+#sheet .option-links .under svg{width:19px;height:19px}
+#sheet .option-links a:hover{color:#90531d}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #sheet .option-links svg{transition:translate .2s}
+ #sheet .option-links .under:hover svg{translate:3px}
+}
+@media(max-width:460px){#sheet .option-links .under{font-size:14px}#sheet .option-links a{font-size:13px;gap:6px}}
