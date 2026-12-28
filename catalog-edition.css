@@ -1,0 +1,54 @@
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-thai-400-normal.woff2);unicode-range:U+0E00-0E7F;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-latin-500-normal.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-sans-thai-thai-500-normal.woff2);unicode-range:U+0E00-0E7F;font-weight:500;font-display:swap}
+body[data-page=catalog]{font-family:Plex,sans-serif;--gold:#80582d;--gold-light:#c29c64;--dim:#6f5b48;--primary:#30251c}
+body[data-page=catalog] .catalog .page{background:#faf4ea url(media/silk.webp) center center / cover no-repeat;isolation:isolate;height:297mm;min-height:297mm}
+body[data-page=catalog] .catalog .page:nth-child(2n){background-position:28% center}
+body[data-page=catalog] .catalog .page:nth-child(3n){background-position:72% center}
+.catalog .page .paper-wash{position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,252,247,.46),rgba(255,252,247,.87) 32%,rgba(255,252,247,.86) 68%,rgba(255,252,247,.43));pointer-events:none;z-index:-1}
+.catalog .page.cover .paper-wash{background:rgba(255,250,242,.48)}
+body[data-page=catalog] .catalog .page:before,body[data-page=catalog] .catalog .page:after{display:none}
+.catalog .cover h1,.pg-head .pg-logo,.catalog .p-name,.catalog .cover .tag{font-family:Cormorant,Georgia,serif;font-weight:500}
+.catalog .cover h1{font-size:78px}
+.catalog .pg-logo{font-size:21px}
+.catalog .p-name{font-size:37px;letter-spacing:-.026em}
+.catalog .p-sub{font:400 16px/1.5 Plex,sans-serif}
+.catalog .p-desc{font-weight:400}
+.catalog .p-feat,.catalog .p-scents{background:#fffaf3bf}
+.catalog .cover .meta{font-size:13px;letter-spacing:.13em}
+.catalog .p-gallery{margin-top:24px}
+.catalog .p-top{grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.catalog .p-master,.catalog .gl-grid img,.catalog .cgi,.catalog .am-img{border-radius:2px}
+.catalog .p-info{min-width:0}
+.car-stills{display:grid;grid-template-rows:1.24fr 1fr;gap:10px}
+.car-road{background-size:cover;background-position:68% center}
+.car-notes{list-style:none;margin:14px 0 0}
+.car-notes li{display:grid;align-items:center;grid-template-columns:12px 18px 1fr;gap:0 8px;border-top:1px solid #76533444;padding:5px 0;font-size:11px;color:#705333}
+.car-notes li i{width:10px;height:10px;border-radius:50%;border:1px solid #341d0e17}
+.car-notes b{font:500 19px/1.1 Cormorant,serif;color:#312217}
+.car-notes span{font-size:12.5px;grid-column:3;color:#58452f}
+.car-board .cell{aspect-ratio:1;overflow:hidden;position:relative}
+.car-board .cell img{width:201%;height:201%;position:absolute;max-width:none;border:0;border-radius:0}
+.car-links{margin-top:18px;display:flex;justify-content:space-between;font-size:14px}
+.car-links a{color:var(--gold);text-decoration:none;border-bottom:1px solid #bea078}
+.catalog .construction-page .build-guide{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding:0;margin:auto 0;background:none;color:#34251a;border:none}
+.catalog .construction-page .build-photo{width:100%;max-width:100%;margin:0;cursor:auto;background:transparent}
+.catalog .construction-page .build-photo img{transform:none;height:auto}
+.catalog .construction-page .build-body h3{font-size:56px;margin:6px 0 14px}
+.catalog .construction-page .build-label,.catalog .construction-page em,.catalog .build-body li>span{color:#7d522f}
+.catalog .build-body li{padding:11px 0;grid-template-columns:30px 1fr;border-color:#95744966}
+.catalog .build-body li>div{display:grid;grid-template-columns:190px 1fr;align-items:baseline;gap:10px}
+.catalog .build-body strong{font-size:16px}
+.catalog .build-body p{font-size:14px;color:#5c4c3b;margin:0;line-height:1.6}
+.catalog .build-body p.base-note{border-color:#95744966;padding-top:14px}
+.catalog .build-argo .build-photo img{max-height:344px;object-fit:contain}
+.catalog .art-mag .am-body{font-size:13px;line-height:1.64}
+@media print{
+ html,body[data-page=catalog]{background:white!important;margin:0;overflow:visible;max-width:none}
+ body[data-page=catalog] .catalog{display:block;zoom:1!important;gap:0!important;padding:0!important;margin:0}
+ body[data-page=catalog] .catalog .page{height:296.8mm;min-height:296.8mm;margin:0;box-shadow:none}
+ body[data-page=catalog]>:not(.catalog),body[data-page=catalog]:before,body[data-page=catalog]:after{display:none!important}
+}

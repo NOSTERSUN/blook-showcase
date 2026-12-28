@@ -532,33 +532,6 @@
    assign(0);
    return container;
  }
- // Keep the header white only while the Argo panel sits underneath it.
- const nav74=$('header');
- function refreshArgo(){
-   if(!nav74)return;
-   const ar=$('.blm-view.blm-argo',targets.argo||document);
-   const r=ar?.getBoundingClientRect(),b=nav74.getBoundingClientRect().bottom;
-   nav74.classList.toggle('argo-white-header',!!(targets.argo&&r&&r.top<=b+5&&r.bottom>b+38));
- }
- let refreshFrame;
- function scheduleHeader(){
-   if(refreshFrame)return;
-   refreshFrame=requestAnimationFrame(()=>{refreshFrame=0;refreshArgo();});
- }
- if(targets.argo){
-   addEventListener('scroll',scheduleHeader,{passive:true});
-   addEventListener('resize',scheduleHeader,{passive:true});
-   new MutationObserver(scheduleHeader).observe(targets.argo,{childList:true});
- }
-
- if(nav74 && window.ResizeObserver){
-    new ResizeObserver(()=>{
-      const cap=Math.ceil(nav74.getBoundingClientRect().height+2)+'px';
-      for(const zone of Object.values(targets))if(zone) $('.blm-view',zone)?.style.setProperty('--cap',cap);
-    }).observe(nav74);
- }
-
-
  function dialog(name){
    const box=document.createElement('dialog');
    box.className='blm-dialog';
@@ -576,205 +549,87 @@
    box.showModal();
  }
 
-const inlines=new Map();
- const fab=$('#contact-fab');
- let pending=false;
- function clearFloat(){
-   if(!fab||pending) return;
-   pending=true;
-   requestAnimationFrame(()=>{
-     pending=false;
-     const rect=fab.getBoundingClientRect();
-     const hit=all('.bk71.blm-open .blm-view').some(v=>{
-       const area=v.getBoundingClientRect();
-       return area.bottom>=rect.top-8 && area.top<=rect.bottom+8;
-     });
-     fab.classList.toggle('blm-clear',hit);
-   });
- }
- if(fab){
-    addEventListener('resize',clearFloat,{passive:true});
-    addEventListener('scroll',clearFloat,{passive:true});
-    if(window.ResizeObserver){
-      const ro=new ResizeObserver(clearFloat);
-      Object.values(targets).filter(Boolean).forEach(z=>ro.observe(z));
-    }
- }
- // Reflow after fonts and the old selector's removal can move content above the section.
- let lastAlignment;
- function scrollToTop(section){
-    lastAlignment?.abort();
-    const stopper=new AbortController();
-    lastAlignment=stopper;
-    const cancel=()=>stopper.abort();
-    for(const ev of ['wheel','touchstart','keydown','pointerdown','pagehide','hashchange']){
-       window.addEventListener(ev,cancel,{once:true,passive:true,signal:stopper.signal});
-    }
-    function reposition(){
-      if(stopper.signal.aborted || !section.isConnected)return;
-      const edge=$('header')?.getBoundingClientRect().bottom || 0;
-      const dy=section.getBoundingClientRect().top-Math.max(0,edge);
-      if(Math.abs(dy)>1.5)window.scrollBy({top:dy,behavior:'instant'});
-    }
-    reposition();
-    requestAnimationFrame(()=>requestAnimationFrame(reposition));
-    Promise.resolve(document.fonts?.ready).then(reposition);
-    window.setTimeout(reposition,180);
-    window.setTimeout(reposition,520);
-    window.setTimeout(cancel,880);
- }
- function showInline(k,trigger,initial=false){
-   const zone=targets[k];
-   if(!zone) return;
-   inlines.get(k)?.view.remove();
-   const name=k==='argo'?'':shade(zone);
-   const view=viewer(k,name,false);
-   zone.classList.add('blm-open');
-   zone.append(view);zone.scrollTop=0;clearFloat();
-   zone.setAttribute('aria-label',model(k)+' · '+text(data[k].title));
-   zone.removeAttribute('aria-labelledby');
-   const hide=(focus=true)=>{
-     view.remove();inlines.delete(k);
-     zone.classList.remove('blm-open');clearFloat();
-     zone.removeAttribute('aria-label');
-     zone.setAttribute('aria-labelledby',(k==='argo'?'pillow':'sofa')+'-heading');
-     if(selectedKey()===k) history.replaceState(history.state,'','#'+zone.id);
-     if(focus){
-       (trigger?.isConnected?trigger:$('.blm-launch',zone))?.focus({preventScroll:true});
-       scrollToTop(zone);
+// The complete layer list stays in the reading flow. The existing viewer is optional.
+ const panels=new Map();
+ function renderLayers(block,k,colour='brown'){
+   const isA=k==='argo', d=data[k], key=colourFor(colour);
+   const image=isA?cover(k):supplied+palette[key].hero;
+   const description=isA?text(d.alt):colourName(key)+' · '+t('ภาพตัดมุมโซฟาแสดงชั้นโฟมและพ็อกเก็ตสปริง','Seat cutaway showing foam and pocket springs');
+   const list=d.layers.map((layer,n)=>'<li><span>'+two(n+1)+'</span><div><strong>'+text(layer)+'</strong><p>'+text(layer.detail)+'</p></div></li>').join('');
+   block.className='build-guide build-'+k;
+   block.dataset.colour=key;
+   block.setAttribute('aria-label',text(d.title));
+   const title=isA?'Inside <em>Argo</em>':'Inside <em>TOGO</em>';
+   const figure='<img src="'+image+'" alt="'+description+'" loading="'+(catalog?'eager':'lazy')+'" decoding="async">';
+   const still=catalog?'<div class="build-photo">'+figure+'</div>':'<button class="build-photo" type="button" aria-label="'+t('ขยายภาพและดูวัสดุ','Inspect materials')+' · '+model(k)+'">'+figure+'<span>'+icon.zoom+'</span></button>';
+   block.innerHTML=still+'<div class="build-body"><div class="build-label">'+t(isA?'โครงสร้างหมอน 5 ชั้น':'โครงสร้างโซฟา 3 ชั้น',isA?'Five pillow layers':'Three sofa layers')+'</div><h3>'+title+'</h3><ol>'+list+'</ol>'+
+    (d.base?'<p class="base-note"><b>'+text(d.base)+'</b> · '+text(d.base.detail)+'</p>':'')+'</div>';
+   if(!catalog){
+     // หน้าแรก: แสดงส่วนวัสดุเต็มคาไว้ในหน้าเลย ไม่ต้องรอให้กด
+     // renderLayers เขียน block.innerHTML ใหม่ทุกครั้งที่เปลี่ยนภาษาหรือสี
+     // ตัวนี้จึงถูกสร้างใหม่ตามไปด้วย ไม่ซ้อนทับกัน
+     // ในหน้าต่างสินค้า ยังเป็นภาพกดเปิดเหมือนเดิม เพื่อไม่ให้แผงนั้นยาวเกิน
+     if(block.closest('#sheet')){
+       $('.build-photo',block).onclick=()=>detailDialog(k,key);
+     } else {
+       // หมอนไม่มีสีให้เลือก จึงส่งค่าว่างเพื่อให้ปุ่มเขียนว่า "ดูสินค้า" เฉยสินๆ
+       // โซฟาส่งชื่อสีภาษาไทย ไม่ใช่คีย์อังกฤษ เช่น brown (colourFor อ่านชื่อไทยกลับเป็นคีย์ได้)
+       const live=viewer(k,isA?'':colourName(key),false);
+       const back=live.querySelector('.blm-back');
+       if(back)back.style.display='none';
+       const buy=live.querySelector('[data-material-buy]');
+       if(buy)buy.onclick=()=>$('.bk71-buy',targets[k])?.click();
+       $('.build-photo',block).replaceWith(live);
+       // ส่วนวัสดุมีชื่อเรื่องและหัวข้ออยู่แล้ว จึงตัดหัวซ้ำในรายการสรุปทิ้ง
+       // เก็บรายชื่อชั้นทั้งหมดไว้ครบ เพราะอ่านได้โดยไม่ต้องกด และ AI เก็บข้อมูลได้
+       const body=$('.build-body',block);
+       if(body){ $('.build-label',body)?.remove(); $('h3',body)?.remove(); }
      }
-   };
-   inlines.set(k,{view,hide});stillViewing=true;
-   view.addEventListener('click',e=>{
-     const b=e.target.closest('button');
-     if(b?.hasAttribute('data-return'))hide();
-     if(b?.hasAttribute('data-material-buy'))$('.bk71-buy',zone)?.click();
-   });
-   view.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ev.defaultPrevented) hide();});
-   if(!initial){
-      history.replaceState(history.state,'','#'+k+'-materials');
-      $('.blm-back',view).focus({preventScroll:true});
-      scrollToTop(zone);
    }
  }
- function prepare(k,zone){
-   if(!zone)return;
-   const copy=$('.bk71-copy',zone);
-   if(!copy)return;
-   const redraw=()=>{
-     const b=$('button[data-bk="fold"][data-n="1"]',copy);
-     if(!b||b.classList.contains('blm-launch')) return;
-     b.classList.add('blm-launch');
-     b.removeAttribute('aria-controls');b.removeAttribute('aria-expanded');
-     b.innerHTML=label(k);
-     if(b.nextElementSibling) b.nextElementSibling.hidden=true;
-     const tab=$('button[data-bk="pview"][data-n="1"]',copy);
-     if(tab)tab.setAttribute('aria-label',t('สำรวจวัสดุหมอน 5 ชั้น','Explore the five pillow layers'));
-   };
-   redraw();
-   new MutationObserver(redraw).observe(copy,{childList:true});
-   copy.addEventListener('click',ev=>{
-     const trigger=ev.target.closest('.blm-launch,[data-bk="pview"][data-n="1"]');
-     if(!trigger) return;
-     ev.stopPropagation();
-     showInline(k,trigger);
-   },true);
- }
- Object.entries(targets).forEach(([k,zone])=>prepare(k,zone));
- function launch(parent,k,before){
-   if($('.blm-detail',parent))return;
-   const b=document.createElement('button');
-   b.type='button'; b.className='blm-detail';b.innerHTML=label(k);
-   b.setAttribute('aria-haspopup','dialog');
-   if(catalog)b.setAttribute('data-html2canvas-ignore','true');
-   parent.insertBefore(b,before||null);
-   b.addEventListener('click',ev=>{
-      ev.stopPropagation();
-      detailDialog(k,$('#colourLabel',parent)?.textContent||'');
-   });
- }
- const inside=$('#inside');
- function linkProduct(){
-    const item=$('.detail article',inside);
-    if(!item)return;
-    const name=$('#sheetTitle',item)?.textContent||'';
-    const k=/argo/i.test(name)?'argo':/togo/i.test(name)?'togo':null;
-    if(k)launch(item,k,$('.solid[data-order]',item));
- }
- if(inside){
-    linkProduct();
-    new MutationObserver(linkProduct).observe(inside,{childList:true});
- }
- const renderCatalog=()=>{
-   for(const item of all('.p-info')){
-     const title=$('.p-name',item)?.textContent||'';
-     const k=/argo/i.test(title)?'argo':/togo/i.test(title)?'togo':null;
-     if(!k)continue;
-     if($('.blm-detail',item))$('.blm-detail',item).innerHTML=label(k);
-     else launch(item,k,null);
-   }
- };
- if(catalog){
-    renderCatalog();
-    const lang=$('#lang-toggle');
-    if(lang)new MutationObserver(renderCatalog).observe(lang,{childList:true,subtree:true,characterData:true});
+ for(const [k,zone] of Object.entries(targets)){
+   if(!zone)continue;
+   const block=document.createElement('section');
+   block.id=k+'-materials';zone.after(block);panels.set(k,block);
+   renderLayers(block,k,shade(zone));
+   if(k==='togo')new MutationObserver(()=>{
+     const c=colourFor(shade(zone));
+     if(block.dataset.colour!==c)renderLayers(block,k,c);
+   }).observe($('.bk71-copy',zone),{childList:true});
  }
  document.addEventListener('blook:lang',()=>{
-   for(const [k,entry] of [...inlines]){
-     const n=entry.view.dataset.current;
-     showInline(k,null,true);
-     $('.blm-row[data-layer="'+n+'"]',inlines.get(k).view)?.click();
+   for(const [k,block] of panels)renderLayers(block,k,shade(targets[k]));
+ });
+ const inside=$('#inside');
+ if(inside){
+   function syncSheet(){
+     const detail=$('.detail',inside);
+     if(!detail)return;
+     const name=$('#sheetTitle',detail)?.textContent||'';
+     const k=/argo/i.test(name)?'argo':/togo/i.test(name)?'togo':null;
+     if(!k)return;
+     const c=colourFor($('#colourLabel',detail)?.textContent||'');
+     let guide=$('.build-guide',detail);
+     if(!guide){guide=document.createElement('section');detail.append(guide)}
+     if(guide.dataset.colour!==c)renderLayers(guide,k,c);
    }
- });
- function route(){
-    const k=selectedKey();
-    if(!k){
-      for(const [key,entry] of [...inlines])entry.hide(false);
-      return;
-    }
-    if(!targets[k])return;
-    for(const [other,entry] of [...inlines])if(other!==k)entry.hide(false);
-    if(k==='togo'){
-       const c=location.hash.split('/').at(-1);
-       if(shadeKeys.includes(c))chooseFinish(c,false);
-    }
-    showInline(k,null,true);
-    if(k==='togo'&&sofaHash()>0) $('.blm-row[data-layer="'+sofaHash()+'"]',inlines.get(k).view)?.click();
-    scrollToTop(targets[k]);
+   new MutationObserver(syncSheet).observe(inside,{childList:true,subtree:true});
+   syncSheet();
  }
- window.addEventListener('hashchange',route);
-// Preserve the opening position when dragging a split-view boundary.
- let splitMode = window.innerWidth;
- let stillViewing = true;
- function settleOnResize(){
-    if(window.innerWidth===splitMode)return;
-    splitMode=window.innerWidth;
-    const k=selectedKey();
-    if(!stillViewing||!k||!inlines.get(k)||$('dialog[open]'))return;
-    scrollToTop(targets[k]);
+ if(catalog){
+   function refreshCatalog(){
+     all('[data-construction]').forEach(block=>renderLayers(block,block.dataset.construction));
+   }
+   refreshCatalog();
+   new MutationObserver(refreshCatalog).observe($('#lang-toggle'),{childList:true,subtree:true,characterData:true});
  }
- window.addEventListener('resize',settleOnResize,{passive:true});
- document.addEventListener('visibilitychange',()=>{
-   if(!document.hidden)settleOnResize();
- });
- for(const type of ['wheel','touchmove','keydown','pointerdown']){
-    window.addEventListener(type,ev=>{
-      if(type==='keydown'&& !['PageUp','PageDown','End','Home','ArrowDown','ArrowUp',' '].includes(ev.key))return;
-      if(type==='pointerdown' && ev.target.closest?.('.blm-view'))return;
-      if(type==='pointerdown'&&ev.clientX<document.documentElement.clientWidth)return;
-      stillViewing=false;
-    },{passive:true});
+ function followMaterialLink(){
+   const k=selectedKey(), block=panels.get(k);
+   if(!block)return;
+   const finish=location.hash.split('/').at(-1);
+   if(k==='togo'&&shadeKeys.includes(finish))chooseFinish(finish,false);
+   requestAnimationFrame(()=>block.scrollIntoView({block:'start',behavior:'instant'}));
  }
- window.addEventListener('hashchange',()=>{stillViewing=true});
- const entryKey=Object.keys(keys).find(k=>location.hash==='#'+keys[k] || location.hash.split('/')[0]==='#'+k+'-materials');
- if(entryKey && targets[entryKey]){
-   const zone=targets[entryKey];
-   if(selectedKey()) route();
-   else scrollToTop(zone);
-   const current=lastAlignment;
-   const settle=()=>{
-      if(!current.signal.aborted && lastAlignment===current)scrollToTop(zone);
-   };
-   window.addEventListener('pageshow',settle,{once:true,signal:current.signal});
- }
+ window.addEventListener('hashchange',followMaterialLink);
+ followMaterialLink();
 })();

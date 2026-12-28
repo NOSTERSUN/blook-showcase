@@ -17,6 +17,17 @@ if(sampleMode)try{
  const saved=JSON.parse(localStorage.getItem(keyV));
  if(Array.isArray(saved)&&saved.length===4&&saved.every((a,i)=>Number.isInteger(a)&&a>=0&&a<(i===3?2:photoSets[i].length)))picks=saved;
 }catch{}
+// Keep the collection crops independent of the detail galleries and image picker.
+const galleryCover = {
+ '50':['media/life-07.webp','ขวดก้านหอมบนผ้าสีแชมเปญ','Pocket Hotel on champagne fabric'],
+ '250':['assets/diffuser_250/8.webp','ก้านหอมขวดสีชาในห้องนั่งเล่น','Reed diffuser in warm daylight'],
+ 'pillow':['media/life-13.webp','หมอน Argo ริมหน้าต่าง','Argo Pillow by the window']
+};
+function collectionImage(it){
+ const cover=!sampleMode && galleryCover[it.k];
+ const alt=cover?cover[1+lang]:it.cap[lang];
+ return `<img loading="lazy" alt="${(alt+' — '+(it.full.includes('BLOOK')?it.full:'BLOOK '+it.full)).replace(/"/g,'&quot;')}" src="${cover?cover[0]:asset(it.img)}">`;
+}
 function renderChosen(){
  const shot=document.querySelector('#argo .pillow-view'),welcome=photoSets[0][picks[0]];
  if(shot.getAttribute('src')!==pickFile(0)){
@@ -28,6 +39,7 @@ function renderChosen(){
    if(shot.complete)ready();
  }
  shot.style.objectPosition=welcome[3];shot.alt=lang?welcome[2]:'หมอน Argo · '+welcome[1];
+ if(!sampleMode)return;
  for(const [slot,k] of [[1,'50'],[2,'pillow']]){
   const pic=document.querySelector('#lineup [data-product="'+k+'"] .card-pic');
   if(!pic)continue;
@@ -154,9 +166,11 @@ function translate(){
  all('img[data-en]').forEach(img=>{img.dataset.th??=img.alt;img.alt=lang?img.dataset.en:img.dataset.th});
  $('.shop').setAttribute('aria-label',txt('order'));
  const nav=items.map(it=>`<button data-product="${it.k}">${it.card} ${icon('arrow')}</button>`).join('');
- sub.innerHTML=`<a href="#collection">${txt('collection')}</a>${nav}<a class="sm" href="#scents">${txt('choose')}</a><a class="sm" href="#voices">${txt('shortRv')}</a>${info()}`;
+ sub.innerHTML=`<a href="#collection">${txt('collection')}</a>${nav}<a href="car-fragrance.html">Car Fragrance ${icon('arrow')}</a><a class="sm" href="#scents">${txt('choose')}</a><a class="sm" href="#voices">${txt('shortRv')}</a>${info()}`;
  $('#footlinks').innerHTML=info();
- $('#lineup').innerHTML=items.map(it=>`<button class="card" data-product="${it.k}"><span class="card-pic"><img loading="lazy" alt="${(it.cap[lang]+' — '+(it.full.includes('BLOOK')?it.full:'BLOOK '+it.full)).replace(/"/g,'&quot;')}" src="${asset(it.img)}"></span><span class="card-info"><strong>${it.card}</strong>${icon('plus')}</span><small>${it.cap[lang]}</small></button>`).join('');
+ $('#lineup').innerHTML=items.map(it=>`<button class="card" data-product="${it.k}"><span class="card-pic">${collectionImage(it)}</span><span class="card-info"><strong>${it.card}</strong>${icon('plus')}</span><small>${it.cap[lang]}</small></button>`).join('');
+ const giftRange = $('#lineup [data-product="250"]');
+ giftRange.insertAdjacentHTML('afterend',`<a class="card car-tile" href="car-fragrance.html"><span class="card-pic"><img loading="lazy" src="media/car-cover.jpg" alt="${lang?'Marriott bottle with raised white artwork and burgundy sleeve':'ขวด Marriott ลายเส้นสีขาวนูนคู่กับบรรจุภัณฑ์สีเบอร์กันดี'}"></span><span class="card-info"><strong>Car Fragrance</strong>${icon('arrow')}</span><small>${lang?'Car fragrance · 8 ml':'น้ำหอมแขวนรถ · 8 มล.'}</small></a>`);
  renderChosen();refreshHero();showScents();labels();
  document.dispatchEvent(new CustomEvent('blook:lang',{detail:lang?'en':'th'}));
 }
@@ -165,7 +179,7 @@ function openSheet(kind,body){
  menu(false);clip.pause();reel.pause();
  panel.className=kind;inner.innerHTML=body;
  if(!panel.open)panel.showModal();drive();
- panel.scrollTop=0;$('#closeSheet').focus({preventScroll:true});
+ inner.scrollTop=0;panel.scrollTop=0;$('#closeSheet').focus({preventScroll:true});
 }
 /* Product photography is read from the <template id="shots"> in index.html, so
    the owner still edits photo lists in the page itself, exactly as before.
@@ -185,8 +199,8 @@ function frameLabel(f){return lang?(f.en||f.th):(f.th||f.en)}
 function switchFrame(b){
  const i=+b.dataset.frame,f=currentSet[i],label=frameLabel(f);
  const img=$('#detailShot');
- img.alt=orderLabel+' · '+label;img.style.objectPosition=f.focus;
- img.style.transformOrigin=f.focus;img.style.transform='scale('+(f.zoom||1)+')';
+ img.alt=orderLabel+' · '+label;
+ $('#frameCount').textContent=String(i+1).padStart(2,'0')+' / '+String(currentSet.length).padStart(2,'0');
  if(img.getAttribute('src')!==f.src)img.src=f.src;
  all('#sheet .views [data-frame]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
  if(currentProduct==='sofa'&&f.swatch){
@@ -196,6 +210,16 @@ function switchFrame(b){
  }
  img.dataset.index=i;
 }
+// Keep the title in front of the gallery on phones and next to it on desktop.
+const narrowProduct=matchMedia('(max-width:820px) and (min-height:501px), (max-width:569px)');
+function positionSheetTitle(){
+ const detail=inner.querySelector('.detail');
+ if(!detail)return;
+ const heading=detail.querySelector('#sheetTitle');
+ if(narrowProduct.matches)detail.prepend(heading);
+ else detail.querySelector('article .micro').after(heading);
+}
+narrowProduct.addEventListener('change',positionSheetTitle);
 function product(k,variant=false){
  const it=items.find(x=>x.k===k),fragrance=['250','50','gift'].includes(k);
  const chosen=variant?' · '+blends[scent][0]:'',seat=k==='sofa';
@@ -206,15 +230,44 @@ function product(k,variant=false){
   return `<button type="button" data-frame="${i}" aria-pressed="false" aria-label="${label}" title="${label}">${f.swatch?`<i style="background:${f.swatch}"></i>`:`<img src="${f.src}" alt="" loading="lazy">`}</button>`;
  }).join('');
  const facts=it.feats.map(([ths,ens,thd,end])=>`<div><strong>${lang?ens:ths}</strong><span>${lang?end:thd}</span></div>`).join('');
- openSheet('details',`<div class="detail"><div class="photo"><img id="detailShot" alt=""><span class="zoom-hint"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7.5 10h5M10 7.5v5"/></svg>${lang?'Tap to enlarge':'แตะเพื่อขยายภาพ'}</span></div><article>
+ openSheet('details',`<div class="detail"><div class="product-media">
+ <button type="button" class="photo" aria-label="${lang?'Enlarge image':'ขยายภาพสินค้า'}"><img id="detailShot" alt=""></button>
+ <div class="frame-tools">
+  <button type="button" data-step="-1" aria-label="${lang?'Previous image':'ภาพก่อนหน้า'}">${icon('arrow')}</button>
+  <span id="frameCount" aria-live="polite"></span>
+  <button type="button" data-step="1" aria-label="${lang?'Next image':'ภาพถัดไป'}">${icon('arrow')}</button>
+  <button type="button" class="expand-image"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6M7.5 10h5M10 7.5v5"/></svg>${lang?'Enlarge':'ขยายภาพ'}</button>
+ </div>
+ ${seat?'<div id="colourLabel" aria-live="polite"></div>':''}
+  <div role="group" aria-label="${seat?(lang?'Choose colour and view':'เลือกสีและภาพ'):(lang?'Product views':'ภาพสินค้า')}" class="views ${seat?'swatches':''}">${choices}</div>
+</div><article>
  <span class="micro">${it.eyebrow}</span><h2 id="sheetTitle">${it.full}</h2><b>${it.sub[lang]}${chosen}</b>
  <p>${it.body[lang]}</p><div class="facts">${facts}</div>
- ${seat?'<div id="colourLabel" aria-live="polite"></div>':''}
- <div role="group" aria-label="${seat?(lang?'Choose colour and view':'เลือกสีและภาพ'):(lang?'Product views':'ภาพสินค้า')}" class="views ${seat?'swatches':''}">${choices}</div>
+
  ${seat?`<small>${lang?'Room photos are illustrative. Please confirm the fabric shade before ordering.':'ภาพประกอบการจัดห้อง กรุณายืนยันสีผ้ากับร้านก่อนสั่งซื้อ'}</small>`:''}
  <button class="solid" data-order="${orderLabel}">${txt('shop')}${icon('arrow')}</button>${fragrance?`<button class="under" data-guide="${k}">${txt('choose')}${icon('arrow')}</button>`:`<a class="under" href="catalog.html">${txt('catalog')}${icon('arrow')}</a>`}</article></div>`);
+ positionSheetTitle();
  switchFrame($('#sheet .views [data-frame]'));
- $('#sheet .photo').onclick=()=>window.bkZoom?.(currentSet,Number($('#detailShot').dataset.index)||0,orderLabel);
+ const chooseFrame=step=>{
+   const n=(Number($('#detailShot').dataset.index)+step+currentSet.length)%currentSet.length;
+   switchFrame($('#sheet [data-frame="'+n+'"]'));
+ };
+ all('#sheet [data-step]').forEach(button=>button.onclick=()=>chooseFrame(Number(button.dataset.step)));
+ const gallery=$('#sheet .product-media');
+ gallery.onkeydown=e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault();chooseFrame(e.key==='ArrowRight'?1:-1);
+     if(e.target.matches('[data-frame]'))gallery.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+   }
+ };
+ let startX,startY;
+ const photo=$('#sheet .photo');
+ photo.ontouchstart=e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY};
+ photo.ontouchend=e=>{
+   const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+   if(Math.abs(dx)>40&&Math.abs(dx)>1.6*Math.abs(dy))chooseFrame(dx<0?1:-1);
+ };
+ $('#sheet .expand-image').onclick=photo.onclick=()=>window.bkZoom?.(currentSet,Number($('#detailShot').dataset.index)||0,orderLabel);
 }
 
 function order(name=''){
@@ -234,7 +287,9 @@ function search(){
     it.k==='pillow'?'หมอน หมอนสุขภาพ argo pillow':'',
     it.k==='sofa'?'โซฟา togo เก้าอี้ sofa น้ำตาล ส้ม ขาว เหลือง brown orange white yellow':''
    ].join(' ').toLowerCase().includes(term));
-  $('#matches').innerHTML=match.map(it=>`<button class="result" data-product="${it.k}"><img src="${asset(it.img)}" alt="${(it.cap[lang]+' — '+(it.full.includes('BLOOK')?it.full:'BLOOK '+it.full)).replace(/"/g,'&quot;')}"><span>${it.card} · ${it.cap[lang]}</span>${icon('arrow')}</button>`).join('')||'<p>'+txt('empty')+'</p>';
+  const carTerms='car fragrance น้ำหอมรถยนต์ น้ำหอมแขวนรถ น้ำหอมในรถ น้ำหอมติดรถ หอมปรับอากาศในรถ 8 ml 8ml 8 มล. hotel collection four seasons marriott sheraton shangri-la shangri la shangrila แมริออท แมริออต เชอราตัน โฟร์ซีซัน โฟร์ซีซั่น แชงกรีล่า แชงกรีลา';
+  const carMatch=carTerms.includes(term)?`<button type="button" class="result" data-car-result><img src="media/car-cover.jpg" alt=""><span>Car Fragrance · ${lang?'8 ml':'น้ำหอมแขวนรถ 8 มล.'}</span>${icon('arrow')}</button>`:'';
+  $('#matches').innerHTML=carMatch+match.map(it=>`<button class="result" data-product="${it.k}"><img src="${asset(it.img)}" alt="${(it.cap[lang]+' — '+(it.full.includes('BLOOK')?it.full:'BLOOK '+it.full)).replace(/"/g,'&quot;')}"><span>${it.card} · ${it.cap[lang]}</span>${icon('arrow')}</button>`).join('')||'<p>'+txt('empty')+'</p>';
  };q.oninput();q.focus();
 }
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -245,12 +300,14 @@ new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;drive()},{th
 document.addEventListener('visibilitychange',drive);
 reduce.addEventListener('change',drive);
 
-panel.onclose=()=>{inner.querySelector('video')?.pause();inner.replaceChildren();drive()};
+panel.onclose=()=>{if(panel.open)return;inner.querySelector('video')?.pause();inner.replaceChildren();drive()};
 $('#closeSheet').onclick=()=>panel.close();
 panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
 $('#language').onclick=()=>{lang=1-lang;try{localStorage.setItem('blook-lang',lang?'en':'th')}catch{}translate()};
 
-$('#go').onclick=()=>$('#scents').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+$('#go').onclick=()=>{
+ $('#scents').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+};
 $('#selected').onclick=()=>product(size,true);
 $('#searchOpen').onclick=search;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sub.hidden){menu(false);($('#menuToggle').offsetWidth?$('#menuToggle'):$('#productsToggle')).focus()}});
@@ -260,8 +317,18 @@ document.addEventListener('click',e=>{
  if(!sub.hidden)menu(false);
  if(!t)return;
  const d=t.dataset;
- if(d.frame!==undefined){switchFrame(t);return}
+ if(d.frame!==undefined){
+   switchFrame(t);
+   const img=$('#detailShot').getBoundingClientRect(),view=inner.getBoundingClientRect();
+   if(img.top<view.top-2||img.bottom>view.bottom+2)inner.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
+   return;
+ }
 
+ if('carResult' in d){
+   panel.close();
+   location.assign('car-fragrance.html');
+   return;
+ }
  if('product'in d)product(d.product);
  if('order'in d)order(d.order);
 
@@ -301,14 +368,15 @@ function dropFilm(){
  if(reel.getAttribute('src')){reel.removeAttribute('src');reel.load()}
 }
 function refreshHero(){
- $('.down').setAttribute('aria-label',lang?'Explore Argo Pillow':'เลื่อนดูหมอน Argo');
+ $('.down').setAttribute('aria-label',lang?'Explore car fragrances':'เลื่อนดูน้ำหอมแขวนรถ');
  if(!filmAllowed()){dropFilm();return}
+
  if(!allowed()||document.hidden||!onscreen||panel.open){reel.pause();return}
  if(mode!==vertical.matches){
   mode=vertical.matches;reel.classList.remove('ready');
   reel.src=mode?'media/portrait.mp4':'media/nocturne.mp4';
  }
- if(reel.paused)reel.play().catch(()=>reel.classList.remove('ready'));
+ if(reel.paused)reel.play().catch(e=>{if(e.name!=='AbortError'){reel.classList.remove('ready');}});
 }
 bigScreen.addEventListener('change',refreshHero);
 navigator.connection?.addEventListener?.('change',refreshHero);
@@ -345,3 +413,8 @@ function labels(){
 all('.story').forEach((btn,i)=>btn.onclick=()=>showStory(i));
 document.querySelector('.shop').onclick=()=>{menu(false);$('#buy').scrollIntoView({behavior:reduce.matches?'instant':'smooth'})};
 translate();
+
+const linkedProduct = new URLSearchParams(location.search).get('product');
+if(['gift','250'].includes(linkedProduct)) {
+  window.addEventListener('load',()=>product(linkedProduct), {once:true});
+}

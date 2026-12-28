@@ -64,8 +64,8 @@
   function clearControls() {
     const fab=q('#contact-fab'), header=q('header');
     if (!fab || !header) return;
-    const controls=[...document.querySelectorAll('#scents .finder,.bk71-copy')];
-    const pics=[...document.querySelectorAll('#scents .film-frame,.bk71-visual')];
+    const controls=[...document.querySelectorAll('#scents .finder,.bk71-copy,.car-options,.car-enquire')];
+    const pics=[...document.querySelectorAll('#scents .film-frame,.bk71-visual,.car-gallery')];
     let scheduled=false;
     function sync() {
       scheduled=false;
@@ -203,8 +203,8 @@
     content(bed,`<div class="micro">BLOOK · SLEEP COLLECTION</div>
       <h2 id="pillow-heading">Discover your <em>comfort</em></h2>
       <p>${t('สำรวจหมอน Argo ตั้งแต่ส่วนโค้งรับต้นคอไปจนถึงผิวผ้า','Explore the Argo Pillow, from its contour to the feel of the cover.')}</p>
-      <div class="bk71-rows">${rows.map(([h,b],n)=>fold('p',n,h,b,expandedP===n)).join('')}</div>
-      ${choose('pview',[t('ตัวหมอน','Pillow'),t('วัสดุ','Material'),t('บรรจุภัณฑ์','Packaging')],[0,1,1,2][pillowShot])}
+      <div class="bk71-rows">${rows.map(([h,b],n)=>n===1?'':fold('p',n,h,b,expandedP===n)).join('')}</div>
+      ${choose('pview',[t('ตัวหมอน','Pillow'),t('บรรจุภัณฑ์','Packaging')],Number(pillowShot===3))}
       ${cta(t('ดูสินค้า','View')+' · Argo Pillow')}`);
     q('.bk71-overlay',bed).textContent=frameLabel(pillows[pillowShot]);
     show(bed,pillows[pillowShot]);
@@ -227,7 +227,7 @@
         ${colours.map((f,n)=>opt('chip',n,n===colour,'<i style="--chip:'+f.swatch+'"></i>'+frameLabel(f))).join('')}
       </div>
       ${choose('mode',[t('ตัวสินค้า','Product'),t('บรรยากาศห้อง','In a room')],Number(scene))}
-      <div class="bk71-rows">${facts.map(([h,b],n)=>fold('s',n,h,b,n===expandedS)).join('')}</div>
+      <div class="bk71-rows">${facts.map(([h,b],n)=>n===1?'':fold('s',n,h,b,n===expandedS)).join('')}</div>
       ${cta(t('ดูสินค้า','View')+' · TOGO Sofa · '+shade)}
       <small>${t('รูปห้องเป็นภาพประกอบ กรุณายืนยันสีผ้ากับร้านก่อนสั่งซื้อ','Room images are illustrative. Confirm the fabric shade with the store.')}</small>`);
     q('.bk71-overlay',seat).innerHTML=scene ?
@@ -262,7 +262,7 @@
       const action=b.dataset.bk,n=Number(b.dataset.n);
       switch(action) {
         case 'detail': return detail(isBed);
-        case 'pview': pillowShot=expandedP=[0,1,3][n]; break;
+        case 'pview': pillowShot=expandedP=[0,3][n]; break;
         case 'fold':
           if (isBed) {pillowShot=n;expandedP=expandedP===n?-1:n;}
           else expandedS=expandedS===n?-1:n;
