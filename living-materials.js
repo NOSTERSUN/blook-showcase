@@ -322,7 +322,7 @@
    const chapters=swatches.map((s,n)=>
      '<button type="button" class="blm-row" data-layer="'+n+'" aria-pressed="false" aria-label="'+(n?two(n)+' · ':'')+titleFor(n)+'"><span class="blm-tile">'+photo(n,true)+'</span><span class="blm-choice">'+(n?'<b>'+two(n)+'</b>':isA?'':'<b>TOGO</b>')+'<span>'+s+'</span>'+(isA?'':'<span class="tg-brief">'+shortTOGO[n]+'</span>')+'</span></button>'
    ).join('');
-   const info=isA?t('ดูรายละเอียดทั้ง 5 ชั้น','All five layers'):t('ดูแผนภาพต้นฉบับ','Original diagram');
+   const info=t('ดูรายละเอียดทั้ง 5 ชั้น','All five layers');
    container.innerHTML='<div class="blm-scene">'+
     '<div class="blm-visual"><div class="blm-photographs"></div></div>'+
     '<button type="button" class="blm-back" data-return>'+(modal?icon.close:icon.back)+caption+'</button>'+
@@ -330,7 +330,7 @@
     '<div class="blm-story"><div class="blm-narrative" aria-live="polite" aria-atomic="true"></div>'+
       (isA?'':finishBar())+
       '<div class="blm-commands"><button type="button" class="blm-cta" '+(modal?'data-return':'data-material-buy')+'>'+purchase+icon.arrow+'</button>'+
-      '<button type="button" class="blm-ref" data-diagram>'+icon.stack+info+'</button></div>'+
+      (isA?'<button type="button" class="blm-ref" data-diagram>'+icon.stack+info+'</button>':'')+'</div>'+
     '</div><span class="blm-credit"></span>'+
     '</div><div class="blm-dock"><div class="blm-strip" role="group" aria-label="'+t('เลือกชั้นวัสดุ','Select a material')+'">'+chapters+'</div></div>';
    const stage=$('.blm-photographs',container);
@@ -395,7 +395,7 @@
         };
         image.addEventListener('error',()=>{
           if(frame!==stage.lastElementChild)return;
-          frame.textContent=t('ดูรายละเอียดได้ที่แผนภาพต้นฉบับ','See the original diagram for details');
+          frame.textContent=t('ไม่สามารถแสดงภาพโครงสร้างได้','Construction image unavailable');
           ready();
         },{once:true});
         stage.appendChild(frame);
@@ -518,7 +518,7 @@
      if(!b)return;
      if(!isA&&b.hasAttribute('data-finish'))changeFinish(b.dataset.finish);
      if(b.hasAttribute('data-layer')){assign(+b.dataset.layer);if(ev.isTrusted){align();if(!isA) requestAnimationFrame(align);}}
-     if(b.hasAttribute('data-diagram'))showDiagram();
+     if(isA&&b.hasAttribute('data-diagram'))showDiagram();
      if(b.hasAttribute('data-zoom'))enlarge();
      if(b.hasAttribute('data-press'))pressure(active);
    });

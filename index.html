@@ -291,6 +291,7 @@
 <link rel="stylesheet" href="welcome.css?v=car6">
 <link rel="stylesheet" href="construction.css?v=4">
 <link rel="stylesheet" href="product-sheet.css?v=5">
+<link rel="stylesheet" href="showcase.css?v=r08">
 </head>
 <body data-picker="off" data-choices="[1,1,0,1]" data-film="all">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -307,27 +308,18 @@
  <nav class="left">
   <button class="small-menu" id="menuToggle" aria-label="เมนู" aria-controls="sub" aria-expanded="false"><svg><use href="#menu"/></svg></button>
   <button class="desktop" id="productsToggle" aria-controls="sub" aria-expanded="false"><span data-t="products">สินค้า</span><svg class="tiny"><use href="#angle"/></svg></button>
-  <a class="desktop" href="#scents" data-t="choose">เลือกกลิ่น</a>
-  <button class="desktop" data-product="gift" data-t="gifts">ของขวัญ</button>
-  <a class="desktop quick-rv" data-t="shortRv" href="#voices">รีวิว</a>
+  <a class="desktop direct" href="gallery.html" data-t="gallery">ชมแกลเลอรี</a>
+  <a class="desktop direct" href="journal.html" data-t="journal">บทความ</a>
+  <a class="desktop direct" href="reviews.html" data-t="reviews">รีวิวจากลูกค้า</a>
  </nav>
  <a class="brand" href="#top" aria-label="BLOOK Living">BLOOK<small>LIVING</small></a>
  <nav class="right">
+  <a class="desktop direct" href="about.html" data-t="about">เกี่ยวกับเรา</a>
+  <a class="desktop direct" href="#contact" data-t="reach">ติดต่อเรา</a>
   <button id="language" aria-label="Switch language"><span>TH</span><i></i><span>EN</span></button>
   <button class="icon" id="searchOpen" aria-label="ค้นหาสินค้า"><svg><use href="#glass"/></svg></button>
   <button class="shop" aria-label="ช่องทางสั่งซื้อ"><svg><use href="#bag"/></svg><span data-t="shop">สั่งซื้อ</span></button>
   <a class="staff-link" href="https://packingrec.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="BLOOK Admin" title="BLOOK Admin"></a>
- </nav>
- <!-- แถวเมนูรอง: 5 หน้าหลักให้กดถึงได้ตรง ๆ บนจอกว้าง (V7.2 เพิ่ม 2026-12-28)
-      จอ <=820px ซ่อนแถวนี้ เพราะเมนู hamburger (#sub) มีลิงก์ชุดเดียวกันอยู่แล้ว จะได้ไม่ซ้ำซ้อน
-      ข้อความใช้ data-t คีย์เดิมของ studio.js (gallery/journal/reviews/about/reach)
-      จึงสลับ TH/EN ตามได้เองโดยไม่ต้องเพิ่ม JS แม้แต่บรรทัดเดียว -->
- <nav class="subnav" aria-label="เมนูหน้าหลัก">
-  <a href="gallery.html" data-t="gallery">ชมแกลเลอรี</a>
-  <a href="journal.html" data-t="journal">บทความ</a>
-  <a href="reviews.html" data-t="reviews">รีวิวจากลูกค้า</a>
-  <a href="about.html" data-t="about">เกี่ยวกับเรา</a>
-  <a href="#contact" data-t="reach">ติดต่อเรา</a>
  </nav>
  <div id="sub" hidden></div>
 </header>
@@ -462,7 +454,7 @@
  <div class="reach">
   <a href="tel:+66937364796"><span data-t="call">โทรศัพท์</span>093-736-4796<svg aria-hidden="true"><use href="#out"/></svg></a>
   <a href="mailto:info@blookliving.com"><span data-t="mail">อีเมล</span>info@blookliving.com<svg aria-hidden="true"><use href="#out"/></svg></a>
-  <a href="https://m.me/61587451205315" target="_blank" rel="noopener noreferrer"><span data-t="message">แชต</span>Messenger<svg aria-hidden="true"><use href="#out"/></svg></a>
+  <a href="https://m.me/61578744795967" target="_blank" rel="noopener noreferrer"><span data-t="message">แชต</span>Messenger<svg aria-hidden="true"><use href="#out"/></svg></a>
   <details><summary data-t="office">ที่อยู่สำนักงานใหญ่</summary><address data-t="officeText">บริษัท บลู๊ค ลิฟวิ่ง จำกัด (สำนักงานใหญ่)
 3/134 ตำบลบางสมัคร อำเภอบางปะกง จังหวัดฉะเชิงเทรา 24180
 เลขประจำตัวผู้เสียภาษี 0245568003791</address></details>
@@ -569,7 +561,7 @@
       <span class="fab-row-label" data-th="ติดต่อ" data-en="Contact">ติดต่อ</span>
       <a class="fab-mini" style="background:#2E7D32" href="tel:+66937364796" title="โทร" aria-label="โทร"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
       <a class="fab-mini" style="background:#06C755" href="https://line.me/R/ti/p/@blookliving" target="_blank" rel="noopener" title="LINE" aria-label="LINE"><svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.63V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a>
-      <a class="fab-mini" style="background:#0084FF" href="https://m.me/61587451205315" target="_blank" rel="noopener" title="Messenger" aria-label="Messenger"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.13 2 11.23c0 2.9 1.36 5.49 3.5 7.19V22l3.2-1.76c.85.24 1.76.36 2.7.36 5.52 0 10-4.13 10-9.23S17.52 2 12 2zm1.01 12.43l-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg></a>
+      <a class="fab-mini" style="background:#0084FF" href="https://m.me/61578744795967" target="_blank" rel="noopener" title="Messenger" aria-label="Messenger"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.13 2 11.23c0 2.9 1.36 5.49 3.5 7.19V22l3.2-1.76c.85.24 1.76.36 2.7.36 5.52 0 10-4.13 10-9.23S17.52 2 12 2zm1.01 12.43l-2.55-2.72-4.97 2.72 5.47-5.81 2.61 2.72 4.91-2.72-5.47 5.81z"/></svg></a>
     </div>
   </div>
   <button class="fab-share" onclick="shareSite()" aria-label="แชร์เว็บไซต์" title="แชร์"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg></button>
@@ -579,7 +571,7 @@
   </button>
 </div>
 
-<script src="studio.js?v=car5"></script>
+<script src="studio.js?v=r08"></script>
 <script src="blook-ui.js"></script>
 <!-- V7.2: ต้องอยู่หลัง studio.js และ blook-ui.js และห้ามใส่ async
      เพราะอ่านตัวแปร global (items, colours, views, icon, product, switchFrame) จาก studio.js -->
@@ -587,8 +579,9 @@
 <script src="living-72.js"></script>
 <!-- V7.11: last script. It attaches to buttons and sections that studio.js,
      living-71.js and living-72.js build first, so it must not be async. -->
-<script src="living-materials.js?v=car4d"></script>
+<script src="living-materials.js?v=r08m"></script>
 <script src="car-fragrance.js?v=2"></script>
 <script src="welcome.js?v=car6"></script>
+<script src="showcase.js?v=r08"></script>
 </body>
 </html>

@@ -19,9 +19,7 @@ if(sampleMode)try{
 }catch{}
 // Keep the collection crops independent of the detail galleries and image picker.
 const galleryCover = {
- '50':['media/life-07.webp','ขวดก้านหอมบนผ้าสีแชมเปญ','Pocket Hotel on champagne fabric'],
  '250':['assets/diffuser_250/8.webp','ก้านหอมขวดสีชาในห้องนั่งเล่น','Reed diffuser in warm daylight'],
- 'pillow':['media/life-13.webp','หมอน Argo ริมหน้าต่าง','Argo Pillow by the window']
 };
 function collectionImage(it){
  const cover=!sampleMode && galleryCover[it.k];
@@ -39,7 +37,6 @@ function renderChosen(){
    if(shot.complete)ready();
  }
  shot.style.objectPosition=welcome[3];shot.alt=lang?welcome[2]:'หมอน Argo · '+welcome[1];
- if(!sampleMode)return;
  for(const [slot,k] of [[1,'50'],[2,'pillow']]){
   const pic=document.querySelector('#lineup [data-product="'+k+'"] .card-pic');
   if(!pic)continue;
@@ -166,11 +163,11 @@ function translate(){
  all('img[data-en]').forEach(img=>{img.dataset.th??=img.alt;img.alt=lang?img.dataset.en:img.dataset.th});
  $('.shop').setAttribute('aria-label',txt('order'));
  const nav=items.map(it=>`<button data-product="${it.k}">${it.card} ${icon('arrow')}</button>`).join('');
- sub.innerHTML=`<a href="#collection">${txt('collection')}</a>${nav}<a href="car-fragrance.html">Car Fragrance ${icon('arrow')}</a><a class="sm" href="#scents">${txt('choose')}</a><a class="sm" href="#voices">${txt('shortRv')}</a>${info()}`;
+ sub.innerHTML=`<a href="#collection">${txt('collection')}</a>${nav}<a href="car-fragrance.html">Car Fragrance ${icon('arrow')}</a>${info()}`;
  $('#footlinks').innerHTML=info();
  $('#lineup').innerHTML=items.map(it=>`<button class="card" data-product="${it.k}"><span class="card-pic">${collectionImage(it)}</span><span class="card-info"><strong>${it.card}</strong>${icon('plus')}</span><small>${it.cap[lang]}</small></button>`).join('');
  const giftRange = $('#lineup [data-product="250"]');
- giftRange.insertAdjacentHTML('afterend',`<a class="card car-tile" href="car-fragrance.html"><span class="card-pic"><img loading="lazy" src="media/car-cover.jpg" alt="${lang?'Marriott bottle with raised white artwork and burgundy sleeve':'ขวด Marriott ลายเส้นสีขาวนูนคู่กับบรรจุภัณฑ์สีเบอร์กันดี'}"></span><span class="card-info"><strong>Car Fragrance</strong>${icon('arrow')}</span><small>${lang?'Car fragrance · 8 ml':'น้ำหอมแขวนรถ · 8 มล.'}</small></a>`);
+ giftRange.insertAdjacentHTML('afterend',`<button type="button" class="card car-tile" data-product="car"><span class="card-pic"><img loading="lazy" src="media/car-cover.jpg" alt="${lang?'Marriott bottle with raised white artwork and burgundy sleeve':'ขวด Marriott ลายเส้นสีขาวนูนคู่กับบรรจุภัณฑ์สีเบอร์กันดี'}"></span><span class="card-info"><strong>Car Fragrance</strong>${icon('plus')}</span><small>${lang?'Car fragrance · 8 ml':'น้ำหอมแขวนรถ · 8 มล.'}</small></button>`);
  renderChosen();refreshHero();showScents();labels();
  document.dispatchEvent(new CustomEvent('blook:lang',{detail:lang?'en':'th'}));
 }
@@ -220,11 +217,22 @@ function positionSheetTitle(){
  else detail.querySelector('article .micro').after(heading);
 }
 narrowProduct.addEventListener('change',positionSheetTitle);
+const carItem={
+ full:'Car Fragrance',eyebrow:'Hotel Collection · 8 ml',
+ sub:['น้ำหอมแขวนรถ 4 กลิ่น','Four scents for the road'],
+ body:['ขวดแก้วใสพร้อมฝาไม้และลายเส้นสีขาวนูน เลือกกลิ่นโปรดได้จาก 01 Four Seasons, 02 Marriott, 03 Shangri-La และ 04 Sheraton','A clear glass bottle with a wooden cap and raised white artwork. Choose 01 Four Seasons, 02 Marriott, 03 Shangri-La or 04 Sheraton.'],
+ feats:[['8 ml','8 ml','ปริมาตร','Volume'],['25 × 25 × 45 mm','25 × 25 × 45 mm','ขนาดรวมฝาไม้','With wooden cap']]
+};
+const carPhotos=[
+ frame('media/car-cover.jpg','ขวดและบรรจุภัณฑ์ Marriott','Marriott bottle and packaging','50% 50%'),
+ frame('media/car-hotel.jpg','ทั้ง 4 กลิ่น','All four scents','50% 50%'),
+ frame('media/car-hero.jpg','บรรยากาศในรถ','Inside the car','50% 50%')
+];
 function product(k,variant=false){
- const it=items.find(x=>x.k===k),fragrance=['250','50','gift'].includes(k);
+ const car=k==='car',it=car?carItem:items.find(x=>x.k===k),fragrance=['250','50','gift'].includes(k);
  const chosen=variant?' · '+blends[scent][0]:'',seat=k==='sofa';
  currentProduct=k;orderLabel=it.full+(fragrance?' · '+it.tag:'')+chosen;colourLabel='';
- currentSet=seat?settings:[frame(asset(it.other),'ภาพหลัก','Main view','50% 55%'),...views[k]];
+ currentSet=car?carPhotos:seat?settings:[frame(asset(it.other),'ภาพหลัก','Main view','50% 55%'),...views[k]];
  const choices=currentSet.map((f,i)=>{
   const label=frameLabel(f);
   return `<button type="button" data-frame="${i}" aria-pressed="false" aria-label="${label}" title="${label}">${f.swatch?`<i style="background:${f.swatch}"></i>`:`<img src="${f.src}" alt="" loading="lazy">`}</button>`;
@@ -245,7 +253,7 @@ function product(k,variant=false){
  <p>${it.body[lang]}</p><div class="facts">${facts}</div>
 
  ${seat?`<small>${lang?'Room photos are illustrative. Please confirm the fabric shade before ordering.':'ภาพประกอบการจัดห้อง กรุณายืนยันสีผ้ากับร้านก่อนสั่งซื้อ'}</small>`:''}
- <button class="solid" data-order="${orderLabel}">${txt('shop')}${icon('arrow')}</button>${fragrance?`<button class="under" data-guide="${k}">${txt('choose')}${icon('arrow')}</button>`:`<a class="under" href="catalog.html">${txt('catalog')}${icon('arrow')}</a>`}</article></div>`);
+ <button class="solid" data-order="${orderLabel}">${txt('shop')}${icon('arrow')}</button>${car?`<a class="under" href="car-fragrance.html">${lang?'Explore the scents':'ดูรายละเอียดและเลือกกลิ่น'}${icon('arrow')}</a>`:fragrance?`<button class="under" data-guide="${k}">${txt('choose')}${icon('arrow')}</button>`:`<a class="under" href="catalog.html">${txt('catalog')}${icon('arrow')}</a>`}</article></div>`);
  positionSheetTitle();
  switchFrame($('#sheet .views [data-frame]'));
  const chooseFrame=step=>{
@@ -390,8 +398,6 @@ const scenes=new IntersectionObserver(entries=>{for(const entry of entries){
  if(entry.isIntersecting)entry.target.classList.add('seen');
 }});
 all('.feature').forEach(el=>scenes.observe(el));
-function navigationTint(){document.querySelector('header').classList.toggle('paper',scrollY>36)}
-navigationTint();addEventListener('scroll',navigationTint,{passive:true});
 addEventListener('pageshow',()=>{try{const v=Number(localStorage.getItem('blook-lang')==='en');if(lang!==v){lang=v;translate()}}catch{}drive()});
 function showStory(index){
  const card=all('.story')[index];
