@@ -20,10 +20,10 @@
 <link rel="stylesheet" href="light.css?v=20261228a">
 <link rel="stylesheet" href="blook-ui.css">
 <!-- V7.2: ส่วนเสริมหน้าแรก โหลดหลัง CSS เดิมเสมอ เพราะทับกฎบางข้อของ V7 -->
-<link rel="stylesheet" href="living-71.css?v=argo713">
-<link rel="stylesheet" href="living-72.css?v=7162">
+<link rel="stylesheet" href="living-71.css?v=718">
+<link rel="stylesheet" href="living-72.css?v=717">
 <!-- V7.11: rabop watsadu - must load after living-72.css -->
-<link rel="stylesheet" href="living-materials.css">
+<link rel="stylesheet" href="living-materials.css?v=7202">
 <link rel="stylesheet" href="car-fragrance.css?v=714">
 <script defer src="light.js"></script>
 <script src="assets/analytics.js"></script>
@@ -388,7 +388,13 @@
 <link rel="stylesheet" href="construction.css?v=4">
 <link rel="stylesheet" href="product-sheet.css?v=714">
 <link rel="stylesheet" href="showcase.css?v=r09">
+<style>
+ /* Keep each Thai fragrance term together unless it exceeds the available width. */
+ #profiles .layers .scent-term{display:inline-block;max-width:100%;vertical-align:top}
+</style>
 <link rel="stylesheet" href="blook-bar.css?v=715">
+<link rel="stylesheet" href="sofa-films.css?v=720">
+<link rel="stylesheet" href="flame-718.css?v=718">
 </head>
 <body data-picker="off" data-choices="[1,1,0,1]" data-film="all">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -636,7 +642,7 @@
   <img src="assets/diffuser_gift/8.webp" data-th="ชุดของขวัญเต็มชุด" data-en="The complete gift set">
  </div>
  <div data-set="pillow">
-  <img src="assets/Pillow/argo-comfort.webp" data-th="เอนศีรษะบนหมอน Argo" data-en="Resting on the Argo Pillow" data-focus="50% 60%">
+  <img src="assets/Pillow/argo-comfort-717.webp" data-th="เอนศีรษะบนหมอน Argo" data-en="Resting on the Argo Pillow" data-focus="50% 60%">
   <img src="assets/Pillow/1.jpg" data-th="หมอน Argo" data-en="Argo Pillow">
   <img src="assets/Pillow/2.jpg" data-th="ทรงโค้งรับต้นคอ" data-en="The neck contour">
   <img src="assets/Pillow/3.jpg" data-th="ปลอกหมอน" data-en="Pillow cover">
@@ -646,10 +652,10 @@
   <img src="media/life-14.webp" data-th="บนผ้าปูสีขาว" data-en="On fresh linen" data-focus="50% 60%">
  </div>
  <div data-set="sofa">
-  <img src="assets/Sofa/3d-sofa-brown.webp" data-th="น้ำตาล" data-en="Brown" data-swatch="#68432c">
-  <img src="assets/Sofa/togo-orange-room.webp" data-th="ส้ม" data-en="Orange" data-swatch="#bd5e2e">
-  <img src="assets/Sofa/3d-sofa-white.webp" data-th="ขาว" data-en="White" data-swatch="#fffdf4">
-  <img src="assets/Sofa/togo-yellow-room.webp" data-th="เหลือง" data-en="Yellow" data-swatch="#d5ae56">
+  <img src="media/sofa-718/real-togo-brown.webp" data-focus="50% 50%" data-th="น้ำตาล" data-en="Brown" data-swatch="#68432c">
+  <img src="media/sofa-718/real-togo-orange.webp" data-focus="50% 50%" data-th="ส้ม" data-en="Orange" data-swatch="#bd5e2e">
+  <img src="media/sofa-718/real-togo-white.webp" data-focus="50% 50%" data-th="ขาว" data-en="White" data-swatch="#fffdf4">
+  <img src="media/sofa-718/real-togo-yellow.webp" data-focus="50% 50%" data-th="เหลือง" data-en="Yellow" data-swatch="#d5ae56">
  </div>
  <div data-set="sofa-rooms">
   <img src="assets/Sofa/SOFA_OVERVIEW/sofa-overview-1.jpg" data-th="มุมห้องนั่งเล่น 1" data-en="Living room 1">
@@ -700,18 +706,20 @@
 </div>
 
 <script src="scent-profiles.js?v=714"></script>
-<script src="studio.js?v=715"></script>
+<script src="studio.js?v=7203"></script>
 <script src="blook-ui.js"></script>
 <!-- V7.2: ต้องอยู่หลัง studio.js และ blook-ui.js และห้ามใส่ async
      เพราะอ่านตัวแปร global (items, colours, views, icon, product, switchFrame) จาก studio.js -->
-<script src="living-71.js?v=714"></script>
+<script src="living-71.js?v=719"></script>
 <script src="living-72.js?v=7161"></script>
 <!-- V7.11: last script. It attaches to buttons and sections that studio.js,
      living-71.js and living-72.js build first, so it must not be async. -->
-<script src="living-materials.js?v=r09m"></script>
+<script src="living-materials.js?v=7202"></script>
 <script src="car-fragrance.js?v=714"></script>
 <script src="welcome.js?v=car6"></script>
 <script src="showcase.js?v=r08"></script>
 <script src="blook-bar.js?v=715"></script>
+<script src="sofa-films.js?v=720"></script>
+<script src="flame-718.js?v=7201"></script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+/* BLOOK V7.18 · Keep the light behind the existing vignette and copy. */
+/* Leave room for the main wick while the camera moves in. Always match
+   poster and film, including the square tablet crop under the header. */
+@media (max-aspect-ratio:9/16) {
+  #stage .motion-scene :is(img,video) {object-position:76% 54%}
+}
+@media (min-aspect-ratio:3/4) and (max-aspect-ratio:9/8) {
+  #stage .motion-scene :is(img,video) {object-position:50% 36%}
+}
+#stage .bk718-wick, #buy .bk718-wick {
+  position:absolute;
+  top:0;
+  left:0;
+  display:block;
+  width:160px;
+  height:224px;
+  max-width:none;
+  transform-origin:0 0;
+  pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 38% 66% at 50% 53%, black 56%, transparent 99%);
+  mask-image:radial-gradient(ellipse 38% 66% at 50% 53%, black 56%, transparent 99%);
+}
+#stage .bk718-wick[hidden], #buy .bk718-wick[hidden] {display:none}
+@media print, (prefers-reduced-motion:reduce) {
+  #stage .bk718-wick, #buy .bk718-wick {display:none}
+}

@@ -133,7 +133,7 @@ body:has(dialog[open]) #contact-fab.bk71-dock:not(.open) :is(.fab-share,.fab-tog
   background:linear-gradient(transparent,#201f208c);
   text-shadow:0 1px 5px #17161666;
 }
-#pillow-experience .bk71-zoom img[src$="argo-comfort.webp"] {background:#ececec}
+#pillow-experience .bk71-zoom img[src$="argo-comfort-717.webp"] {background:#ececec}
 @media(max-width:820px) {
   #pillow-experience .bk71-visual {height:clamp(285px,85vw,530px)}
   #pillow-experience .bk71-options button {white-space:nowrap}

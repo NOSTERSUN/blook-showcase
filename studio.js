@@ -129,7 +129,7 @@ const items=[
   eyebrow:'Sofa · Premium',
   cap:['โซฟา · 4 สี','Lounge chair · 4 colours'],
   sub:['มีสีสันให้เลือกหลากหลาย','Available in Multiple Colors'],
-  body:['สัมผัสความสมดุลแห่งสไตล์และความสะดวกสบาย คอลเลกชันโซฟาพรีเมียมของเรามี 4 สีสุดเนี้ยบ สร้างพื้นที่พักผ่อนในอุดมคติสำหรับช่วงเวลาแห่งความสงบ','Experience the perfect balance of style and comfort. Our premium sofa collection comes in 4 refined colors — creating the ideal retreat for moments of calm.'],
+  body:['TOGO มี 4 สีให้เลือกสำหรับมุมพักผ่อนของคุณ เราอัดม้วนโซฟาให้พอดีกับกล่องเดียว จึงขนส่งและย้ายเข้าห้องได้สะดวก เมื่อถึงที่หมาย ค่อยเปิดกล่อง นำโซฟาออกมาคลี่ แล้วปล่อยให้เบาะคืนรูป','TOGO comes in four colours for your favourite corner. Each sofa is compressed and rolled into a single box for easier transport. Once it’s in the room, open the box, unroll the sofa and let it regain its shape.'],
   feats:[['คุณภาพสูง','High Quality','ผ้าพรีเมียม / โครงสร้าง Pocket Spring','Premium fabric / Pocket Spring structure'],
          ['รับประกันโครงสร้าง','Structure Warranty','3 ปี','3 years'],
          ['ดีไซน์พรีเมียม','Premium Design','สไตล์หรูหรา','Luxurious style'],
@@ -137,13 +137,19 @@ const items=[
   other:'sofa'}
 ];
 const blends=['Marriott','Sheraton','Four Seasons','Shangri-La'].map(name=>{
- const {mood,notes}=BLOOK_SCENTS[name];
- return [name,mood,...notes];
+ const {mood,thai,notes}=BLOOK_SCENTS[name];
+ return [name,mood,thai,notes];
 });
 const panel=$('#sheet'),inner=$('#inside'),clip=$('#cut'),sub=$('#sub');
 const stores=Array.from(document.querySelectorAll('#buy .where'),a=>[a.querySelector('span').textContent,a.href]);
+function renderScentNote(value){
+ if(lang)return value;
+ return value.split(' · ').map((term,i,terms)=>
+   '<span class="scent-term">'+term+(i<terms.length-1?' ·':'')+'</span>'
+ ).join(' ');
+}
 function showScents(){
- $('#profiles').innerHTML=blends.map(([name,mood,...notes],i)=>`<div class="profile"><button class="pick" data-note="${i}" aria-expanded="${expanded&&i===scent}" aria-controls="notes${i}"><span>${name}</span><span>${mood[lang]}</span>${icon('plus')}</button><div class="layers" id="notes${i}" ${expanded&&i===scent?'':'hidden'}>${notes.map((v,j)=>`<div><b>${[['กลิ่นแรก','กลิ่นกลาง','กลิ่นฐาน'],['Top','Middle','Base']][lang][j]}</b><span>${v}</span></div>`).join('')}</div></div>`).join('');
+ $('#profiles').innerHTML=blends.map(([name,mood,thai,notes],i)=>`<div class="profile"><button class="pick" data-note="${i}" aria-expanded="${expanded&&i===scent}" aria-controls="notes${i}"><span>${name}</span><span>${mood[lang]}</span>${icon('plus')}</button><div class="layers" id="notes${i}" ${expanded&&i===scent?'':'hidden'}>${(lang ? notes : thai).map((v,j)=>`<div><b>${[['กลิ่นแรก','กลิ่นกลาง','กลิ่นฐาน'],['Top','Middle','Base']][lang][j]}</b><span>${renderScentNote(v)}</span></div>`).join('')}</div></div>`).join('');
  $('#sizes').setAttribute('aria-label',txt('sizes'));
  $('#sizes').innerHTML=['50','250','gift'].map(k=>`<button data-size="${k}" aria-pressed="${size===k}">${k==='gift'?['ชุดของขวัญ','Gift set'][lang]:k+[' มล.',' ml'][lang]}</button>`).join('');
  updateVariant();
@@ -283,7 +289,7 @@ function goToOptions(k){
    if(idx>=0)target.querySelector('[data-bk="chip"][data-n="'+idx+'"]')?.click();
  }else if(k==='pillow'){
    const src=document.getElementById('detailShot').getAttribute('src');
-   const idx=src==='assets/Pillow/argo-comfort.webp'?0:src==='media/life-12.webp'?2:1;
+   const idx=src==='assets/Pillow/argo-comfort-717.webp'?0:src==='media/life-12.webp'?2:1;
    const choice=target.querySelector('[data-bk="pview"][data-n="'+idx+'"]');
    if(choice?.getAttribute('aria-pressed')==='false')choice.click();
  }

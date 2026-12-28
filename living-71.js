@@ -108,7 +108,7 @@
     photo('media/life-26.webp','ขอบหมอนและผิวสัมผัสด้านข้าง','Material detail','52% 42%'),
     photo('media/life-14.webp','ผิวผ้าของปลอกหมอน','Cover texture','50% 56%'),
     photo('media/life-12.webp','กล่องของขวัญ Argo','Argo gift box','50% 52%'),
-    photo('assets/Pillow/argo-comfort.webp','เอนศีรษะบนหมอน Argo','Resting on the Argo Pillow','50% 60%')
+    photo('assets/Pillow/argo-comfort-717.webp','เอนศีรษะบนหมอน Argo','Resting on the Argo Pillow','50% 60%')
   ];
   // The existing template labels 4.jpg as filling but the image is a box.
   // Use the verified lifestyle views, leaving every original photo available.
@@ -118,13 +118,7 @@
     views.pillow.push(f);
     return views.pillow.length; // product() prepends one cover frame
   });
-  const orange = colours.findIndex(f => f.src==='assets/Sofa/3d-sofa-orange.webp');
-  if (orange>=0) {
-    // This specific file shows a pink sofa. The store's data/stock fields stay intact.
-    // Use an explicitly labelled room example until an approved orange packshot exists.
-    Object.assign(colours[orange],{src:rooms[1].src,focus:'44% 67%'});
-  }
-  let colour = 0, room = 3, scene = true;
+  let colour = 0, room = 3, scene = false;
   const comfortView = pillows.length - 1, packView = 3;
   const pillowTabs = [comfortView, 0, packView];
   let pillowShot = comfortView, expandedP = -1, expandedS = -1;
@@ -220,28 +214,33 @@
   const roomForColour=colours.map(f=>({Brown:3,Orange:1,White:0,Yellow:2}[f.en]??0));
   function renderSofa() {
     const sw=colours[colour], shade=frameLabel(sw);
-    const example=scene || colour===orange;
+    seat.classList.toggle("in-room",scene);
     const shot=scene ? rooms[room] : sw;
     const facts=[
-      [t('รายละเอียดสินค้า','Product details'),sofa.body[langIndex()]],
+      [t('รายละเอียดสินค้า','Product details'),sofa.body[langIndex()]+
+        `<div class="tg19-notes">
+          <button type="button" aria-haspopup="dialog" data-film="${sw.en.toLowerCase()}"><span>${t('ชมคลิปสี','Watch in ')+shade}</span>${icon('arrow')}</button>
+          <button type="button" aria-haspopup="dialog" data-film="unbox"><span>${t('จากกล่องสู่โซฟา','From box to sofa')}</span>${icon('arrow')}</button>
+        </div>`],
       [t('วัสดุและโครงสร้าง','Materials & structure'),sofa.feats[0][2+langIndex()]],
       [t('การรับประกันโครงสร้าง','Structure warranty'),sofa.feats[1][2+langIndex()]]
     ];
     content(seat,`<div class="micro">BLOOK · LIVING COLLECTION</div>
       <h2 id="sofa-heading">Find your <em>colour</em></h2>
-      <p>${t('เลือกสี TOGO ที่เข้ากับพื้นที่ของคุณ','Choose the TOGO colour for your space.')}</p>
+      <p>${t('ลองวาง TOGO สีที่ชอบในมุมโปรดของคุณ','Picture your favourite shade of TOGO in your space.')}</p>
       <div class="bk71-chips" role="group" aria-label="${t('เลือกสี','Choose colour')}">
         ${colours.map((f,n)=>opt('chip',n,n===colour,'<i style="--chip:'+f.swatch+'"></i>'+frameLabel(f))).join('')}
       </div>
       ${choose('mode',[t('ตัวสินค้า','Product'),t('บรรยากาศห้อง','In a room')],Number(scene))}
       <div class="bk71-rows">${facts.map(([h,b],n)=>n===1?'':fold('s',n,h,b,n===expandedS)).join('')}</div>
       ${cta(t('ดูสินค้า','View')+' · TOGO Sofa · '+shade)}
-      <small>${t('รูปห้องเป็นภาพประกอบ กรุณายืนยันสีผ้ากับร้านก่อนสั่งซื้อ','Room images are illustrative. Confirm the fabric shade with the store.')}</small>`);
+      <small>${t('ภาพสินค้าและภาพห้องเป็นภาพประกอบ กรุณายืนยันสีผ้ากับร้านก่อนสั่งซื้อ','Product and room images are illustrative. Confirm the fabric shade with the store.')}</small>`);
     q('.bk71-overlay',seat).innerHTML=scene ?
       '<div class="bk71-rooms">'+button('data-bk="prev" aria-label="'+t('ห้องก่อนหน้า','Previous room')+'"',icon('arrow'))+
       '<span>'+frameLabel(shot)+'</span>'+button('data-bk="next" aria-label="'+t('ห้องถัดไป','Next room')+'"',icon('arrow'))+'</div>'
-      : example ? t('ภาพประกอบ · โซฟาสีส้มตรงกลาง','Room example · orange seat in the centre') : frameLabel(sw);
-    show(seat,shot,!example);
+      : frameLabel(sw);
+    show(seat,shot,!scene);
+    seat.dispatchEvent(new CustomEvent('blook:sofa-colour',{detail:{shade:sw.en.toLowerCase(),label:shade}}));
   }
 
   function detail(isBed) {

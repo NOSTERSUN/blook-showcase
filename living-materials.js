@@ -69,19 +69,72 @@
   ];
   return '<svg viewBox="0 0 64 48" aria-hidden="true" class="blm-symbol">'+paths[n]+'</svg>';
  }
- function argoSource(n){
-   return '<div class="argo-original"><img src="'+cover('argo','')+'" width="1920" height="1080" alt="'+text(data.argo.alt)+'"><span class="argo-pointer" aria-hidden="true"><b>'+(n?two(n):'')+'</b></span></div>';
+ // Pin centres, elbows and endpoints use the full 1920 × 1080 artboard.
+ // 04 points to the edge of the pocket fabric, 05 to the core inside it.
+ const argoPins=[
+   [1740,185,1540,1325,304],
+   [180,325,348,542,422],
+   [1740,515,1590,1420,553],
+   [180,767,348,465,685],
+   [1740,808,1480,1230,765]
+ ];
+ function argoSource(n,linked=false){
+   const lines=argoPins.map(([x,y,bend,toX,toY],i)=>
+     '<g data-point="'+(i+1)+'"><path d="M'+x+' '+y+'H'+bend+'L'+toX+' '+toY+'"/><circle cx="'+toX+'" cy="'+toY+'" r="15"/></g>').join('');
+   const pins=argoPins.map(([x,y],i)=>{
+     const style='class="argo-pin" data-point="'+(i+1)+'" style="left:'+x/19.2+'%;top:'+y/10.8+'%"';
+     const number='<b>'+two(i+1)+'</b>';
+     return linked?'<button type="button" '+style+' data-layer="'+(i+1)+'" aria-label="'+two(i+1)+' · '+text(data.argo.layers[i])+'">'+number+'</button>':
+       '<span '+style+' aria-hidden="true">'+number+'</span>';
+   }).join('');
+   return '<div class="argo-original"><img src="'+cover('argo','')+'" width="1920" height="1080" alt="'+text(data.argo.alt)+'" draggable="false">'+
+     '<svg aria-hidden="true" class="argo-lines" viewBox="0 0 1920 1080">'+lines+'</svg>'+pins+'</div>';
  }
  function argoSelect(scene,n){
    const holder=$('.argo-original',scene);
    if(!holder)return;
-   const pos=[[95,9,31],[95,12,31],[95,12,42],[95,12,53],[95,14,71],[95,14,65]][n];
-   const marker=$('.argo-pointer',holder);
-   marker.style.setProperty('--right-guide',pos[0]+'%');
-   marker.style.setProperty('--inner-guide',pos[1]+'%');
-   marker.style.setProperty('--height-guide',pos[2]+'%');
-   marker.firstElementChild.textContent=n?two(n):'';
    holder.classList.toggle('with-marker',!!n);
+   all('[data-point]',holder).forEach(point=>{
+     const active=+point.dataset.point===n;
+     point.classList.toggle('is-layer',active);
+     if(point.matches('button'))point.setAttribute('aria-pressed',String(active));
+   });
+ }
+ const argoTours=new WeakMap();
+ function argoTour(container,next){
+   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+   const controller=new AbortController(),signal=controller.signal;
+   const duration=4000;
+   let visible=false,timer;
+   function schedule(){
+     clearTimeout(timer);
+     if(signal.aborted||!container.isConnected)return;
+     // Hold the selection during keyboard navigation; resume on leaving the layer controls.
+     const manual=motion.matches||!!container.querySelector('[data-layer]:focus-visible');
+     $('.blm-narrative',container).setAttribute('aria-live',manual?'polite':'off');
+     if(manual||!visible||document.hidden)return;
+     timer=setTimeout(()=>{
+       if(!container.isConnected){dispose();return;}
+       const owner=container.closest('dialog');
+       const blocked=owner!==(all('dialog[open]').at(-1)||null) || (!owner && $('#contact-fab.open,#sub:not([hidden])'));
+       if(!blocked&&!document.hidden&&!motion.matches&&!container.querySelector('[data-layer]:focus-visible'))next();
+       schedule();
+     },duration);
+   }
+   const observer=new IntersectionObserver(([entry])=>{
+     visible=entry.isIntersecting && entry.intersectionRatio>=.40;
+     schedule();
+   },{threshold:[0,.40]});
+   observer.observe($('.argo-original',container));
+   document.addEventListener('visibilitychange',schedule,{signal});
+   motion.addEventListener('change',schedule,{signal});
+   container.addEventListener('focusin',schedule,{signal});
+   container.addEventListener('focusout',()=>queueMicrotask(schedule),{signal});
+   function dispose(){
+     clearTimeout(timer);observer.disconnect();controller.abort();argoTours.delete(container);
+   }
+   argoTours.set(container,{schedule,dispose});
+   schedule();
  }
 
 // V7.6 | Originals are rendered at their native aspect ratio. Only conceptual lines move.
@@ -305,7 +358,7 @@
  };
 
  const full74=svg('<path d="M4 10V4h6M14 4h6v6M20 14v6h-6M4 14v6h6"/>');
- function viewer(k,name,modal){
+ function viewer(k,name,modal,previous){
    const d=data[k], isA=k==='argo',story=stories[k],count=d.layers.length;
    const container=document.createElement('div');
    if(!modal)container.style.setProperty('--cap',Math.ceil(($('header')?.getBoundingClientRect().height||0)+2)+'px');
@@ -335,6 +388,19 @@
     '</div><div class="blm-dock"><div class="blm-strip" role="group" aria-label="'+t('เลือกชั้นวัสดุ','Select a material')+'">'+chapters+'</div></div>';
    const stage=$('.blm-photographs',container);
    const nav=all('.blm-row',container);
+   const narrative=$('.blm-narrative',container);
+   if(isA){
+     // Overlay text in one grid cell so neither the purchase buttons nor
+     // the rest of the page move as different-length descriptions appear.
+     const captions=swatches.map((_,i)=>{
+       const layer=d.layers[i-1];
+       const lead=i?text(layer):t('โครงสร้างหมอน 5 ชั้น','Five layers of support');
+       const desc=i?text(layer.detail):t(story.th,story.intro);
+       return '<div class="argo-caption"><p class="blm-lead">'+lead+'</p><p class="blm-description">'+desc+'</p></div>';
+     });
+     narrative.innerHTML='<div class="blm-kicker"><i></i>Argo Pillow <span class="argo-index"></span></div>'+
+       '<h2>Inside <em>Argo</em></h2><div class="argo-captions">'+captions.join('')+'</div>';
+   }
    let active=-1;
    const note=n=>isA?t('ภาพโครงสร้างต้นฉบับ','Original construction diagram'):n>1?t('ภาพประกอบวัสดุ','Material illustration'):t('ภาพประกอบ · ','Illustration · ')+colourName(finish);
    const finishes=all('[data-finish]',container);
@@ -357,14 +423,20 @@
      const n=(id+count+1)%(count+1);
      if(active===n&&!repaint)return;
      const layer=d.layers[n-1];
-     const h=n?story.names[n-1]:'Inside '+(isA?'Argo':'TOGO');
-     const words=h.split(' ');
-     const heading=words.slice(0,-1).join(' ')+' <em>'+words.at(-1)+'</em>';
-     const desc=n?text(layer.detail):t(story.th,story.intro);
-     const lead=n?t(text(layer),(isA?['Removable and washable','A layer to hold the shape','Softness above the springs','Keeping each spring in place','Individual support']:['100% polyester upholstery','High-density cushioning','Weight distribution'])[n-1]):t(isA?'โครงสร้างหมอน 5 ชั้น':'โครงสร้างโซฟา 3 ชั้น',isA?'Five layers of support':'Three layers of support');
-     const top=n?(model(k)+' &nbsp; / &nbsp; '+two(n)+' &nbsp;—&nbsp; '+two(count)):(isA?'Argo Pillow':'TOGO Sofa');
-     const narration=$('.blm-narrative',container);
-     if(!repaint)narration.innerHTML='<div class="blm-kicker"><i></i>'+top+'</div><h2>'+heading+'</h2><p class="blm-lead">'+lead+'</p><p class="blm-description">'+desc+'</p>';
+     if(isA){
+       $('.argo-index',narrative).textContent=n?two(n)+' / '+two(count):overview;
+       all('.argo-caption',narrative).forEach((caption,i)=>caption.setAttribute('aria-hidden',String(i!==n)));
+       const guide=container.closest('#argo-materials');
+       if(guide)all('.build-body li',guide).forEach((li,i)=>li.classList.toggle('is-layer',i+1===n));
+     }else if(!repaint){
+       const h=n?story.names[n-1]:'Inside TOGO';
+       const words=h.split(' ');
+       const heading=words.slice(0,-1).join(' ')+' <em>'+words.at(-1)+'</em>';
+       const desc=n?text(layer.detail):t(story.th,story.intro);
+       const lead=n?t(text(layer),['100% polyester upholstery','High-density cushioning','Weight distribution'][n-1]):t('โครงสร้างโซฟา 3 ชั้น','Three layers of support');
+       const top=n?(model(k)+' &nbsp; / &nbsp; '+two(n)+' &nbsp;—&nbsp; '+two(count)):'TOGO Sofa';
+       narrative.innerHTML='<div class="blm-kicker"><i></i>'+top+'</div><h2>'+heading+'</h2><p class="blm-lead">'+lead+'</p><p class="blm-description">'+desc+'</p>';
+     }
      $('.blm-credit',container).textContent=note(n);
      if(!modal&&!isA){
         const c=$('.blm-cta',container);
@@ -372,10 +444,11 @@
      }
      if(isA){
        if(!stage.firstElementChild){
-          stage.innerHTML=argoSource(n);
+           stage.innerHTML=argoSource(n,true);
           $('img',stage).addEventListener('error',()=>{
               stage.innerHTML='<p class="argo-unavailable">'+t('โหลดภาพไม่ได้ กดดูรายละเอียดทั้ง 5 ชั้นเพื่ออ่านข้อมูล','Image unavailable. Open All five layers to read the details.')+'</p>';
               $('[data-zoom]',container).hidden=true;
+               argoTours.get(container)?.dispose();
           },{once:true});
        }
        argoSelect(stage,n);
@@ -427,6 +500,12 @@
       box.innerHTML='<div class="blm-diagram-art">'+(isA?argoSource(0):art(k,finish))+'</div><div class="blm-spec"><p class="blm-kicker">'+model(k)+'</p><h3>'+text(d.title)+'</h3><ol>'+list+'</ol>'+
        (d.base?'<p class="blm-foundation"><b>'+text(d.base)+'</b> '+text(d.base.detail)+'</p>':'')+'</div>'+
        '<button class="blm-dismiss" type="button" data-return aria-label="'+t('ปิดแผนภาพ','Close diagram')+'">'+icon.close+'</button>';
+      if(isA){
+         const controls=document.createElement('div');
+         controls.className='argo-guide-tools';
+         controls.append($('.blm-dismiss',box));
+         box.prepend(controls);
+      }
       if(!isA&&box.classList.contains('tg-guide')){
          const choices=document.createElement('div');
          choices.className='tg-options';
@@ -466,7 +545,7 @@
        const scene=$('.blm-folio-photo',box);
        scene.classList.toggle('is-overview',!active);
        if(isA){
-         if(!scene.firstElementChild)scene.innerHTML=argoSource(active);
+         if(!scene.firstElementChild)scene.innerHTML=argoSource(active,true);
          argoSelect(scene,active);
        }else{
          scene.classList.remove('tg-inspect');
@@ -496,10 +575,15 @@
        }
        $('.blm-folio-tools p',box).textContent=active?two(active)+' / '+two(count)+'  ·  '+titleFor(active):model(k)+'  ·  '+note(0);
      }
-     box.addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(b)draw(+b.dataset.move);});
+     box.addEventListener('click',e=>{
+       const b=e.target.closest('[data-move]');
+       if(b)draw(+b.dataset.move);
+       const pin=e.target.closest('.argo-pin[data-layer]');
+       if(pin)draw(+pin.dataset.layer-active);
+     });
      box.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();draw(ev.key==='ArrowRight'?1:-1);}});
      drag(box.querySelector('.blm-folio-photo'),draw);
-     box.addEventListener('close',()=>requestAnimationFrame(align),{once:true});draw(0);box.showModal();
+     box.addEventListener('close',()=>{argoTours.get(container)?.schedule();requestAnimationFrame(align);},{once:true});draw(0);box.showModal();
    }
    function drag(node,fn){
      let start=null;
@@ -512,12 +596,21 @@
      },{passive:true});
      node.addEventListener('touchcancel',()=>{start=null;},{passive:true});
    }
-   drag($('.blm-visual',container),dx=>assign(active+dx));
+   function select(id){
+     assign(id);
+     argoTours.get(container)?.schedule();
+   }
+   drag($('.blm-visual',container),dx=>select(active+dx));
    container.addEventListener('click',ev=>{
      const b=ev.target.closest('button');
      if(!b)return;
      if(!isA&&b.hasAttribute('data-finish'))changeFinish(b.dataset.finish);
-     if(b.hasAttribute('data-layer')){assign(+b.dataset.layer);if(ev.isTrusted){align();if(!isA) requestAnimationFrame(align);}}
+     if(b.hasAttribute('data-layer')){
+       select(+b.dataset.layer);
+       if(ev.isTrusted&&!isA){align();requestAnimationFrame(align);}
+       if(isA&&ev.isTrusted&&stage.getBoundingClientRect().bottom<innerHeight*.22)
+         container.scrollIntoView({behavior:'instant',block:'start'});
+     }
      if(isA&&b.hasAttribute('data-diagram'))showDiagram();
      if(b.hasAttribute('data-zoom'))enlarge();
      if(b.hasAttribute('data-press'))pressure(active);
@@ -526,10 +619,11 @@
      if(!ev.target.closest('[data-layer]'))return;
      if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
      ev.preventDefault();
-     assign(ev.key==='Home'?0:ev.key==='End'?count:active+(ev.key==='ArrowLeft'?-1:1));
+     select(ev.key==='Home'?0:ev.key==='End'?count:active+(ev.key==='ArrowLeft'?-1:1));
      nav[active].focus({preventScroll:true});align();
    });
-   assign(0);
+   assign(previous?.index||0);
+   if(isA)argoTour(container,()=>assign(active+1));
    return container;
  }
  function dialog(name){
@@ -545,7 +639,9 @@
  }
  function detailDialog(k,name){
    const box=dialog(model(k)+' · '+text(data[k].title));
-   box.append(viewer(k,name,true));
+    const content=viewer(k,name,true);
+    box.append(content);
+    if(k==='argo')box.addEventListener('close',()=>argoTours.get(content)?.dispose(),{once:true});
    box.showModal();
  }
 
@@ -553,6 +649,9 @@
  const panels=new Map();
  function renderLayers(block,k,colour='brown'){
    const isA=k==='argo', d=data[k], key=colourFor(colour);
+    const old=isA&&$('.blm-view.blm-argo',block);
+    const previous=old?{index:+old.dataset.current}:null;
+    if(old)argoTours.get(old)?.dispose();
    const image=isA?cover(k):supplied+palette[key].hero;
    const description=isA?text(d.alt):colourName(key)+' · '+t('ภาพตัดมุมโซฟาแสดงชั้นโฟมและพ็อกเก็ตสปริง','Seat cutaway showing foam and pocket springs');
    const list=d.layers.map((layer,n)=>'<li><span>'+two(n+1)+'</span><div><strong>'+text(layer)+'</strong><p>'+text(layer.detail)+'</p></div></li>').join('');
@@ -574,7 +673,7 @@
      } else {
        // R09 เติมชื่อสีลงบนปุ่มสั่งซื้อเองแล้ว และข้ามให้อัตโนมัติเมื่อเป็นหมอน
        // จึงส่งคีย์สีตรง ๆ ไม่ต้องแปลงเป็นชื่อไทยก่อนเหมือนเดิม
-       const live=viewer(k,key,false);
+       const live=viewer(k,key,false,previous);
        const back=live.querySelector('.blm-back');
        if(back)back.style.display='none';
        const buy=live.querySelector('[data-material-buy]');
@@ -584,6 +683,7 @@
        // เก็บรายชื่อชั้นทั้งหมดไว้ครบ เพราะอ่านได้โดยไม่ต้องกด และ AI เก็บข้อมูลได้
        const body=$('.build-body',block);
        if(body){ $('.build-label',body)?.remove(); $('h3',body)?.remove(); }
+        if(body&&previous?.index)all('li',body)[previous.index-1]?.classList.add('is-layer');
      }
    }
  }
@@ -600,6 +700,24 @@
  document.addEventListener('blook:lang',()=>{
    for(const [k,block] of panels)renderLayers(block,k,shade(targets[k]));
  });
+  // Only tuck the closed controls when they would cover the diagram or dock.
+  const argoSection=panels.get('argo'), contact=$('#contact-fab');
+  if(argoSection&&contact){
+    let queued=false;
+    function checkContact(){
+      queued=false;
+      const bounds=$('.blm-view',argoSection)?.getBoundingClientRect();
+      contact.classList.toggle('blm-clear',!!bounds&&bounds.right>innerWidth-80&&
+        bounds.bottom>innerHeight-145&&bounds.top<innerHeight-10);
+    }
+    function queueContact(){
+      if(!queued){queued=true;requestAnimationFrame(checkContact);}
+    }
+    window.addEventListener('scroll',queueContact,{passive:true});
+    window.addEventListener('resize',queueContact);
+    if('ResizeObserver' in window)new ResizeObserver(queueContact).observe(argoSection);
+    queueContact();
+  }
  const inside=$('#inside');
  if(inside){
    function syncSheet(){
