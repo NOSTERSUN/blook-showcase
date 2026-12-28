@@ -84,16 +84,17 @@ footer nav img.bk72-logo {width:19px;height:19px}
 :is(#bk-fab,#contact-fab) .fab-row-label::after {content:"";height:1px;flex:1;background:#e8ddcf}
 /* Three distinct groups. Keep both Facebook account names readable on phones. */
 :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions .fab-row{flex:none}
-:is(#bk-fab,#contact-fab)[data-bk72] .fab-actions .bk-social{align-items:stretch;row-gap:10px;grid-template-columns:repeat(6,minmax(0,1fr))}
-:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini{grid-column:span 2}
-:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini:nth-last-child(2){grid-column:2/span 2}
+:is(#bk-fab,#contact-fab)[data-bk72] .fab-actions .bk-social{align-items:stretch;row-gap:10px;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:2px}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini{grid-column:auto}
 :is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini[data-profile]{
   justify-content:flex-start;align-items:center;white-space:normal;
 }
 :is(#bk-fab,#contact-fab)[data-bk72] .bk-social .bk72-label{
   display:block;white-space:normal;max-width:100%;text-wrap:balance;line-height:1.28;
 }
-:is(#bk-fab,#contact-fab)[data-bk72] .bk-social [data-bk72=facebook] .bk72-label{max-width:7em}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social [data-bk72=facebook] .bk72-label{max-width:100%;word-break:break-word}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini[data-profile]{padding-inline:1px}
+:is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini[data-profile] .bk72-label{font-size:clamp(9.5px,2.6vw,11px);line-height:1.22}
 footer nav a[href*="61578744795967"]{min-width:0;white-space:normal}
 @media(min-width:355px) and (max-width:640px){
   footer:has(#footlinks){grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
@@ -132,6 +133,8 @@ footer nav a[href*="61578744795967"]{min-width:0;white-space:normal}
   :is(#bk-fab,#contact-fab)[data-bk72] .fab-actions {width:calc(100vw - 36px);max-width:348px;padding:14px 9px;gap:12px}
   :is(#bk-fab,#contact-fab) a.fab-mini[data-bk72] .bk72-label {font-size:clamp(11px,3.08vw,12px)}
   :is(#bk-fab,#contact-fab) a.fab-mini[data-bk72] :is(img.bk72-logo,.bk72-phone) {width:36px;height:36px}
+  :is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini[data-bk72] :is(img.bk72-logo,.bk72-phone) {width:32px;height:32px}
+  :is(#bk-fab,#contact-fab)[data-bk72] .bk-social a.fab-mini[data-bk72] {gap:5px}
 }
 @media(max-height:430px) {
   :is(#bk-fab,#contact-fab).open[data-bk72] .fab-actions {bottom:0;right:calc(100% + 12px);max-height:calc(100dvh - 52px);width:min(340px,calc(100vw - 110px))}
