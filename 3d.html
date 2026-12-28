@@ -106,7 +106,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
 .sc-pill{padding:7px 15px;border:1px solid var(--border);font-family:'Cormorant Garamond',serif;font-size:.9rem;letter-spacing:.08em;cursor:none;transition:all .3s;color:var(--dim)}
 .sc-pill:hover,.sc-pill.on{border-color:var(--gold);color:var(--gold);background:rgba(201,168,122,.07)}
 .sc-notes{font-size:.72rem;line-height:1.8;color:var(--dim);font-weight:300;border-left:1px solid var(--border2);padding-left:14px;overflow:hidden;max-height:0;transition:max-height .4s ease,opacity .3s}
-.sc-notes.show{max-height:120px}
+.sc-notes.show{max-height:none}
 .n-row{display:flex;gap:10px;margin-bottom:1px}
 .n-k{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);width:48px;flex-shrink:0;padding-top:3px}
 
@@ -220,7 +220,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
       <div class="sc-pills" id="spills"></div>
     </div>
 
-    <div class="sc-notes" id="snotes">
+    <div class="sc-notes" id="snotes"><div id="scent-mood"></div>
       <div class="n-row"><span class="n-k">Top</span><span id="ntop"></span></div>
       <div class="n-row"><span class="n-k">Middle</span><span id="nmid"></span></div>
       <div class="n-row"><span class="n-k">Base</span><span id="nbase"></span></div>
@@ -236,10 +236,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
   </div>
 </div>
 
+<script src="scent-profiles.js?v=r09"></script>
 <script>
 // ══════════════════════════════════════════════
 // DATA
 // ══════════════════════════════════════════════
+function hotelNotes(name){
+ const {mood,notes:[top,mid,base]}=BLOOK_SCENTS[name];
+ return {n:name.toUpperCase(),top,mid,base,mood:mood[0]};
+}
 const DATA = [
   {
     eye:'Reed Diffuser · 250 ML', name:'Luxury Hotel Collection',
@@ -247,10 +252,10 @@ const DATA = [
     desc:'A premium apothecary-style reed diffuser inspired by the world\'s finest hotels. Long-lasting, non-irritating, and elegantly crafted for spaces that deserve a higher class of calm.',
     imgs:['assets/prod-diffuser_250-1.png','assets/prod-diffuser_250-2.png','assets/prod-diffuser_250-3.png','assets/prod-diffuser_250-4.png'],
     scents:[
-      {n:'MARRIOTT',    top:'Bergamot · Lime · Mandarin · Citrus',         mid:'Lavender · Geranium · Jasmine · Lily of Valley', base:'Rose · Musk · Rosys Green'},
-      {n:'SHERATON',    top:'Bergamot · Lime · Orange Blackcurrant',        mid:'Rose · Jasmine · Peony · Lily of Valley',        base:'Ylang · Amber · Oakmoss · Patchouli'},
-      {n:'FOUR SEASONS',top:'Citrus · Bergamot · Lemon',                   mid:'Jasmine · Floral · Herbal · Watery',             base:'Driftwood · Musk · Amber · Tender Wood'},
-      {n:'SHANGRI-LA',  top:'Green Tea · White Peach · Magnolia',           mid:'Lily · Muguet · Violet · Iris',                  base:'White Musk · Sandalwood · Amber'},
+      hotelNotes('Marriott'),
+      hotelNotes('Sheraton'),
+      hotelNotes('Four Seasons'),
+      hotelNotes('Shangri-La'),
     ],
     feats:[
       {ic:'🌿',tx:'ไม่ฉุน ไม่แสบจมูก\nNon-irritating formula'},
@@ -266,10 +271,10 @@ const DATA = [
     desc:'The same hotel-grade formula in a compact matte-black bottle. Perfect for desks, bedrooms and personal spaces. Crafted to carry the calm wherever it\'s needed.',
     imgs:['assets/prod-diffuser_50-1.png','assets/prod-diffuser_50-2.png','assets/prod-diffuser_50-3.png'],
     scents:[
-      {n:'FOUR SEASONS',top:'Citrus · Bergamot · Lemon',                   mid:'Jasmine · Floral · Herbal · Watery',             base:'Driftwood · Musk · Amber'},
-      {n:'SHANGRI-LA',  top:'Green Tea · White Peach · Magnolia',           mid:'Lily · Muguet · Violet',                         base:'White Musk · Sandalwood · Amber'},
-      {n:'SHERATON',    top:'Bergamot · Lime · Orange Blackcurrant',        mid:'Rose · Jasmine · Lily of Valley',                base:'Ylang · Amber · Oakmoss'},
-      {n:'MARRIOTT',    top:'Bergamot · Lime · Mandarin · Citrus',         mid:'Lavender · Geranium · Jasmine',                  base:'Rose · Musk · Rosys Green'},
+      hotelNotes('Four Seasons'),
+      hotelNotes('Shangri-La'),
+      hotelNotes('Sheraton'),
+      hotelNotes('Marriott'),
     ],
     feats:[
       {ic:'🏨',tx:'4 กลิ่นโรงแรมหรู\n4 luxury hotel scents'},
@@ -285,8 +290,8 @@ const DATA = [
     desc:'Two sizes, one timeless scent. A 250ml amber bottle and a 50ml matte-black companion, presented in a luxurious magnetic-close gift box — the perfect expression of calm.',
     imgs:['assets/prod-diffuser_gift-1.png','assets/prod-diffuser_gift-2.png','assets/prod-diffuser_gift-3.png','assets/prod-diffuser_gift-4.png'],
     scents:[
-      {n:'MARRIOTT',    top:'Bergamot · Lime · Mandarin · Citrus',         mid:'Lavender · Geranium · Jasmine',                  base:'Rose · Musk · Rosys Green'},
-      {n:'FOUR SEASONS',top:'Citrus · Bergamot · Lemon',                   mid:'Jasmine · Floral · Herbal',                      base:'Driftwood · Musk · Amber'},
+      hotelNotes('Marriott'),
+      hotelNotes('Four Seasons'),
     ],
     feats:[
       {ic:'🎁',tx:'กล่องแม่เหล็กพรีเมียม\nPremium magnetic box'},
@@ -297,16 +302,16 @@ const DATA = [
     type:'giftset'
   },
   {
-    eye:'Pillow · Comfort', name:'Aroma Comfort Pillow',
-    sub:'Luxury Rest & Support',
-    desc:'Indulge in ultimate comfort with our premium pillow collection. Crafted with soft, breathable fabrics and ergonomic support, each pillow brings the calm of BLOOK to your rest.',
+    eye:'Pillow · Comfort', name:'BLOOK Argo Pillow',
+    sub:'Five-layer pocket spring pillow',
+    desc:'Five layers support your head and neck. Comfort fiber spreads weight to ease pressure, while each pocket spring responds independently and rebounds quickly as you turn.',
     imgs:['assets/3d-pillow-product.png','assets/3d-pillow-package.png'],
     scents:[],
     feats:[
-      {ic:'🛏️',tx:'สะดวกสบาย สนับสนุนเยี่ยม\nUltimate comfort & support'},
-      {ic:'🌬️',tx:'ผ้าระบายอากาศ\nBreathable fabric'},
-      {ic:'✨',tx:'ออกแบบอย่างหรู\nLuxury design'},
-      {ic:'🧘',tx:'ช่วยให้นอนสบาย\nPromotes restful sleep'},
+      {ic:'🛏️',tx:'พ็อกเก็ตสปริงแยกอิสระ\nIndependent pocket springs'},
+      {ic:'🌬️',tx:'ปลอกผ้านุ่ม ถอดซักได้\nWashable, breathable cover'},
+      {ic:'✨',tx:'ชั้นใยช่วยกระจายน้ำหนัก\nWeight-distributing comfort fiber'},
+      {ic:'🧘',tx:'คืนรูปเร็ว\nQuick rebound'},
     ],
     type:'pillow'
   },
@@ -814,6 +819,7 @@ function closePanel() {
 }
 
 function showNotes(s) {
+  document.getElementById('scent-mood').textContent=s.mood;
   document.getElementById('ntop').textContent = s.top;
   document.getElementById('nmid').textContent = s.mid;
   document.getElementById('nbase').textContent = s.base;

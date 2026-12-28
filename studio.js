@@ -67,11 +67,11 @@ const words={
  reach:['ติดต่อเรา','Contact'],
  aromaLine:['ก้านหอม 4 กลิ่น ในสไตล์โรงแรมหรู','Four hotel-inspired fragrances for your home.'],
  aromaLink:['ค้นหากลิ่นที่ใช่','Find your scent'],
- pillowLine:['หมอนทรงโค้งรับศีรษะและต้นคอ สำหรับคืนที่อยากพักให้เต็มที่','A soft contour to cradle your head and neck.'],
+ pillowLine:['หมอน 5 ชั้น พร้อมพ็อกเก็ตสปริงที่รองรับศีรษะและต้นคออย่างอิสระ','Five layers with independent pocket springs to cradle your head and neck.'],
  pillowLink:['สำรวจหมอน Argo','Explore Argo Pillow'],
  sofaLine:['มุมอ่านหนังสือหรือมุมพักสายตา เลือกมุมโปรดให้โซฟา TOGO','Make room for slow afternoons with the TOGO sofa.'],
  sofaLink:['สำรวจโซฟา','Explore the sofa'],
- products:['สินค้า','Shop'],choose:['เลือกกลิ่น','Scent guide'],gifts:['ของขวัญ','Gifts'],shop:['สั่งซื้อ','Where to buy'],shortRv:['รีวิว','Reviews'],seeReviews:['ดูรีวิวทั้งหมด','All reviews'],buyCopy:['เลือกหน้าร้านที่สะดวก หรือปรึกษาเรื่องสินค้าได้ทาง LINE','Shop at your preferred store or ask us on LINE.'],catalog:['ดูแคตตาล็อก','Catalogue'],gallery:['ชมแกลเลอรี','Visit gallery'],pick:['แตะชื่อกลิ่นเพื่อดูโน้ตกลิ่น แล้วเลือกขนาดที่ต้องการ','Select a scent to discover its notes and sizes.'],sample:['แบบทดลอง · ลิงก์ร้านค้าเปิดเว็บไซต์จริง','Preview · Shop links open real websites'],collection:['สินค้าทั้งหมด','All products'],range:['ดูสินค้า','View product'],reviews:['รีวิวจากลูกค้า','Customer reviews'],about:['เกี่ยวกับเรา','About BLOOK'],journal:['บทความ','Journal'],contact:['ติดต่อทาง LINE','Contact on LINE'],order:['เลือกช่องทางสั่งซื้อ','Where to buy'],direct:['เปิดหน้าร้านเพื่อดูราคาและสินค้าที่มีจำหน่าย หรือสอบถามทีม BLOOK ทาง LINE','Visit a store to check current prices and availability, or ask BLOOK on LINE.'],find:['ค้นหาสินค้า','Search products'],placeholder:['ค้นหาชื่อสินค้า ขนาด หรือกลิ่น','Product, size or fragrance'],empty:['ไม่พบสินค้า ลองค้นหา “ก้านหอม” หรือ “50”','No matches. Try “diffuser” or “50”.'],movie:['วิดีโอสินค้า BLOOK','BLOOK product film'],sizes:['เลือกขนาด','Choose a size'],reeds:['ก้านหอม','Reed diffusers'],ask:['สอบถามทาง LINE','Chat on LINE'],pause:['หยุดวิดีโอ','Pause film'],play:['เล่นวิดีโอ','Play film'],
+ products:['สินค้า','Shop'],choose:['เลือกกลิ่น','Scent guide'],gifts:['ของขวัญ','Gifts'],shop:['สั่งซื้อ','Where to buy'],shortRv:['รีวิว','Reviews'],seeReviews:['ดูรีวิวทั้งหมด','All reviews'],buyCopy:['เลือกหน้าร้านที่สะดวก หรือปรึกษาเรื่องสินค้าได้ทาง LINE','Shop at your preferred store or ask us on LINE.'],catalogMenu:['แคตตาล็อก','Catalog'],catalog:['ดูแคตตาล็อก','Catalogue'],gallery:['ชมแกลเลอรี','Visit gallery'],pick:['แตะชื่อกลิ่นเพื่อดูโน้ตกลิ่น แล้วเลือกขนาดที่ต้องการ','Select a scent to discover its notes and sizes.'],sample:['แบบทดลอง · ลิงก์ร้านค้าเปิดเว็บไซต์จริง','Preview · Shop links open real websites'],collection:['สินค้าทั้งหมด','All products'],range:['ดูสินค้า','View product'],reviews:['รีวิวจากลูกค้า','Customer reviews'],about:['เกี่ยวกับเรา','About BLOOK'],journal:['บทความ','Journal'],contact:['ติดต่อทาง LINE','Contact on LINE'],order:['เลือกช่องทางสั่งซื้อ','Where to buy'],direct:['เปิดหน้าร้านเพื่อดูราคาและสินค้าที่มีจำหน่าย หรือสอบถามทีม BLOOK ทาง LINE','Visit a store to check current prices and availability, or ask BLOOK on LINE.'],find:['ค้นหาสินค้า','Search products'],placeholder:['ค้นหาชื่อสินค้า ขนาด หรือกลิ่น','Product, size or fragrance'],empty:['ไม่พบสินค้า ลองค้นหา “ก้านหอม” หรือ “50”','No matches. Try “diffuser” or “50”.'],movie:['วิดีโอสินค้า BLOOK','BLOOK product film'],sizes:['เลือกขนาด','Choose a size'],reeds:['ก้านหอม','Reed diffusers'],ask:['สอบถามทาง LINE','Chat on LINE'],pause:['หยุดวิดีโอ','Pause film'],play:['เล่นวิดีโอ','Play film'],
  reselect:['ลิงก์ด้านล่างเปิดหน้าร้านทั่วไป ไม่ได้ใส่สินค้าลงตะกร้าให้ กรุณาเลือกรุ่นและสีนี้อีกครั้งที่หน้าร้าน','The links below open the shop’s main page — nothing is added to a basket, so please choose this model and colour again there.'],
  original:['ดูต้นฉบับ','View original'],reviewFrom:['รีวิวจาก','Review from']
 };
@@ -117,10 +117,10 @@ const items=[
  {k:'pillow',card:'Argo Pillow',full:'BLOOK Argo Pillow',img:'argo-pack',tag:'BEDROOM',
   eyebrow:'Pillow · Ergonomic',
   cap:['หมอนรองรับศีรษะและคอ','Contoured pillow'],
-  sub:['หมอนเพื่อสุขภาพ ออกแบบตามหลักสรีรศาสตร์','Ergonomic Health Pillow'],
-  body:['BLOOK Argo Pillow หมอนพรีเมียมที่ออกแบบมาเพื่อรองรับสรีระศีรษะและคออย่างสมบูรณ์แบบ ด้วยวัสดุคุณภาพสูงและดีไซน์ที่ผ่านการคิดมาอย่างพิถีพิถัน มอบการนอนหลับที่ผ่อนคลายและความสงบของ BLOOK สู่ทุกค่ำคืน','BLOOK Argo Pillow — a premium ergonomic pillow designed to perfectly support your head and neck. Crafted with high-quality materials and thoughtful design for restful sleep and BLOOK calm every night.'],
-  feats:[['ผ้าพรีเมียม','Premium Fabric','นุ่ม ระบายอากาศดี','Soft & breathable'],
-         ['ออกแบบตามสรีระ','Ergonomic Design','รองรับสมบูรณ์ นอนหลับสบายตลอดคืน','Full support, restful sleep all night'],
+  sub:['หมอนพ็อกเก็ตสปริง 5 ชั้น','Five-layer pocket spring pillow'],
+  body:['โครงสร้าง 5 ชั้นมีใยรองรับที่ช่วยกระจายน้ำหนักและลดแรงกดทับ พ็อกเก็ตสปริงแต่ละตัวทำงานแยกกันและคืนรูปเร็วเมื่อเปลี่ยนท่านอน','Five layers support your head and neck. Comfort fiber spreads weight to ease pressure, while each pocket spring responds independently and rebounds quickly as you turn.'],
+  feats:[['ปลอกถอดซักได้','Washable cover','ผ้านุ่ม ระบายอากาศดี ถอดซักได้','Soft, breathable and removable for washing'],
+         ['พ็อกเก็ตสปริง','Pocket spring core','รองรับแยกอิสระ คืนรูปเร็ว','Independent support and quick recovery'],
          ['รับประกันโครงสร้าง','Structure Warranty','หมอน 1 ปี','1-year pillow warranty'],
          ['พร้อมกล่องพรีเมี่ยม','Premium Box','สำหรับมอบเป็นของขวัญเพื่อสุขภาพ','A wellness gift to remember']],
   other:'bed'},
@@ -135,16 +135,14 @@ const items=[
          ['สะดวกสบายสูงสุด','Ultimate Comfort','ออกแบบตามหลักสรีระ','Ergonomically designed']],
   other:'sofa'}
 ];
-const blends=[
- ['Marriott',['ซิตรัสและลาเวนเดอร์','Citrus & lavender'],'Bergamot · Lime · Mandarin','Lavender · Geranium · Jasmine','Rose · Musk'],
- ['Sheraton',['กุหลาบและพีโอนี','Rose & peony'],'Bergamot · Orange','Rose · Jasmine · Peony','Ylang · Amber · Oakmoss'],
- ['Four Seasons',['เลมอนและไม้หอม','Lemon & woods'],'Citrus · Bergamot · Lemon','Jasmine · Floral · Herbal','Driftwood · Musk · Amber'],
- ['Shangri-La',['ชาเขียวและพีชขาว','Tea & white peach'],'Green Tea · White Peach','Lily · Muguet · Violet','White Musk · Sandalwood']
-];
+const blends=['Marriott','Sheraton','Four Seasons','Shangri-La'].map(name=>{
+ const {mood,notes}=BLOOK_SCENTS[name];
+ return [name,mood,...notes];
+});
 const panel=$('#sheet'),inner=$('#inside'),clip=$('#cut'),sub=$('#sub');
 const stores=Array.from(document.querySelectorAll('#buy .where'),a=>[a.querySelector('span').textContent,a.href]);
 function showScents(){
- $('#profiles').innerHTML=blends.map(([name,mood,...notes],i)=>`<div class="profile"><button class="pick" data-note="${i}" aria-expanded="${expanded&&i===scent}" aria-controls="notes${i}"><span>${name}</span><span>${mood[lang]}</span>${icon('plus')}</button><div class="layers" id="notes${i}" ${expanded&&i===scent?'':'hidden'}>${notes.map((v,j)=>`<div><b>${[['กลิ่นแรก','กลิ่นกลาง','กลิ่นฐาน'],['Top','Heart','Base']][lang][j]}</b><span>${v}</span></div>`).join('')}</div></div>`).join('');
+ $('#profiles').innerHTML=blends.map(([name,mood,...notes],i)=>`<div class="profile"><button class="pick" data-note="${i}" aria-expanded="${expanded&&i===scent}" aria-controls="notes${i}"><span>${name}</span><span>${mood[lang]}</span>${icon('plus')}</button><div class="layers" id="notes${i}" ${expanded&&i===scent?'':'hidden'}>${notes.map((v,j)=>`<div><b>${[['กลิ่นแรก','กลิ่นกลาง','กลิ่นฐาน'],['Top','Middle','Base']][lang][j]}</b><span>${v}</span></div>`).join('')}</div></div>`).join('');
  $('#sizes').setAttribute('aria-label',txt('sizes'));
  $('#sizes').innerHTML=['50','250','gift'].map(k=>`<button data-size="${k}" aria-pressed="${size===k}">${k==='gift'?['ชุดของขวัญ','Gift set'][lang]:k+[' มล.',' ml'][lang]}</button>`).join('');
  updateVariant();
@@ -163,7 +161,7 @@ function translate(){
  all('img[data-en]').forEach(img=>{img.dataset.th??=img.alt;img.alt=lang?img.dataset.en:img.dataset.th});
  $('.shop').setAttribute('aria-label',txt('order'));
  const nav=items.map(it=>`<button data-product="${it.k}">${it.card} ${icon('arrow')}</button>`).join('');
- sub.innerHTML=`<a href="#collection">${txt('collection')}</a>${nav}<a href="car-fragrance.html">Car Fragrance ${icon('arrow')}</a>${info()}`;
+ sub.innerHTML=`<a class="sm" href="catalog.html">${txt('catalogMenu')}</a><a href="#collection">${txt('collection')}</a>${nav}<a href="car-fragrance.html">Car Fragrance ${icon('arrow')}</a>${info()}`;
  $('#footlinks').innerHTML=info();
  $('#lineup').innerHTML=items.map(it=>`<button class="card" data-product="${it.k}"><span class="card-pic">${collectionImage(it)}</span><span class="card-info"><strong>${it.card}</strong>${icon('plus')}</span><small>${it.cap[lang]}</small></button>`).join('');
  const giftRange = $('#lineup [data-product="250"]');

@@ -196,13 +196,13 @@
   function renderPillow() {
     const rows=[
       [t('ส่วนโค้งรับต้นคอ','Contoured profile'),t('ดูแนวโค้งด้านข้างและพื้นที่รองรับศีรษะกับต้นคอ','See the curve that cradles the head and neck.')],
-      [t('วัสดุภายใน','Inner construction'),t('โครงสร้าง Pocket Spring อยู่ใต้ผิวผ้า ภาพแสดงขอบหมอนด้านนอก','Pocket springs sit beneath the cover. The photo shows the outer edge.')],
+      [t('วัสดุภายใน','Inner construction'),t('ชั้นใยช่วยกระจายน้ำหนัก แกนพ็อกเก็ตสปริงรองรับแยกอิสระและคืนรูปเร็ว','Comfort fiber spreads weight over independent pocket springs that rebound quickly.')],
       [t('ปลอกหมอน','Pillow cover'),pillow.feats[0][2+langIndex()]],
       [t('กล่องของขวัญ','Gift box'),t('กล่อง Argo สีขาวลายทอง พร้อมมอบเป็นของขวัญ','The white and gold Argo presentation box.')]
     ];
     content(bed,`<div class="micro">BLOOK · SLEEP COLLECTION</div>
       <h2 id="pillow-heading">Discover your <em>comfort</em></h2>
-      <p>${t('สำรวจหมอน Argo ตั้งแต่ส่วนโค้งรับต้นคอไปจนถึงผิวผ้า','Explore the Argo Pillow, from its contour to the feel of the cover.')}</p>
+      <p>${t('สำรวจโครงสร้าง 5 ชั้นของ Argo จากปลอกหมอนถอดซักได้ถึงแกนพ็อกเก็ตสปริง','Explore five layers, from the washable cover to the pocket spring core.')}</p>
       <div class="bk71-rows">${rows.map(([h,b],n)=>n===1?'':fold('p',n,h,b,expandedP===n)).join('')}</div>
       ${choose('pview',[t('ตัวหมอน','Pillow'),t('บรรจุภัณฑ์','Packaging')],Number(pillowShot===3))}
       ${cta(t('ดูสินค้า','View')+' · Argo Pillow')}`);

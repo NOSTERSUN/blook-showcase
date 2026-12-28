@@ -9,7 +9,7 @@
  'use strict';
  if(document.documentElement.dataset.blMaterials) return;
  document.documentElement.dataset.blMaterials='1';
- const data={"argo": {"title": {"th": "โครงสร้างหมอน 5 ชั้น", "en": "Inside the five-layer Argo Pillow"}, "summary": {"th": "ใต้ปลอกผ้าที่ถอดซักได้ ชั้นใยเนื้อนุ่มช่วยกระจายน้ำหนัก ส่วนพ็อกเก็ตสปริงแต่ละตัวจะยุบและคืนตัวแยกกันตามแรงกดของศีรษะและต้นคอ", "en": "Beneath the removable, washable cover, a soft fibre layer distributes weight. Individually pocketed springs respond independently to the pressure of your head and neck."}, "layers": [{"th": "ปลอกหมอน", "en": "Fabric cover", "detail": {"th": "ผ้าสัมผัสนุ่ม ระบายอากาศได้ดี และถอดซักได้", "en": "The soft, breathable cover can be removed for washing."}}, {"th": "ผ้าหุ้มชั้นใน", "en": "Inner fabric layer", "detail": {"th": "ผ้าบางห่อหุ้มวัสดุด้านใน ช่วยให้หมอนคงรูป", "en": "A thin inner wrap keeps the filling in place and helps the pillow hold its shape."}}, {"th": "ชั้นใยรองรับ", "en": "Comfort fibre", "detail": {"th": "เส้นใยเพิ่มความนุ่มและช่วยกระจายน้ำหนักเหนือชั้นสปริง", "en": "A soft layer of fibre spreads weight across the springs."}}, {"th": "ผ้าประคองชุดสปริง", "en": "Spring encasing fabric", "detail": {"th": "ช่วยยึดชุดสปริงให้อยู่ในตำแหน่ง", "en": "The encasing fabric holds the spring assembly in place."}}, {"th": "แกนพ็อกเก็ตสปริง", "en": "Pocket spring core", "detail": {"th": "สปริงแต่ละตัวอยู่ในถุงผ้าแยกกัน จึงตอบสนองต่อแรงกดได้อย่างอิสระ", "en": "Each spring sits in its own fabric pocket and responds independently to pressure."}}], "alt": {"th": "ภาพแยกชั้นหมอน Argo แสดงปลอกหมอน ผ้าหุ้มชั้นใน ชั้นใย ผ้าประคองชุดสปริง และแกนพ็อกเก็ตสปริง", "en": "Exploded view of the Argo Pillow showing the cover, inner wrap, fibre layer, spring encasing fabric and pocket spring core."}}, "togo": {"title": {"th": "โครงสร้างโซฟา 3 ชั้น", "en": "Inside the three-layer TOGO Sofa"}, "summary": {"th": "ผ้ากำมะหยี่ให้สัมผัสนุ่มเมื่อเอนตัวลงนั่ง ใต้ผ้าหุ้มเป็นโฟมความหนาแน่นสูงที่ทำงานร่วมกับพ็อกเก็ตสปริงเพื่อรองรับและกระจายน้ำหนัก", "en": "The velvet upholstery feels soft to the touch. Beneath it, high-density foam and pocket springs work together to support and distribute your weight."}, "layers": [{"th": "ผ้ากำมะหยี่", "en": "Velvet upholstery", "detail": {"th": "ผ้าหุ้มโพลีเอสเตอร์ 100% ให้สัมผัสนุ่มและดูแลทำความสะอาดง่าย", "en": "Soft, easy-care velvet made from 100% polyester."}}, {"th": "โฟมความหนาแน่นสูง", "en": "High-density foam", "detail": {"th": "เมื่อเอนตัวลง โฟมจะยุบตามแรงกดและค่อย ๆ คืนรูปเมื่อลุกขึ้น", "en": "The foam gives under your weight and returns to shape as you get up."}}, {"th": "พ็อกเก็ตสปริง", "en": "Pocket springs", "detail": {"th": "ถุงผ้าหุ้มสปริงแยกทีละตัว เมื่อคุณขยับ เบาะจึงยุบรับน้ำหนักตามจุดที่นั่ง", "en": "Beneath the foam, individually wrapped springs respond to pressure in different parts of the seat."}}], "base": {"th": "ฐานยึดเกาะ", "en": "Base grip", "detail": {"th": "ส่วนฐานมีแถบตีนตุ๊กแกช่วยยึดเกาะกับพื้น", "en": "Hook-and-loop strips at the base help the sofa grip the surface beneath it."}}, "alt": {"th": "แผนภาพโซฟา TOGO แสดงผ้ากำมะหยี่ โฟมความหนาแน่นสูง พ็อกเก็ตสปริง และแถบยึดเกาะที่ฐาน", "en": "TOGO Sofa diagram showing velvet upholstery, high-density foam, pocket springs and the grip strips at the base."}}};
+ const data={"argo": {"title": {"th": "โครงสร้างหมอน 5 ชั้น", "en": "Inside the five-layer Argo Pillow"}, "summary": {"th": "โครงสร้าง 5 ชั้นมีใยรองรับที่ช่วยกระจายน้ำหนักและลดแรงกดทับ พ็อกเก็ตสปริงแต่ละตัวทำงานแยกกันและคืนรูปเร็วเมื่อเปลี่ยนท่านอน", "en": "Five layers support your head and neck. Comfort fiber spreads weight to ease pressure, while each pocket spring responds independently and rebounds quickly as you turn."}, "layers": [{"th": "ปลอกหมอน", "en": "Fabric cover", "detail": {"th": "ผ้านุ่ม ระบายอากาศดี ถอดออกมาซักได้", "en": "Soft and breathable. Remove the cover for washing."}}, {"th": "ผ้าหุ้มชั้นใน", "en": "Inner fabric layer", "detail": {"th": "ผ้าบางหุ้มวัสดุด้านในให้เรียบร้อยและช่วยให้หมอนคงรูป", "en": "A thin fabric lining keeps the filling in place and helps the pillow hold its shape."}}, {"th": "ชั้นใยรองรับ", "en": "Comfort fiber", "detail": {"th": "เส้นใยช่วยรองรับและกระจายน้ำหนัก เพื่อลดแรงกดทับ", "en": "Soft fibers distribute weight to ease pressure."}}, {"th": "ผ้าประคองชุดสปริง", "en": "Spring encasing fabric", "detail": {"th": "ผ้าหุ้มชุดสปริงให้มั่นคง ช่วยเพิ่มความแข็งแรงและความทนทาน", "en": "The fabric holds the spring unit securely in place for stability and durability."}}, {"th": "แกนพ็อกเก็ตสปริง", "en": "Pocket spring core", "detail": {"th": "สปริงแต่ละตัวอยู่ในถุงแยก ยุบตัวตามแรงกดอย่างอิสระและคืนรูปเร็ว ช่วยรองรับศีรษะและต้นคอ", "en": "Each spring compresses independently and rebounds quickly to support your head and neck."}}], "alt": {"th": "ภาพแยกชั้นหมอน Argo แสดงปลอกหมอน ผ้าหุ้มชั้นใน ชั้นใย ผ้าประคองชุดสปริง และแกนพ็อกเก็ตสปริง", "en": "Exploded view of the Argo Pillow showing the cover, inner wrap, fibre layer, spring encasing fabric and pocket spring core."}}, "togo": {"title": {"th": "โครงสร้างโซฟา 3 ชั้น", "en": "Inside the three-layer TOGO Sofa"}, "summary": {"th": "ผ้ากำมะหยี่ให้สัมผัสนุ่มเมื่อเอนตัวลงนั่ง ใต้ผ้าหุ้มเป็นโฟมความหนาแน่นสูงที่ทำงานร่วมกับพ็อกเก็ตสปริงเพื่อรองรับและกระจายน้ำหนัก", "en": "The velvet upholstery feels soft to the touch. Beneath it, high-density foam and pocket springs work together to support and distribute your weight."}, "layers": [{"th": "ผ้ากำมะหยี่", "en": "Velvet upholstery", "detail": {"th": "ผ้าหุ้มโพลีเอสเตอร์ 100% ให้สัมผัสนุ่มและดูแลทำความสะอาดง่าย", "en": "Soft, easy-care velvet made from 100% polyester."}}, {"th": "โฟมความหนาแน่นสูง", "en": "High-density foam", "detail": {"th": "เมื่อเอนตัวลง โฟมจะยุบตามแรงกดและค่อย ๆ คืนรูปเมื่อลุกขึ้น", "en": "The foam gives under your weight and returns to shape as you get up."}}, {"th": "พ็อกเก็ตสปริง", "en": "Pocket springs", "detail": {"th": "ถุงผ้าหุ้มสปริงแยกทีละตัว เมื่อคุณขยับ เบาะจึงยุบรับน้ำหนักตามจุดที่นั่ง", "en": "Beneath the foam, individually wrapped springs respond to pressure in different parts of the seat."}}], "base": {"th": "ฐานยึดเกาะ", "en": "Base grip", "detail": {"th": "ส่วนฐานมีแถบตีนตุ๊กแกช่วยยึดเกาะกับพื้น", "en": "Hook-and-loop strips at the base help the sofa grip the surface beneath it."}}, "alt": {"th": "แผนภาพโซฟา TOGO แสดงผ้ากำมะหยี่ โฟมความหนาแน่นสูง พ็อกเก็ตสปริง และแถบยึดเกาะที่ฐาน", "en": "TOGO Sofa diagram showing velvet upholstery, high-density foam, pocket springs and the grip strips at the base."}}};
  const $=(s,el=document)=>el.querySelector(s);
  const all=(s,el=document)=>[...el.querySelectorAll(s)];
  const catalog=!!document.body.matches('[data-page="catalog"]');
@@ -288,10 +288,10 @@
  const stories={
    argo:{
 
-     names:['Soft cover','Inner lining','Comfort fibre','Spring wrap','Pocket springs'],
+     names:['Fabric cover','Inner fabric layer','Comfort fiber','Spring encasing fabric','Pocket spring core'],
      short:['ปลอกหมอน','ผ้าหุ้มชั้นใน','ชั้นใยรองรับ','ผ้าหุ้มสปริง','พ็อกเก็ตสปริง'],
-     en:['Cover','Inner lining','Fibre','Spring wrap','Pocket springs'],
-     th:'จากปลอกหมอนเนื้อนุ่มที่สัมผัสแก้ม ถึงแกนสปริงที่ยุบตัวตามน้ำหนักศีรษะและต้นคอ',
+     en:['Cover','Inner lining','Fiber','Spring wrap','Pocket springs'],
+     th:'ปลอกผ้านุ่มถอดซักได้ ชั้นใยช่วยกระจายน้ำหนัก ส่วนพ็อกเก็ตสปริงรองรับแยกอิสระและคืนรูปเร็ว',
      intro:'A soft cover next to your skin, airy layers beneath and individual pocket springs that respond as you turn.',
      alt:['ภาพจำลองชั้นวัสดุหมอน Argo แยกจากปลอกผ้าลงมาถึงแกนสปริง','Illustration of the five Argo layers, from cover to pocket spring core']
    },
@@ -366,9 +366,9 @@
      const narration=$('.blm-narrative',container);
      if(!repaint)narration.innerHTML='<div class="blm-kicker"><i></i>'+top+'</div><h2>'+heading+'</h2><p class="blm-lead">'+lead+'</p><p class="blm-description">'+desc+'</p>';
      $('.blm-credit',container).textContent=note(n);
-     if(!modal&&name){
+     if(!modal&&!isA){
         const c=$('.blm-cta',container);
-        c.innerHTML=purchase+' · '+name+icon.arrow;
+        c.innerHTML=purchase+' · '+colourName(finish)+icon.arrow;
      }
      if(isA){
        if(!stage.firstElementChild){
@@ -572,9 +572,9 @@
      if(block.closest('#sheet')){
        $('.build-photo',block).onclick=()=>detailDialog(k,key);
      } else {
-       // หมอนไม่มีสีให้เลือก จึงส่งค่าว่างเพื่อให้ปุ่มเขียนว่า "ดูสินค้า" เฉยสินๆ
-       // โซฟาส่งชื่อสีภาษาไทย ไม่ใช่คีย์อังกฤษ เช่น brown (colourFor อ่านชื่อไทยกลับเป็นคีย์ได้)
-       const live=viewer(k,isA?'':colourName(key),false);
+       // R09 เติมชื่อสีลงบนปุ่มสั่งซื้อเองแล้ว และข้ามให้อัตโนมัติเมื่อเป็นหมอน
+       // จึงส่งคีย์สีตรง ๆ ไม่ต้องแปลงเป็นชื่อไทยก่อนเหมือนเดิม
+       const live=viewer(k,key,false);
        const back=live.querySelector('.blm-back');
        if(back)back.style.display='none';
        const buy=live.querySelector('[data-material-buy]');

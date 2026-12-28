@@ -114,3 +114,63 @@ header #sub{max-height:calc(100dvh - var(--head));overflow-y:auto;overscroll-beh
  #contact-fab :is(.fab-share,.fab-toggle){width:44px;height:44px}
 }
 
+/* Keep the full navigation clear of the centred wordmark. */
+@media(min-width:1101px) and (max-width:1280px){
+ header nav.left,header nav.right{gap:1.08vw;font-size:14px}
+ header nav.left>*{font-size:inherit}
+}
+@media(max-width:1100px){
+ header #sub a.sm{display:flex;border:0}
+}
+
+/* Give the short descriptions and all three notes room to wrap. */
+#scents .finder{min-width:0;container-type:inline-size;container-name:finder}
+#profiles .pick{grid-template-columns:minmax(125px,.76fr) minmax(0,1.4fr) 18px;gap:5px 16px;padding:14px 0}
+#profiles .pick span:nth-child(2){display:block;line-height:1.55;text-wrap:pretty}
+#profiles .layers{display:grid;gap:7px;line-height:1.6;padding:3px 0 19px}
+#profiles .layers>div{grid-template-columns:70px minmax(0,1fr);gap:8px}
+#profiles .layers span{overflow-wrap:anywhere}
+@container finder (max-width:460px){
+ #profiles .pick{grid-template-columns:minmax(0,1fr) 20px;gap:5px 12px}
+ #profiles .pick span:nth-child(2){grid-column:1}
+ #profiles .pick svg{grid-column:2;grid-row:1 / span 2}
+ #profiles .layers{font-size:13px}
+ #profiles .layers>div{grid-template-columns:60px minmax(0,1fr)}
+}
+
+/* The TOGO detail dialog can be much narrower than the browser. */
+.blm-view.blm-togo .blm-dock{container:sofa-tabs / inline-size}
+.blm-view.blm-togo .blm-strip .blm-row{
+ min-width:0;display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);
+ gap:clamp(8px,1cqw,14px);padding-inline:1.2cqw;align-content:center;
+}
+.blm-view.blm-togo .blm-strip .blm-row .blm-tile{width:100%;max-height:66px;min-width:0}
+.blm-view.blm-togo .blm-strip .blm-row .blm-choice{
+ min-width:0;max-width:100%;font-size:clamp(14px,1.45cqw,17px);white-space:normal;line-height:1.45;
+}
+.blm-view.blm-togo .blm-choice span{max-width:100%;overflow-wrap:anywhere}
+@container sofa-tabs (max-width:940px){
+ .blm-view.blm-togo .blm-strip .blm-row{
+  grid-template-columns:minmax(0,1fr);grid-template-rows:50px auto;justify-items:center;
+  row-gap:6px;padding:3px 1cqw;
+ }
+ .blm-view.blm-togo .blm-strip .blm-row .blm-tile{height:50px;width:min(90%,78px)}
+ .blm-view.blm-togo .blm-strip .blm-row .blm-choice{
+  display:flex;flex-direction:row;align-items:center;justify-content:center;text-align:center;
+  font-size:clamp(13px,1.85cqw,16px);gap:6px;
+ }
+ .blm-view.blm-togo .blm-strip .blm-row .blm-choice b{display:none}
+}
+@container sofa-tabs (max-width:655px){
+ .blm-view.blm-togo .blm-strip .blm-row .blm-choice>span:first-of-type{display:none}
+ .blm-view.blm-togo .blm-strip .blm-row .blm-choice .tg-brief{display:block}
+}
+@container sofa-tabs (min-width:656px){
+ .blm-view.blm-togo .blm-strip .blm-row .blm-choice>span:first-of-type{display:block}
+ .blm-view.blm-togo .blm-strip .blm-row .blm-choice .tg-brief{display:none}
+}
+@media(max-width:640px){
+ :is(#argo-materials,#togo-materials) .build-body{padding-right:44px}
+ #scents .finder #profiles .layers{padding-right:40px}
+}
+
