@@ -251,7 +251,7 @@ function product(k,variant=false){
  <p>${it.body[lang]}</p><div class="facts">${facts}</div>
 
  ${seat?`<small>${lang?'Room photos are illustrative. Please confirm the fabric shade before ordering.':'ภาพประกอบการจัดห้อง กรุณายืนยันสีผ้ากับร้านก่อนสั่งซื้อ'}</small>`:''}
- <button class="solid" data-order="${orderLabel}">${txt('shop')}${icon('arrow')}</button>${car?`<a class="under" href="car-fragrance.html">${lang?'Explore the scents':'ดูรายละเอียดและเลือกกลิ่น'}${icon('arrow')}</a>`:fragrance?`<button class="under" data-guide="${k}">${txt('choose')}${icon('arrow')}</button>`:`<a class="under" href="catalog.html">${txt('catalog')}${icon('arrow')}</a>`}</article></div>`);
+ <button class="solid" data-order="${orderLabel}">${txt('shop')}${icon('arrow')}</button>${car?`<a class="under" href="car-fragrance.html">${lang?'Explore the scents':'ดูรายละเอียดและเลือกกลิ่น'}${icon('arrow')}</a>`:fragrance?`<button class="under" data-guide="${k}">${txt('choose')}${icon('arrow')}</button>`:`<a class="under" href="catalog.html${k==='pillow'?'#argo-pillow':''}">${txt('catalog')}${icon('arrow')}</a>`}</article></div>`);
  positionSheetTitle();
  switchFrame($('#sheet .views [data-frame]'));
  const chooseFrame=step=>{

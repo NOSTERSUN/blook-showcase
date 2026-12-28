@@ -1,0 +1,235 @@
+/* BLOOK Living · catalog / material plates 06 and 08
+   The catalog scales a single A4 layout. The export clone uses the same dimensions. */
+body[data-page=catalog] .catalog .page.construction-page {
+  background:#fff;
+  color:#282522;
+  scroll-margin-top:80px;
+  --ci-ink:#282522;
+  --ci-mark:#865d37;
+  --ci-rule:#ded7cd;
+  --ci-height:346.5px;
+  --border:var(--ci-rule);
+}
+body[data-page=catalog] .catalog #togo-materials.construction-page {
+  background:#fdfbf8;
+  --ci-height:344px;
+}
+.catalog .construction-page > .paper-wash {display:none}
+.catalog .construction-page .pg-cat {letter-spacing:.22em;font-size:10px}
+.catalog .construction-page .pg-foot {font-size:10px;letter-spacing:.13em}
+.catalog .construction-page .pg-head,.catalog .construction-page .pg-foot {color:#73614d}
+.catalog .ci-intro {
+  display:grid;
+  grid-template-columns:42% 1fr;
+  gap:20px;
+  align-items:center;
+  min-height:127px;
+  padding:12px 0;
+}
+.catalog .ci-intro h2 {
+  font:500 64px/1.1 Cormorant,Georgia,serif;
+  letter-spacing:-.04em;
+  white-space:nowrap;
+}
+.catalog .ci-intro h2 em {color:var(--ci-mark);font-weight:500;margin-left:4px}
+.catalog .ci-intro p {
+  font:400 16px/1.55 Plex,sans-serif;
+  color:#504a43;
+  text-wrap:pretty;
+}
+.catalog .ci-plate {position:relative}
+/* Keep type metrics stable when mobile browsers auto-size text on wide paper. */
+.catalog .construction-page {-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.catalog .construction-page .ci-plate .build-guide {gap:0;margin:0}
+.catalog .construction-page .ci-plate .build-body h3 {display:none}
+.catalog .construction-page .ci-plate .build-photo,
+.catalog .construction-page .ci-plate .build-photo img {
+  mix-blend-mode:normal;
+  transform:none;
+}
+.catalog .construction-page .ci-plate .build-photo {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:var(--ci-height);
+  background:#f2f5f8;
+  isolation:isolate;
+}
+.catalog .construction-page .ci-plate .build-photo img {
+  display:block;
+  height:auto;
+  max-width:100%;
+  max-height:none;
+  width:616px;
+  margin:0 auto;
+}
+.catalog #togo-materials .ci-plate .build-photo {background:#21130c}
+.catalog #togo-materials .ci-plate .build-photo img {width:100%}
+.catalog #togo-materials .ci-intro h2 {font-size:57px}
+.catalog .ci-caption {position:absolute;top:303px;left:21px;pointer-events:none;font:400 13px/1.4 Plex,sans-serif;color:#f9e9d7}
+.catalog .ci-key {
+  position:absolute;
+  pointer-events:none;
+  top:0;
+  left:0;
+  width:100%;
+  height:var(--ci-height);
+  list-style:none;
+  color:#384754;
+}
+.catalog .ci-key li {position:absolute;display:flex;align-items:center;gap:7px;font:400 13px/1.25 Plex,sans-serif}
+.catalog .ci-key li b {font:500 19px/1 Cormorant,serif;color:var(--ci-mark)}
+.catalog .ci-key li::after {content:"";width:48px;height:1px;background:#ac977d}
+.catalog .ci-key li:nth-child(odd){left:22px}
+.catalog .ci-key li:nth-child(even){right:22px}
+.catalog .ci-key li:nth-child(even)::after{order:-1}
+.catalog .ci-key li:nth-child(1){top:82px}
+.catalog .ci-key li:nth-child(2){top:130px}
+.catalog .ci-key li:nth-child(3){top:154px}
+.catalog .ci-key li:nth-child(4){top:187px}
+.catalog .ci-key li:nth-child(3)::after {width:58px}
+.catalog .ci-key li:nth-child(4)::after{width:20px}
+.catalog .ci-key li:nth-child(5){top:216px}
+.catalog .construction-page .ci-plate .build-label,
+.catalog .ci-collection strong {
+  font:500 19px/1.35 Plex,sans-serif;
+  letter-spacing:0;
+  color:var(--ci-ink);
+}
+.catalog .construction-page .ci-plate .build-label {padding:20px 0 10px;gap:11px}
+.catalog .construction-page .ci-plate .build-label::before {width:25px;background:#a67c4f;height:2px}
+.catalog .construction-page .ci-plate .build-body li {
+  grid-template-columns:34px 1fr;
+  align-items:center;
+  gap:9px;
+  padding:8px 0;
+  min-height:55px;
+  border-color:var(--ci-rule);
+}
+.catalog .construction-page .ci-plate .build-body li > div {
+  grid-template-columns:181px 1fr;
+  gap:12px;
+  align-items:center;
+}
+.catalog .construction-page .ci-plate .build-body li > span {font:500 23px/1.1 Cormorant,Georgia,serif;color:var(--ci-mark)}
+.catalog .construction-page .ci-plate .build-body strong,
+.catalog .construction-page .ci-plate .base-note b {font:500 17px/1.35 Plex,sans-serif;color:var(--ci-ink)}
+.catalog .construction-page .ci-plate .build-body p {font:400 15.5px/1.5 Plex,sans-serif;margin:0;color:#504a43;letter-spacing:0}
+.catalog .construction-page .ci-plate .build-body p.base-note {padding:12px 0 0 43px;border-top:1px solid var(--ci-rule)}
+.catalog .ci-facts {
+  display:grid;
+  grid-template-columns:1fr .99fr 1.16fr;
+  align-items:center;
+  background:#f7f5f1;
+  padding:16px 0;
+  margin:auto 0 18px;
+}
+.catalog .ci-facts > div {padding:0 17px;display:flex;align-items:center;gap:11px}
+.catalog .ci-facts > div + div {border-left:1px solid #dacdbd}
+.catalog .ci-facts svg {display:block;flex-shrink:0}
+.catalog .ci-facts b {display:block;font:500 15px/1.55 Plex,sans-serif;color:#322a22}
+.catalog .ci-facts span {font:400 13px/1.5 Plex,sans-serif;color:#685744;display:block}
+.catalog .ci-finishes {margin:auto 0 12px}
+.catalog .ci-collection {display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.catalog .ci-collection span {font:400 14px Plex,sans-serif;color:var(--ci-mark)}
+.catalog .ci-variants {display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.catalog .ci-variants img {display:block;width:100%;height:auto}
+.catalog .ci-variants figcaption {font:400 14px/1.4 Plex,sans-serif;color:#4b3a2b;margin-top:5px}
+
+/* On narrow screens the two site actions would cover the right edge of
+   the paper. Dock the existing controls beside download, outside the A4. */
+@media screen and (max-width:990px) {
+  body[data-page=catalog]:not(.exporting) {
+    --ci-bar:64px;
+    --ci-unit:44px;
+    --ci-inset:12px;
+    --ci-gap:6px;
+  }
+  body[data-page=catalog]:not(.exporting) .cat-bar {
+    position:fixed;inset:0 0 auto;
+    height:var(--ci-bar);
+    padding:0 calc(var(--ci-inset) + 2 * (var(--ci-unit) + var(--ci-gap))) 0 var(--ci-inset);
+    background:#261c14;
+  }
+  body[data-page=catalog]:not(.exporting) {padding-top:var(--ci-bar)}
+  body[data-page=catalog] .cat-bar-actions #lang-toggle {color:#f5dfbb!important;border-color:#997753!important}
+  body[data-page=catalog] .cat-bar-actions {margin-left:auto;align-items:center;gap:var(--ci-gap)}
+  body[data-page=catalog] .cat-bar-actions > :is(.icon-btn,.staff-link,#lang-toggle) {
+    width:var(--ci-unit);height:var(--ci-unit);margin:0;padding:0!important;
+  }
+  body[data-page=catalog]:not(.exporting) #bk-fab.contact-fab {
+    position:fixed;bottom:auto;top:0;right:var(--ci-inset);gap:var(--ci-gap);
+    height:var(--ci-bar);align-items:center;flex-direction:row;
+  }
+  body[data-page=catalog] #bk-fab .fab-share,body[data-page=catalog] #bk-fab .fab-toggle {
+    width:var(--ci-unit);height:var(--ci-unit);box-shadow:none;margin:0;align-self:center;
+  }
+  body[data-page=catalog] #bk-fab[data-bk72] .fab-actions {
+    bottom:auto;right:0;top:calc(100% + 6px);
+    max-height:calc(100dvh - 80px);overflow-y:auto;
+  }
+  html:has(> body[data-page=catalog]) {scroll-padding-top:72px}
+  body[data-page=catalog] .catalog .page.construction-page {scroll-margin-top:0}
+}
+@media screen and (max-width:460px) {
+  body[data-page=catalog]:not(.exporting) {--ci-bar:58px;--ci-unit:40px;--ci-inset:8px;--ci-gap:4px}
+  body[data-page=catalog] .cat-bar .b {font:500 17px Cormorant,serif;letter-spacing:.09em}
+}
+@media screen and (max-width:354px) {
+  body[data-page=catalog] .cat-bar .b {display:none}
+}
+
+
+/* 05 · Argo Pillow. One 3:4 portrait and the five original product shots. */
+body[data-page=catalog] .catalog .page#argo-pillow {
+  background:#fff;
+  color:#282522;
+  --border:#ded7cd;
+  scroll-margin-top:80px;
+}
+.catalog #argo-pillow .pg-cat {letter-spacing:.22em;font-size:10px}
+.catalog #argo-pillow .pg-foot {font-size:10px;letter-spacing:.13em}
+.catalog #argo-pillow .pg-foot,.catalog #argo-pillow .pg-head {color:#73614d}
+.catalog #argo-pillow .paper-wash {display:none}
+.catalog #argo-pillow .p-top {
+  grid-template-columns:396px 1fr;
+  align-items:center;
+  gap:32px;
+  height:auto;
+  margin-top:28px;
+}
+.catalog #argo-pillow .argo-comfort {
+  display:block;
+  width:396px;
+  height:auto;
+  max-width:100%;
+  mix-blend-mode:normal;
+}
+.catalog #argo-pillow .p-eyebrow {font:500 11px/1.5 Plex,sans-serif;letter-spacing:.24em;color:#865d37}
+.catalog #argo-pillow .p-name {
+  font:500 71px/1.07 Cormorant,Georgia,serif;
+  letter-spacing:-.037em;
+  margin:16px 0;
+}
+.catalog #argo-pillow .p-name em {font-weight:500;color:#875d36;display:block}
+.catalog #argo-pillow .p-sub {font:500 16px/1.5 Plex,sans-serif;color:#69553d;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.catalog #argo-pillow .argo-line {margin:22px 0 8px;font:500 19px/1.45 Plex,sans-serif;letter-spacing:-.015em;color:#302b24}
+.catalog #argo-pillow .p-desc {font:400 15px/1.63 Plex,sans-serif;color:#555049;margin:0;text-wrap:pretty}
+.catalog #argo-pillow .p-feats {
+  background:#f7f5f1;
+  margin:26px 0 0;
+  padding:19px 0;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.catalog #argo-pillow .p-feat {padding:0 7px;background:none;text-align:center;border:0;border-radius:0}
+.catalog #argo-pillow .p-feat+.p-feat {border-left:1px solid #dacdbd}
+.catalog #argo-pillow .p-feat b {font:500 15px/1.5 Plex,sans-serif;color:#352a1e}
+.catalog #argo-pillow .p-feat span {display:block;font:400 13.5px/1.5 Plex,sans-serif;color:#685744;margin-top:3px}
+.catalog #argo-pillow .p-gallery {margin-top:30px;flex:0 0 auto}
+.catalog #argo-pillow .gl-label {font:500 13px/1.55 Plex,sans-serif;letter-spacing:.1em;margin-bottom:12px;color:#795330}
+.catalog #argo-pillow .gl-grid {grid-template-columns:repeat(5,1fr);gap:9px}
+.catalog #argo-pillow .gl-grid img {border:0;border-radius:0;aspect-ratio:1;object-fit:contain;background:#f7f7f7}
+@media screen and (max-width:990px) {
+  body[data-page=catalog] .catalog .page#argo-pillow {scroll-margin-top:0}
+}

@@ -107,7 +107,8 @@
     photo('media/life-16.webp','ส่วนโค้งรับต้นคอ','Contoured profile','50% 71%'),
     photo('media/life-26.webp','ขอบหมอนและผิวสัมผัสด้านข้าง','Material detail','52% 42%'),
     photo('media/life-14.webp','ผิวผ้าของปลอกหมอน','Cover texture','50% 56%'),
-    photo('media/life-12.webp','กล่องของขวัญ Argo','Argo gift box','50% 52%')
+    photo('media/life-12.webp','กล่องของขวัญ Argo','Argo gift box','50% 52%'),
+    photo('assets/Pillow/argo-comfort.webp','เอนศีรษะบนหมอน Argo','Resting on the Argo Pillow','50% 60%')
   ];
   // The existing template labels 4.jpg as filling but the image is a box.
   // Use the verified lifestyle views, leaving every original photo available.
@@ -124,7 +125,9 @@
     Object.assign(colours[orange],{src:rooms[1].src,focus:'44% 67%'});
   }
   let colour = 0, room = 3, scene = true;
-  let pillowShot = 0, expandedP = 0, expandedS = -1;
+  const comfortView = pillows.length - 1, packView = 3;
+  const pillowTabs = [comfortView, 0, packView];
+  let pillowShot = comfortView, expandedP = -1, expandedS = -1;
   const state = new WeakMap();
   const button = (attr,caption) => '<button type="button" '+attr+'>'+caption+'</button>';
   function section(name) {
@@ -194,6 +197,9 @@
     if (prev?.bk) q('[data-bk="'+prev.bk+'"]'+(prev.n!==undefined?'[data-n="'+prev.n+'"]':''),box)?.focus({preventScroll:true});
   }
   function renderPillow() {
+    const resting = pillowShot === comfortView;
+    const activeTab = resting ? 0 : pillowShot === packView ? 2 : 1;
+    const comfortText = t('เอนศีรษะลงบนหมอนนุ่ม ให้ส่วนโค้งของ Argo โอบรับต้นคออย่างพอดี','Settle into the soft curve of Argo and let it cradle your head and neck.');
     const rows=[
       [t('ส่วนโค้งรับต้นคอ','Contoured profile'),t('ดูแนวโค้งด้านข้างและพื้นที่รองรับศีรษะกับต้นคอ','See the curve that cradles the head and neck.')],
       [t('วัสดุภายใน','Inner construction'),t('ชั้นใยช่วยกระจายน้ำหนัก แกนพ็อกเก็ตสปริงรองรับแยกอิสระและคืนรูปเร็ว','Comfort fiber spreads weight over independent pocket springs that rebound quickly.')],
@@ -202,11 +208,12 @@
     ];
     content(bed,`<div class="micro">BLOOK · SLEEP COLLECTION</div>
       <h2 id="pillow-heading">Discover your <em>comfort</em></h2>
-      <p>${t('สำรวจโครงสร้าง 5 ชั้นของ Argo จากปลอกหมอนถอดซักได้ถึงแกนพ็อกเก็ตสปริง','Explore five layers, from the washable cover to the pocket spring core.')}</p>
+      <p>${resting ? comfortText : t('สำรวจโครงสร้าง 5 ชั้นของ Argo จากปลอกหมอนถอดซักได้ถึงแกนพ็อกเก็ตสปริง','Explore five layers, from the washable cover to the pocket spring core.')}</p>
       <div class="bk71-rows">${rows.map(([h,b],n)=>n===1?'':fold('p',n,h,b,expandedP===n)).join('')}</div>
-      ${choose('pview',[t('ตัวหมอน','Pillow'),t('บรรจุภัณฑ์','Packaging')],Number(pillowShot===3))}
+      ${choose('pview',[t('ขณะนอน','At rest'),t('ตัวหมอน','Pillow'),t('บรรจุภัณฑ์','Packaging')],activeTab)}
       ${cta(t('ดูสินค้า','View')+' · Argo Pillow')}`);
     q('.bk71-overlay',bed).textContent=frameLabel(pillows[pillowShot]);
+    bed.classList.toggle('bk-argo-rest',resting);
     show(bed,pillows[pillowShot]);
   }
 
@@ -262,7 +269,10 @@
       const action=b.dataset.bk,n=Number(b.dataset.n);
       switch(action) {
         case 'detail': return detail(isBed);
-        case 'pview': pillowShot=expandedP=[0,3][n]; break;
+        case 'pview':
+          pillowShot=pillowTabs[n];
+          expandedP=pillowShot===comfortView ? -1 : pillowShot;
+          break;
         case 'fold':
           if (isBed) {pillowShot=n;expandedP=expandedP===n?-1:n;}
           else expandedS=expandedS===n?-1:n;

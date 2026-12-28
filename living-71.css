@@ -127,3 +127,17 @@ body:has(dialog[open]) #contact-fab.bk71-dock:not(.open) :is(.fab-share,.fab-tog
   .bk71 .bk71-copy>p {font-size:15px}
   .bk71 h2 {font-size:clamp(33px,8.4vw,52px)}
 }
+
+/* Argo · show the contour at the height of the sleeper's neck. */
+#pillow-experience.bk-argo-rest .bk71-overlay {
+  background:linear-gradient(transparent,#201f208c);
+  text-shadow:0 1px 5px #17161666;
+}
+#pillow-experience .bk71-zoom img[src$="argo-comfort.webp"] {background:#ececec}
+@media(max-width:820px) {
+  #pillow-experience .bk71-visual {height:clamp(285px,85vw,530px)}
+  #pillow-experience .bk71-options button {white-space:nowrap}
+}
+@media(min-width:1750px) {
+  #pillow-experience .bk71-visual {min-height:38vw}
+}
