@@ -117,7 +117,7 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
 </style>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="interior.css"><link rel="stylesheet" href="light.css"><!-- V7.2: ไอคอนแอปจริงในวิดเจ็ตลอย ต้องมาหลัง CSS เดิม --><link rel="stylesheet" href="living-72.css?v=717">
 <!-- V7.11: rabop watsadu - must load after living-72.css -->
-<link rel="stylesheet" href="living-materials.css"><script defer src="light.js"></script>
+<link rel="stylesheet" href="living-materials.css?v=55"><script defer src="light.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -157,7 +157,9 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
 <link rel="stylesheet" href="construction.css?v=4">
 <link rel="stylesheet" href="catalog-edition.css?v=4">
 <link rel="stylesheet" href="catalog-inside.css?v=714">
-<link rel="stylesheet" href="blook-bar.css?v=715">
+<link rel="stylesheet" href="blook-bar.css?v=55">
+<link rel="stylesheet" media="screen" href="blook-glass.css?v=55">
+<script defer src="blook-drops.js?v=5"></script>
 </head>
 <body data-page="catalog">
 
@@ -490,7 +492,7 @@ body{font-family:'Inter','IBM Plex Sans Thai',sans-serif;background:#e9e4dc;colo
 <script src="living-72.js?v=7161"></script>
 <!-- V7.11: last script. It attaches to buttons and sections that studio.js,
      living-71.js and living-72.js build first, so it must not be async. -->
-<script src="living-materials.js?v=r09m"></script>
+<script src="living-materials.js?v=55"></script>
 <script>
 // สลับภาษา TH/EN (ใช้ร่วม localStorage กับทั้งเว็บ) — "catalog 2 เล่ม" ในไฟล์เดียว
 (function(){
@@ -596,6 +598,8 @@ async function downloadCatalog(){
   finally{ document.body.classList.remove('exporting'); if(typeof bkFitCatalog==='function') bkFitCatalog(); btn.disabled=false; btn.style.opacity=''; btn.innerHTML=orig; }
 }
 </script>
-<script src="blook-bar.js?v=715"></script>
+<script src="blook-calendar.js?v=55"></script>
+<script src="blook-weather.js?v=55"></script>
+<script src="blook-bar.js?v=55"></script>
 </body>
 </html>

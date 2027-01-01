@@ -1,0 +1,112 @@
+/* BLOOK Living · care and structural warranty */
+#lineup .bw-cell {display:block;min-width:0;align-self:start;position:relative}
+#sheet .product-media {position:relative}
+#lineup .bw-hit,#sheet .bw-hit {
+  position:absolute;z-index:3;display:block;padding:0;margin:0;min-width:44px;min-height:44px;
+  border:0;background:none;border-radius:50%;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:#f1b56038;
+}
+#lineup .bw-hit[hidden],#sheet .bw-hit[hidden] {display:none}
+#lineup .bw-hit:focus-visible,#sheet .bw-hit:focus-visible {
+  outline:2px solid #481d0a;outline-offset:2px;box-shadow:0 0 0 5px #fffcf0;
+}
+@media (hover:hover) {
+  .bw-cell:has(.bw-hit:hover) .ny-warranty,
+  #sheet .product-media:has(.bw-hit:hover) .ny-warranty {filter:drop-shadow(0 3px 4px #7f281683) brightness(1.1)}
+}
+#sheet .facts .bw-link,#sofa-experience #bk71-s2 .bw-link,.faq-item .bw-link {
+  display:inline-flex;align-items:center;align-self:start;vertical-align:middle;
+  background:none;padding:0 4px 0 0;margin:0;width:auto;height:auto;min-height:34px;border:none;
+  font:500 14px/1.4 Plex,'IBM Plex Sans Thai',sans-serif;cursor:pointer;
+  text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#be967c;color:#75401e;
+}
+#sofa-experience #bk71-s2 .bw-link {margin-inline-start:14px}
+#sheet .facts .bw-link:focus-visible,#sofa-experience #bk71-s2 .bw-link:focus-visible,
+.faq-item .bw-link:focus-visible,#bw-terms :focus-visible {outline:2px solid #a96932;outline-offset:2px}
+#bw-terms .bw-text:focus-visible {outline-offset:-3px}
+
+body:has(#bw-terms[open]) {overflow:hidden}
+#bw-terms {
+  --bw-gutter:clamp(20px,5vw,32px);--bw-line:#e3d9cb;--bw-ink:#31251c;
+  width:min(544px,calc(100vw - 24px));max-width:none;margin:auto;
+  max-height:calc(100vh - 36px);max-height:min(900px,100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  color:var(--bw-ink);background:#fffdf9;box-shadow:0 24px 80px -18px #1a0b0255;
+  overflow:hidden;overscroll-behavior:contain;border:1px solid #f4ebdf;border-radius:20px;
+  padding:0;box-sizing:border-box;font:400 15px/1.65 Plex,'IBM Plex Sans Thai','Segoe UI',sans-serif;
+  text-align:left;letter-spacing:normal;
+}
+#bw-terms[open] {display:flex;flex-direction:column}
+#bw-terms:not([open]) {display:none}
+#bw-terms::backdrop {
+  background:rgba(33,22,14,.49);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)
+}
+#bw-terms * {box-sizing:border-box;-webkit-tap-highlight-color:#ae7a3720}
+#bw-terms h2,#bw-terms h3,#bw-terms p {margin:0;padding:0;text-align:left;letter-spacing:normal}
+#bw-terms svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#bw-terms .bw-head,#bw-terms .bw-mark,#bw-terms .bw-close,#bw-terms .bw-actions a {
+  display:flex;align-items:center;flex:none;
+}
+#bw-terms .bw-head {
+  padding:10px calc(var(--bw-gutter) - 10px) 10px var(--bw-gutter);justify-content:space-between;
+  background:linear-gradient(120deg,#f5e9d8,#fffcf6 64%,#f9efe3);border-bottom:1px solid var(--bw-line);
+}
+#bw-terms .bw-mark {color:#82522b;font-size:11px;letter-spacing:.17em;font-weight:500;gap:10px}
+#bw-terms .bw-mark svg {width:22px;height:22px}
+#bw-terms .bw-close {
+  width:44px;height:44px;border-radius:50%;justify-content:center;cursor:pointer;padding:0;
+  position:static;color:#442b16;border:1px solid #e6d8c6;background:#fffdf9b8;
+}
+#bw-terms .bw-close:hover {background:white}
+#bw-terms .bw-text {
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:22px var(--bw-gutter);scrollbar-width:thin;scrollbar-color:#b7946a #fffdf9;
+}
+#bw-terms #bw-title {
+  font:500 clamp(38px,7vw,48px)/1.04 Cormorant,'Cormorant Garamond',Georgia,serif;
+  color:var(--bw-ink);letter-spacing:-.035em;
+}
+#bw-terms #bw-period {
+  color:#794526;font:500 clamp(18px,4.8vw,22px)/1.45 Plex,'IBM Plex Sans Thai',sans-serif;margin-top:6px;
+}
+#bw-terms #bw-draft {
+  font-size:13px;background:#f6ebdb;border-radius:5px;padding:5px 10px;line-height:1.55;
+  color:#78461c;display:inline-block;margin-top:10px;
+}
+#bw-terms .bw-scope {color:#493d33;font-size:15px;line-height:1.65;margin:16px 0 18px}
+#bw-terms .bw-list {border-top:1px solid var(--bw-line)}
+#bw-terms details {border-bottom:1px solid var(--bw-line)}
+#bw-terms summary {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:50px;
+  line-height:1.45;font-weight:500;font-size:16px;color:var(--bw-ink);cursor:pointer;list-style:none;padding:10px 0;
+}
+#bw-terms summary::-webkit-details-marker {display:none}
+#bw-terms summary::after {
+  content:"";height:16px;width:16px;flex:none;color:#714527;
+  background:linear-gradient(currentColor,currentColor) center/15px 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.5px 15px no-repeat;
+}
+#bw-terms details[open] summary::after {background-size:15px 1.5px,0 0}
+#bw-terms details[open] summary,#bw-terms summary:hover {color:#885125}
+#bw-terms details p {color:#55473c;padding-block:0 16px;line-height:1.68;font-size:15px}
+#bw-terms .bw-rights {color:#69584a;font-size:13px;line-height:1.6;margin-top:17px}
+#bw-terms .bw-actions {flex:none;padding:14px var(--bw-gutter) 18px;border-top:1px solid var(--bw-line);background:#fcf9f4}
+#bw-terms .bw-actions a {
+  font-size:16px;font-weight:500;text-decoration:none;color:#fffdf9;
+  background:#38281c;border-radius:10px;padding:12px 18px;min-height:48px;
+  justify-content:space-between;gap:8px;letter-spacing:normal;
+}
+#bw-terms .bw-actions a:hover {background:#573a22}
+@media (max-height:620px) {
+  #bw-terms .bw-head {padding-block:4px}
+  #bw-terms .bw-actions {padding-block:9px}
+  #bw-terms .bw-text {padding-block:16px}
+}
+@media (max-width:350px) {
+  #bw-terms {--bw-gutter:16px}
+  #bw-terms .bw-mark {font-size:10px;letter-spacing:.13em}
+}
+@media (forced-colors:active) {
+  #bw-terms summary::after {content:"+"}
+  #bw-terms details[open] summary::after {content:"−"}
+}
+@media print {#bw-terms,.bw-hit,.bw-link {display:none!important}}

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="260" height="200" viewBox="0 0 260 200" fill="none" stroke="#ffdc89" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <radialGradient id="silk" cx=".32" cy=".18" r=".85">
+   <stop stop-color="#ff8843"/><stop offset=".35" stop-color="#ff4225"/><stop offset=".72" stop-color="#de1024"/><stop offset="1" stop-color="#870f2a"/>
+  </radialGradient>
+  <linearGradient id="gold" x2=".31" y2="1">
+   <stop stop-color="#fff9b0"/><stop offset=".26" stop-color="#ffbf39"/><stop offset=".51" stop-color="#fff3a3"/><stop offset=".84" stop-color="#dd771f"/><stop offset="1" stop-color="#ffcc5d"/>
+  </linearGradient>
+  <radialGradient id="orb" cx=".35" cy=".23" r=".8">
+   <stop stop-color="#fffde1"/><stop offset=".34" stop-color="#ffe464"/><stop offset=".67" stop-color="#ffac25"/><stop offset=".95" stop-color="#bb461b"/><stop offset="1" stop-color="#ffe56a"/>
+  </radialGradient>
+  <linearGradient id="fur" x2=".16" y2="1">
+   <stop stop-color="#fff"/><stop offset=".48" stop-color="#fff9e5"/><stop offset=".81" stop-color="#ffe5c0"/><stop offset="1" stop-color="#dfa36e"/>
+  </linearGradient>
+  <radialGradient id="jade" cx=".37" cy=".15" r=".9">
+   <stop stop-color="#88fff8"/><stop offset=".5" stop-color="#0fae9e"/><stop offset="1" stop-color="#01545e"/>
+  </radialGradient>
+  <linearGradient id="pupil" x2=".25" y2="1">
+   <stop stop-color="#602238"/><stop offset=".48" stop-color="#190f1d"/><stop offset=".79" stop-color="#25111a"/><stop offset="1" stop-color="#863327"/>
+  </linearGradient>
+  <path id="gleam" fill="#ffe09c" stroke="none" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12"/>
+  <g id="ear">
+   <path d="M0 0C1-22 30-42 48-33C57-29 56-19 52-14Q53-4 45-1Q42 9 33 9Q24 17 9 14Z" fill="url(#fur)"/>
+   <path d="M2 1C11-18 35-35 45-26C53-15 33 7 11 8Z" fill="url(#silk)" stroke="#bf3521"/>
+   <path d="M8 1Q25-8 30-20Q31-14 25-8Q35-10 42-19Q35-3 8 1" fill="url(#gold)" stroke="none"/>
+  </g>
+  <g id="eye">
+   <circle r="32" fill="#86162a" stroke="url(#gold)" stroke-width="3.2"/>
+   <circle r="28.5" fill="url(#jade)" stroke="#510f17" stroke-width="1.4"/>
+   <circle r="26.2" stroke="#fff1bf" stroke-width="1.6" stroke-dasharray=".9 4.8"/>
+   <circle r="23.6" fill="url(#fur)" stroke="url(#gold)" stroke-width="2.3"/>
+   <circle cx="-3" cy="2" r="18" fill="url(#pupil)" stroke="#471622"/>
+   <path d="M-16 9Q-5 23 9 10Q-2 20-16 9" fill="#e89047" stroke="none"/>
+   <g fill="#fff" stroke="none">
+    <ellipse cx="-9" cy="-5" rx="6" ry="5.1" transform="rotate(-27 -9 -5)"/>
+    <circle cx="6" cy="7" r="3.1"/>
+    <circle cx="1" cy="-10" r="1.5"/>
+   </g>
+  </g>
+  <g id="brow">
+   <path d="M-25-21C-25-29-34-28-34-35Q-27-31-23-38Q-17-45-8-42Q-2-48 9-43Q22-44 26-35Q37-32 35-23C42-13 33-5 28-9C24-22 18-28 6-28C-4-28-8-19-14-16C-22-10-34-15-32-24Q-30-19-25-21" fill="url(#fur)"/>
+   <path d="M-24-20Q-15-20-15-29C-16-35-23-32-21-28M-6-31Q3-40 15-34Q25-32 29-23" stroke="#e7b079" stroke-width="2.4"/>
+   <path d="M-14-35Q-11-40-5-38Q2-45 10-39M20-38Q27-35 28-30" stroke="#fff" stroke-width="2.9"/>
+  </g>
+  <g id="paw">
+   <path d="M-13-20Q-21-13-17-3C-32 0-32 13-21 14H7Q18 13 17 2L15-16Z" fill="url(#silk)"/>
+   <path d="M-17-6C-24-6-25-19-16-20C-13-26-4-23-2-20Q7-25 11-19C20-22 24-10 17-6Q15 2 7-2Q1 3-6-3Q-14 1-17-6Z" fill="url(#fur)"/>
+   <path d="M-27 11Q-12 14 13 10M-23 2Q-16-2-18 7M-8 0Q-3-1-5 7" stroke="url(#gold)" stroke-width="2.8"/>
+  </g>
+  <g id="ruff">
+   <path d="M0 0C15-3 24-14 21-25Q34-22 29-9C39-7 37 8 27 10Q28 21 16 21Q7 34-7 24Q-2 23 0 15Z" fill="url(#fur)"/>
+   <path d="M8 10Q25 15 26 0M4 21Q9 22 14 18" stroke="#eab677" stroke-width="2.3"/>
+  </g>
+  <style>
+   #dance{transform-origin:121px 125px;animation:sway 5.7s ease-in-out infinite}
+   @keyframes sway{0%,32%,100%{transform:rotate(0deg)}13%{transform:rotate(-3deg) translateY(-2px)}22%,68%{transform:rotate(2deg)}78%{transform:rotate(-2deg) translateY(2px)}}
+   @media(prefers-reduced-motion:reduce){#dance{animation:none}}
+  </style>
+ </defs>
+ <!-- Brocade, tail and velvet slippers -->
+ <g>
+  <path d="M203 116Q245 106 232 78C244 67 256 90 249 106Q242 123 218 132Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M226 84C216 78 219 67 225 65C224 57 236 53 239 58Q253 55 252 67C261 79 246 89 242 83Q234 94 226 84Z" fill="url(#fur)"/>
+  <path d="M231 78Q222 69 236 65C247 65 243 79 236 74" stroke="#eab074" stroke-width="2.7"/>
+  <use xlink:href="#paw" transform="translate(213 158) scale(.96)"/>
+  <path d="M119 93Q171 69 220 109Q241 120 232 151L220 143Q199 165 179 135L155 172L102 150Z" fill="url(#silk)"/>
+  <path d="M185 103Q198 125 222 117Q214 143 192 126Q196 140 216 141" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M166 93Q195 91 211 106Q228 110 226 121Q239 117 236 130C245 131 238 146 231 148Q238 134 221 134Q225 123 211 122Q208 108 193 110Q190 99 166 104" fill="url(#fur)"/>
+  <use xlink:href="#paw" transform="translate(106 165) rotate(6) scale(.84)"/>
+  <path d="M163 98Q208 121 194 144Q198 162 183 168Q167 178 148 163L118 143Z" fill="url(#silk)"/>
+  <use xlink:href="#paw" transform="translate(172 175) rotate(3) scale(1.12)"/>
+  <path d="M168 146L178 152 192 141" stroke="url(#gold)" stroke-width="4"/>
+ </g>
+ <g id="dance">
+  <g transform="rotate(-9 108 91)">
+   <!-- High ears, ivory mane and lacquered mask -->
+   <use xlink:href="#ear" transform="translate(66 52) scale(-.88 .86) rotate(8)"/>
+   <use xlink:href="#ear" transform="translate(159 54) rotate(9)"/>
+   <path d="M47 103Q36 60 63 38Q121-1 169 41Q201 68 174 123L145 147 65 141Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="3"/>
+   <use xlink:href="#ruff" transform="translate(168 82) rotate(16)"/>
+   <use xlink:href="#ruff" transform="translate(157 108) rotate(35) scale(1.14)"/>
+   <use xlink:href="#ruff" transform="translate(143 126) rotate(49)"/>
+   <use xlink:href="#ruff" transform="translate(50 104) scale(-.72 .85)"/>
+   <path d="M49 78C-2 134 60 179 107 145C146 161 179 143 180 106L162 66Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="3"/>
+   <path d="M147 126Q158 116 162 105Q170 98 175 107C178 122 157 136 149 133Q165 130 168 117" fill="url(#jade)" stroke="url(#gold)" stroke-width="2.4"/>
+   <path d="M39 100C22 102 25 120 43 126Q36 116 39 100" fill="url(#jade)" stroke="url(#gold)" stroke-width="2.4"/>
+   <!-- Central horn and mirrored headdress -->
+   <path d="M95 31Q90 15 113 6C109 21 123 25 121 35Z" fill="url(#gold)" stroke="#fff3b3" stroke-width="2"/>
+   <path d="M102 22Q109 18 113 20M101 28Q111 25 117 29" stroke="#b3441d" stroke-width="2.2"/>
+   <path d="M77 38Q88 19 106 28Q119 22 133 37L98 73Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="3"/>
+   <circle cx="100" cy="47" r="16" fill="#a9131b" stroke="url(#gold)" stroke-width="3.3"/>
+   <circle cx="100" cy="47" r="11.5" fill="url(#jade)" stroke="#fff4b1" stroke-width="1.5"/>
+   <path d="M100 39Q102 46 108 47Q102 48 100 55Q98 48 92 47Q98 46 100 39" fill="#ffffdf" stroke="none"/>
+   <path d="M99 64L109 77 98 93 89 78Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="2"/>
+   <circle cx="98" cy="76" r="3.6" fill="url(#orb)"/>
+   <use xlink:href="#eye" transform="translate(62 78) scale(.87 .91)"/>
+   <use xlink:href="#eye" transform="translate(137 78) scale(1.05)"/>
+   <use xlink:href="#brow" transform="translate(62 78) scale(.88 .9)"/>
+   <use xlink:href="#brow" transform="translate(137 77) scale(-1.05 1.05)"/>
+   <!-- Hinged jaw, bright teeth and silk beard -->
+   <path d="M47 132Q40 159 54 169L52 161Q58 176 72 178L69 169Q84 184 105 177L100 171Q122 175 136 156L136 162Q154 149 147 126Z" fill="url(#fur)"/>
+   <path d="M60 154Q60 162 65 168M75 159Q80 171 88 171M102 167Q120 168 130 154" stroke="#d79358" stroke-width="2.4"/>
+   <path d="M41 122C49 144 50 157 86 159Q132 163 148 122Q125 115 84 120Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="2.4"/>
+   <path d="M46 123C59 160 120 163 142 122Z" fill="#46101e" stroke="#80131c" stroke-width="3"/>
+   <path d="M71 145Q80 133 95 138Q107 137 111 146Q93 156 71 145Z" fill="#ff746b" stroke="none"/>
+   <path d="M53 122L62 136 65 128 69 135 79 135 80 130 82 136H95L96 130 99 136 110 135 113 128 116 134 125 132 133 120Z" fill="#fffce9" stroke="#ffe4b3"/>
+   <!-- Cheek scrolls and moustache -->
+   <path d="M93 110C66 100 53 113 46 106C40 101 46 96 50 99C49 89 36 90 32 100C23 118 44 132 63 127Q80 132 93 124Q102 132 115 129C136 136 164 122 158 104C154 90 139 91 137 100C148 98 147 110 138 109C123 104 112 101 93 110Z" fill="url(#fur)" stroke="url(#gold)" stroke-width="2.3"/>
+   <path d="M41 102C33 117 57 124 69 118M144 117C154 114 155 105 151 103M108 120Q120 127 134 121" stroke="#e4aa69" stroke-width="2.7"/>
+   <path d="M52 109Q62 114 71 106Q92 90 114 107Q127 114 139 109Q132 122 115 118Q94 112 76 118Q59 121 52 109" fill="#ce141c" stroke="url(#gold)" stroke-width="2.2"/>
+   <path d="M72 94Q86 86 91 91C102 84 124 90 121 103Q120 113 104 112L93 119Q89 120 80 112Q59 113 61 102Q62 95 72 94Z" fill="url(#silk)" stroke="url(#gold)" stroke-width="3"/>
+   <path d="M82 106C72 106 72 97 67 101Q65 107 75 108M99 106C107 95 117 99 113 104Q111 108 105 108" fill="#33111c" stroke="#6f1621" stroke-width="1.8"/>
+   <path d="M78 96Q90 93 98 96" stroke="#ffc895" stroke-width="3.1"/>
+  </g>
+ </g>
+ <!-- Embroidered pearl -->
+ <g transform="translate(40 159) rotate(19)">
+  <path d="M-12-12Q-30 0-37-16Q-38-4-28 3Q-20 8-11 4" fill="url(#silk)"/>
+  <circle r="24" fill="url(#orb)" stroke="#ffed9a" stroke-width="2.5"/>
+  <g stroke="#cd401a" stroke-width="2.2">
+   <ellipse rx="11" ry="24"/><ellipse rx="24" ry="10"/>
+  </g>
+  <circle r="8.7" fill="url(#silk)" stroke="#fffbbf" stroke-width="2.8"/>
+  <circle r="3.2" fill="url(#orb)"/>
+  <path d="M-19-10Q-15-18-8-19" stroke="white" stroke-width="3.6"/>
+ </g>
+ <use xlink:href="#gleam" transform="translate(19 83) scale(.8)"/>
+ <use xlink:href="#gleam" transform="translate(26 96) scale(.42)"/>
+ <use xlink:href="#gleam" transform="translate(221 22)"/>
+ <use xlink:href="#gleam" transform="translate(237 39) scale(.58)"/>
+ <use xlink:href="#gleam" transform="translate(248 139) scale(.72)"/>
+</svg>

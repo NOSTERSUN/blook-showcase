@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="260" height="200" viewBox="0 0 260 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="leaf" x1=".07" x2=".74" y2=".98">
+      <stop stop-color="#d3ee69"/><stop offset=".34" stop-color="#51b466"/><stop offset=".65" stop-color="#02805b"/><stop offset="1" stop-color="#003a39"/>
+    </linearGradient>
+    <linearGradient id="jade" x2="0" y2="1">
+      <stop stop-color="#3bb373"/><stop offset=".46" stop-color="#06825e"/><stop offset="1" stop-color="#00443d"/>
+    </linearGradient>
+    <linearGradient id="petal" x2=".2" y2=".96">
+      <stop stop-color="#f83872"/><stop offset=".32" stop-color="#fa80a5"/><stop offset=".82" stop-color="#ffe7d1"/><stop offset="1" stop-color="#fabb67"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".93" y2=".22">
+      <stop stop-color="#c96d22"/><stop offset=".24" stop-color="#ffdc65"/><stop offset=".43" stop-color="#fff9b2"/><stop offset=".75" stop-color="#f9b333"/><stop offset="1" stop-color="#c86817"/>
+    </linearGradient>
+    <linearGradient id="wax">
+      <stop stop-color="#ff9f23"/><stop offset=".4" stop-color="#fff9a5"/><stop offset=".8" stop-color="#ffcd41"/><stop offset="1" stop-color="#ec7620"/>
+    </linearGradient>
+    <linearGradient id="flame" x2="0" y2="1">
+      <stop stop-color="#ea5416"/><stop offset=".58" stop-color="#ffc21d"/><stop offset=".89" stop-color="#fffaba"/><stop offset="1" stop-color="#ffc623"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffda50"/><stop offset=".35" stop-color="#ffb931" stop-opacity=".55"/><stop offset="1" stop-color="#fc9814" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water">
+      <stop stop-color="#6ee7ee" stop-opacity=".21"/><stop offset=".24" stop-color="#acffff"/><stop offset=".45" stop-color="#68baca"/><stop offset=".65" stop-color="#adf4ff"/><stop offset="1" stop-color="#43bac6" stop-opacity=".36"/>
+    </linearGradient>
+    <g id="fold">
+      <path d="M0 1C-27-17-9-43 0-58C9-43 27-17 0 1Z" fill="url(#leaf)" stroke="#ffdc8b" stroke-width="1.7"/>
+      <path d="M0-54Q-8-28 0-2Q16-15 9-33Z" fill="#063f45" opacity=".58"/>
+      <path d="M0-54Q-8-28 0-2L7-31" stroke="#d3e785" stroke-width="1.6"/>
+    </g>
+    <g id="bud">
+      <path d="M0 1C-10-6-21-20 0-49C21-20 10-6 0 1Z" stroke="#fff0c5" stroke-width="1.6" fill="url(#petal)"/>
+      <path d="M-3-9Q-8-18 0-43Q0-21 5-11Z" fill="#fff8ed" opacity=".45"/>
+    </g>
+    <g id="lotus">
+      <use xlink:href="#bud" transform="rotate(-39)"/>
+      <use xlink:href="#bud" transform="rotate(39)"/>
+      <use xlink:href="#bud" transform="scale(1.1 1.24)"/>
+      <use xlink:href="#bud" transform="rotate(-67) scale(.76 .98)"/>
+      <use xlink:href="#bud" transform="rotate(67) scale(.76 .98)"/>
+      <use xlink:href="#bud" transform="rotate(-29) scale(.83 .8)"/>
+      <use xlink:href="#bud" transform="rotate(29) scale(.83 .8)"/>
+      <use xlink:href="#bud" transform="scale(.86 .76)"/>
+      <path d="M-21-4Q-7-8 0 2Q9-9 21-4Q2 6-21-4" fill="url(#gold)" stroke="#fff2b2" stroke-width="1.6"/>
+    </g>
+    <g id="fan">
+      <use xlink:href="#fold" transform="translate(58 136) rotate(-47) scale(.97 1.08)"/>
+      <use xlink:href="#fold" transform="translate(71 131) rotate(-26) scale(1.14 1.41)"/>
+      <use xlink:href="#fold" transform="translate(86 123) rotate(-8) scale(1.15 1.57)"/>
+      <use xlink:href="#fold" transform="translate(100 118) rotate(8) scale(.93 .99)"/>
+    </g>
+    <g id="rim">
+      <use xlink:href="#fold" transform="translate(52 150) rotate(-47) scale(.77 .68)"/>
+      <use xlink:href="#fold" transform="translate(73 157) rotate(-32) scale(.9 .86)"/>
+      <use xlink:href="#fold" transform="translate(95 162) rotate(-18) scale(.99 .94)"/>
+      <use xlink:href="#fold" transform="translate(118 164) rotate(-9) scale(.94 .82)"/>
+    </g>
+    <path id="star" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#fff1a1"/>
+  </defs>
+  <g stroke="url(#water)" stroke-width="3.2">
+    <path d="M50 152C-15 160 2 171 80 172M209 152C270 159 259 170 187 171M34 180Q122 193 223 179M80 193H109M168 193H180"/>
+    <path d="M16 148H28M220 144H238M69 175H174"/>
+  </g>
+  <path d="M101 171H150M127 179H163M109 186H133M127 193H151" stroke="url(#gold)" stroke-width="3"/>
+  <circle cx="130" cy="42" r="42" fill="url(#glow)"/>
+  <path d="M34 119Q31 168 130 169Q230 167 226 119Z" fill="url(#jade)" stroke="#ffe792" stroke-width="2"/>
+  <use xlink:href="#fan"/><use xlink:href="#fan" transform="translate(260) scale(-1 1)"/>
+  <path d="M120 56H140V127H120Z" fill="url(#wax)" stroke="#fff8c4" stroke-width="1.8"/>
+  <ellipse cx="130" cy="57" rx="10" ry="3.6" fill="#fff6bc"/>
+  <path d="M130 57L128 44" stroke="#9b4018" stroke-width="3"/>
+  <path d="M133 5C133 23 109 30 120 46Q131 57 141 44C151 30 136 18 133 5Z" fill="url(#flame)" stroke="#fff4ab" stroke-width="1.9"/>
+  <path d="M130 24Q116 44 129 48Q143 45 130 24" fill="#fffceb"/>
+  <use xlink:href="#lotus" transform="translate(81 126) rotate(-13) scale(.79)"/>
+  <use xlink:href="#lotus" transform="translate(179 126) rotate(13) scale(.79)"/>
+  <use xlink:href="#lotus" transform="translate(130 139) scale(1.12 1.15)"/>
+  <use xlink:href="#rim"/><use xlink:href="#rim" transform="translate(260) scale(-1 1)"/>
+  <use xlink:href="#fold" transform="translate(130 165) scale(.9 .62)"/>
+  <path d="M42 141Q128 177 218 141" stroke="url(#gold)" stroke-width="6"/>
+  <path d="M42 138Q128 174 218 138" stroke="#fff4b8" stroke-width="1.6"/>
+  <path d="M130 143L141 157L130 169L119 157Z" fill="url(#gold)" stroke="#fff3b8" stroke-width="1.7"/>
+  <use xlink:href="#star" transform="translate(32 55) scale(.9)"/><use xlink:href="#star" transform="translate(47 39) scale(.48)"/>
+  <use xlink:href="#star" transform="translate(230 61) scale(1.07)"/><use xlink:href="#star" transform="translate(212 41) scale(.6)"/>
+</svg>

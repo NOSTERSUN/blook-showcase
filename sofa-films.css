@@ -188,11 +188,6 @@
   #togo-materials .blm-view.blm-togo .blm-zoomphoto{right:auto;left:3%}
 }
 
-/* Use the storefront's tuck behaviour only during a collision with a narrow film. */
-@media(max-width:569px){
-  #contact-fab.tg20-clear:not(.open):not(:focus-within){opacity:0;pointer-events:none}
-}
-
 #sofa-experience .tg19-notes{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
 #sofa-experience .tg19-notes button{min-height:44px;width:auto;padding:0;gap:9px;justify-content:flex-start;color:#684325;font:500 14px/1.6 Plex}
 .tg19-notes button span{border-bottom:1px solid #946e4973}

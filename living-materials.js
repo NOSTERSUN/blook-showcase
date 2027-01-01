@@ -104,7 +104,7 @@
  function argoTour(container,next){
    const motion=matchMedia('(prefers-reduced-motion: reduce)');
    const controller=new AbortController(),signal=controller.signal;
-   const duration=4000;
+   const duration=1000;
    let visible=false,timer;
    function schedule(){
      clearTimeout(timer);
@@ -623,7 +623,8 @@
      nav[active].focus({preventScroll:true});align();
    });
    assign(previous?.index||0);
-   if(isA)argoTour(container,()=>assign(active+1));
+   // Overview stays available on entry and by hand. Loop only the numbered layers.
+   if(isA)argoTour(container,()=>assign(active%count+1));
    return container;
  }
  function dialog(name){
@@ -674,6 +675,8 @@
        // R09 เติมชื่อสีลงบนปุ่มสั่งซื้อเองแล้ว และข้ามให้อัตโนมัติเมื่อเป็นหมอน
        // จึงส่งคีย์สีตรง ๆ ไม่ต้องแปลงเป็นชื่อไทยก่อนเหมือนเดิม
        const live=viewer(k,key,false,previous);
+       // Only inline viewers below the fold. Do not defer the catalog / print images.
+       for(const image of live.querySelectorAll('img'))image.loading='lazy';
        const back=live.querySelector('.blm-back');
        if(back)back.style.display='none';
        const buy=live.querySelector('[data-material-buy]');
@@ -700,24 +703,6 @@
  document.addEventListener('blook:lang',()=>{
    for(const [k,block] of panels)renderLayers(block,k,shade(targets[k]));
  });
-  // Only tuck the closed controls when they would cover the diagram or dock.
-  const argoSection=panels.get('argo'), contact=$('#contact-fab');
-  if(argoSection&&contact){
-    let queued=false;
-    function checkContact(){
-      queued=false;
-      const bounds=$('.blm-view',argoSection)?.getBoundingClientRect();
-      contact.classList.toggle('blm-clear',!!bounds&&bounds.right>innerWidth-80&&
-        bounds.bottom>innerHeight-145&&bounds.top<innerHeight-10);
-    }
-    function queueContact(){
-      if(!queued){queued=true;requestAnimationFrame(checkContact);}
-    }
-    window.addEventListener('scroll',queueContact,{passive:true});
-    window.addEventListener('resize',queueContact);
-    if('ResizeObserver' in window)new ResizeObserver(queueContact).observe(argoSection);
-    queueContact();
-  }
  const inside=$('#inside');
  if(inside){
    function syncSheet(){

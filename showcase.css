@@ -174,3 +174,53 @@ header #sub{max-height:calc(100dvh - var(--head));overflow-y:auto;overscroll-beh
  #scents .finder #profiles .layers{padding-right:40px}
 }
 
+
+/* Photographic opening diptych. One continuous non-interactive scene. */
+#car-fragrance .journey-art{
+ --packs:min(50cqw,100cqh);
+ --air:calc(100cqh - var(--packs));
+}
+@container (max-aspect-ratio:1.44) and (min-height:235px){
+ #car-fragrance .journey-art::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(ellipse at 70% 56%,#ab6d38a8,transparent 75%),linear-gradient(0deg,#281509,#4b2c17 50%,#171209);
+  mask-image:linear-gradient(transparent 0%,#000 19%,#000 78%,transparent);
+  opacity:1;filter:none;transition:opacity 1.05s ease-in-out
+ }
+ #car-fragrance[data-load-scents] .journey-art::after{
+  content:"";position:absolute;inset:0 0 auto 0;height:calc(var(--air) + 3cqh);z-index:-1;
+  background:url(media/car-hero.jpg) 74% 71%/cover no-repeat;
+  mask-image:linear-gradient(#000 72%,transparent 100%);
+  pointer-events:none;transition:opacity 1.05s ease-in-out;
+ }
+ #car-fragrance .journey-art>img{
+  width:100%;bottom:3cqh;top:auto;mix-blend-mode:normal;
+  mask-image:linear-gradient(transparent,#000 14%,#000 90%,transparent);
+ }
+ #car-fragrance[data-scent]:not([data-scent="0"]) .journey-art::before,
+ #car-fragrance[data-scent]:not([data-scent="0"]) .journey-art::after{opacity:0}
+}
+@media(orientation:landscape){
+ @container (max-aspect-ratio:1.44) and (min-height:235px){
+  #car-fragrance .journey-art::before,#car-fragrance .journey-art::after,#car-fragrance .journey-art>img{
+   mask-composite:intersect
+  }
+  #car-fragrance .journey-art::before{
+   mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(transparent,#000 25%,#000 80%,transparent)
+  }
+  #car-fragrance[data-load-scents] .journey-art::after{
+   width:min(100%,calc((var(--air) + 3cqh)*2.18));left:auto;
+   background-position:74% 55%;
+   mask-image:linear-gradient(90deg,transparent,#000 32%,#000 94%,transparent),linear-gradient(transparent,#000 12%,#000 75%,transparent)
+  }
+  #car-fragrance .journey-art>img{
+   mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent),linear-gradient(transparent,#000 17%,#000 88%,transparent)
+  }
+ }
+}
+@media(orientation:landscape) and (min-height:561px) and (min-width:900px){
+ #car-fragrance .journey-art{right:clamp(42px,4.3vw,79px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #car-fragrance .journey-art::before,#car-fragrance[data-load-scents] .journey-art::after{transition:none}
+}

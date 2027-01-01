@@ -83,7 +83,6 @@
   }
   captions();
   document.addEventListener('blook:lang',captions);
-  const tools=document.getElementById('contact-fab');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const pending=new WeakSet(), blocked=new WeakSet(), restarted=new WeakSet();
   let leftPage=false,scheduled=false;
@@ -107,10 +106,6 @@
     const top=document.querySelector('header')?.offsetHeight||0;
     for(const zone of zones){
       const r=zone.node.getBoundingClientRect();
-      if(zone===zones[0]&&tools){
-        const overlap=innerWidth<=569 && r.top<innerHeight-14 && r.bottom>innerHeight-121;
-        tools.classList.toggle('tg20-clear',overlap);
-      }
       const near=r.height>0 && r.top<innerHeight+350 && r.bottom>-350;
       const active=!!(awake && near && r.top<innerHeight && r.bottom>top);
       zone.active=active;

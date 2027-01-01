@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="108" viewBox="0 0 80 108">
+  <defs>
+    <linearGradient id="red" x2=".7" y2=".95">
+      <stop stop-color="#ff6232"/><stop offset=".36" stop-color="#ee1416"/><stop offset=".83" stop-color="#b30915"/><stop offset="1" stop-color="#ec211d"/>
+    </linearGradient>
+    <linearGradient id="foil" x2=".96" y2=".5">
+      <stop stop-color="#e99526"/><stop offset=".24" stop-color="#ffde72"/><stop offset=".43" stop-color="#fff7bc"/><stop offset=".77" stop-color="#ffc449"/><stop offset="1" stop-color="#d8821a"/>
+    </linearGradient>
+    <radialGradient id="flap" cx=".36" cy=".1" r=".9">
+      <stop stop-color="#ff643b"/><stop offset=".71" stop-color="#ff2e19"/><stop offset="1" stop-color="#d20314"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="74" height="102" rx="6" fill="url(#red)" stroke="#ffe08a" stroke-width="3"/>
+  <path fill="#970415" d="M5 16H75V34Q62 49 40 53Q18 48 5 34Z"/>
+  <path d="M4 28V9Q4 4 9 4H71Q76 4 76 9V28Q59 44 40 48Q20 44 4 28Z" fill="url(#flap)" stroke="url(#foil)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M10 26V20H16V14H10V10H70V14H64V20H70V26M10 44V87H16V94H10V98H70V94H64V87H70V44" stroke="#ffd15c" stroke-width="2.1" fill="none"/>
+  <circle cx="40" cy="49" r="17.5" fill="#87011a" opacity=".65"/>
+  <circle cx="40" cy="46" r="16.5" fill="url(#foil)" stroke="#ffed91" stroke-width="2.3"/>
+  <circle cx="40" cy="46" r="12" fill="none" stroke="#bc5819" stroke-width="1.8"/>
+  <path d="M40 37L49 46L40 55L31 46Z" fill="#c92113"/>
+  <path d="M40 41L45 46L40 51L35 46Z" fill="#fff4ad"/>
+  <path d="M40 66Q41 79 52 80Q41 81 40 93Q39 81 28 80Q39 79 40 66M24 61L28 66L24 71L20 66M56 61L60 66L56 71L52 66" fill="url(#foil)"/>
+</svg>

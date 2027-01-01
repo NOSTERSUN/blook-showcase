@@ -41,6 +41,8 @@ html.bl-ready:has(#bl-drawer[open]){overflow:hidden}
  border-bottom:1px solid var(--bl-rule);box-shadow:0 2px 14px #452d1407,inset 0 1px #ffffffc2
 }
 body[data-bl-page=scene] #bl-bar{z-index:160}
+/* Keep navigation reachable if external 3D resources are still loading. */
+body[data-bl-page=scene]:has(#loader) #bl-bar{z-index:2001}
 #bl-bar #bl-brand{
  display:flex;flex-direction:column;flex:none;gap:4px;align-items:center;
  font:500 30px/1 BLSerif,Georgia,serif;letter-spacing:.175em;
@@ -108,7 +110,6 @@ body[data-bl-page=scene] #bl-bar{z-index:160}
 #bl-drawer .bn-extra svg{width:18px;height:18px}
 #bl-drawer .bn-tail{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bl-rule);padding-top:12px}
 #bl-drawer .bn-tail a{font:500 11px/1.3 BLText,sans-serif;letter-spacing:.24em;color:#735739}
-#bl-drawer #bl-staff{width:44px;margin-right:-10px;color:#976e3d}
 #bl-drawer #bl-list a{justify-content:flex-start;padding:12px 0;min-height:78px;gap:16px;border-bottom:1px solid var(--bl-rule)}
 #bl-list img{display:block;flex:none;object-fit:cover;width:56px;height:56px;border-radius:7px;background:#ece2d4}
 #bl-list span{font:500 24px/1.05 BLSerif,Georgia,serif}
@@ -186,3 +187,94 @@ body[data-bl-page=scene] #bl-bar{z-index:160}
 }
 @media(prefers-reduced-transparency:reduce){#bl-bar,#bl-drawer{background:#fffaf2}}
 @media print{#bl-bar,#bl-drawer,#bl-sheet-back{display:none!important}html.bl-ready body[data-bl-page=catalog]{padding-top:0!important}}
+
+/* Two discreet marks. The invisible hit targets stay full size on touch screens. */
+#bl-drawer .bn-tail :is(#bl-festival,#bl-staff){
+ flex:0 0 44px;width:44px;height:44px;min-height:44px;
+ color:#817466;background:none;border:0;box-shadow:none;
+}
+#bl-drawer .bn-tail #bl-festival{margin-left:auto}
+#bl-drawer .bn-tail #bl-staff{margin-right:-12px}
+#bl-drawer #bl-festival svg{width:19px;height:19px;stroke-width:1.45}
+#bl-drawer #bl-staff svg{width:17px;height:17px;stroke-width:1.25}
+#bl-drawer #bl-festival .bs-spark{fill:currentColor;stroke:none}
+#bl-drawer .bn-tail :is(#bl-festival,#bl-staff):is(:focus-visible,:active){color:#402d1a}
+@media(hover:hover){
+ #bl-drawer .bn-tail :is(#bl-festival,#bl-staff):hover{color:#57412c}
+}
+#bl-drawer #bl-seasons{display:flex;flex-direction:column;padding-top:12px;animation:bl-enter .19s ease-out both}
+#bl-drawer #bl-seasons [data-season-choice]{
+ display:flex;align-items:center;justify-content:flex-start;gap:15px;width:100%;min-height:clamp(45px,6.6dvh,54px);height:auto;
+ padding:8px 0;text-align:left;white-space:normal;font:400 17px/1.5 BLText,Arial,sans-serif;
+ border:0;border-radius:0;box-shadow:none;background:none;color:var(--bl-ink)
+}
+#bl-drawer #bl-seasons [aria-pressed=true]{font-weight:500;color:var(--bl-tone)}
+#bl-drawer #bl-seasons svg{width:20px;height:20px;stroke-width:1.55;color:var(--season-ink,#856944)}
+#bl-drawer #bl-seasons [data-season-choice=cny]{--season-ink:#b32e23}
+#bl-drawer #bl-seasons [data-season-choice=valentine]{--season-ink:#ae4560}
+#bl-drawer #bl-seasons [data-season-choice=songkran]{--season-ink:#117581}
+#bl-drawer #bl-seasons [data-season-choice=halloween]{--season-ink:#ae541e}
+#bl-drawer #bl-seasons [data-season-choice=loykrathong]{--season-ink:#435b82}
+#bl-drawer #bl-seasons [data-season-choice=christmas]{--season-ink:#306950}
+#bl-drawer #bl-seasons [aria-pressed=true] svg{stroke-width:2}
+#bl-drawer #bl-seasons button:is(:hover,:focus-visible,:active){color:var(--bl-tone)}
+@media(max-height:560px){
+ #bl-drawer #bl-seasons{padding-top:4px}
+ #bl-drawer #bl-seasons [data-season-choice]{min-height:44px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#bl-drawer #bl-seasons{animation:none}}
+
+/* The current language has more weight. Keep one toggle and one tap target. */
+#bl-bar #bl-lang{
+ gap:4px;padding-inline:11px;width:auto;flex-shrink:0;
+ font:400 12px/1 BLText,Arial,sans-serif;letter-spacing:.025em;white-space:nowrap;
+}
+#bl-bar #bl-lang span{opacity:.76}
+#bl-bar #bl-lang .lang-on{font-weight:700;opacity:1}
+#bl-drawer #bl-seasons .bs-date{
+ font:400 13px/1.35 BLText,Arial,sans-serif;letter-spacing:.01em;
+ color:#70583f;margin-inline-start:auto;padding-right:5px;text-align:right;
+ white-space:nowrap;font-variant-numeric:tabular-nums
+}
+#bl-drawer #bl-seasons svg{flex:none}
+@media(max-width:420px){
+ #bl-bar #bl-lang{padding-inline:8px;gap:3px;font-size:11.5px}
+}
+@media(max-width:360px){
+ #bl-bar #bl-lang{padding-inline:6px;gap:2px;font-size:11px}
+ #bl-drawer #bl-seasons [data-season-choice]{gap:9px}
+ #bl-drawer #bl-seasons .bs-date{padding-right:0;font-size:12px}
+}
+
+body>#bl-season-note[hidden]{display:none!important}
+body>#bl-season-note{
+ box-sizing:border-box;position:fixed;top:calc(var(--bl-h,76px) + 8px);left:50%;transform:translateX(-50%);
+ max-width:calc(100vw - 20px);z-index:1100;display:flex;align-items:center;gap:8px;
+ font:500 13px/1.35 BLText,Plex,sans-serif;white-space:nowrap;
+ padding:0 2px 0 16px;border-radius:30px;color:#fff8ea;
+ background:#251c15ed;border:1px solid #fff4db4d;box-shadow:0 3px 12px #21170d26;
+}
+#bl-season-note button{
+ position:relative;display:grid;place-items:center;color:#ffe1ac;border:0;border-radius:50%;
+ margin:0;background:transparent;padding:0;font:inherit;width:44px;height:44px;cursor:pointer;
+}
+#bl-season-note button:before{content:"";position:absolute;left:0;width:1px;height:16px;background:#ffdeae52}
+#bl-season-note svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#bl-season-note button:hover{color:white;text-decoration:underline}
+#bl-season-note button:focus-visible{outline:2px solid #f0c589;outline-offset:-4px}
+@media(max-width:380px){body>#bl-season-note{font-size:12px;gap:8px;padding-left:12px}#bl-season-note button{padding:0 7px}}
+@media print{body>#bl-season-note{display:none!important}}
+/* Seasonal decoration never participates in selection, taps, print or PDF export. */
+/* The reset chip only appears during manual review. Leave room for page titles. */
+body:not([data-bl-page="home"])>#bl-season-note{
+ top:auto;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(15px + env(safe-area-inset-bottom,0px));
+ transform:none;max-width:calc(100vw - 104px)
+}
+body>.bl-ambient, #sheet.details>.bl-ambient{
+ position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+ z-index:94;display:block;pointer-events:none!important;user-select:none;
+ -webkit-user-select:none;
+}
+#sheet.details>.bl-ambient{position:absolute;height:100%;opacity:.82;z-index:1}
+.bl-ambient[hidden],body.exporting .bl-ambient,body.exporting>#bl-season-note{display:none!important}
+@media print{.bl-ambient,body>.bl-ambient,#sheet.details>.bl-ambient{display:none!important}}

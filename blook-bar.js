@@ -16,7 +16,6 @@ const paths={
  menu:'M2 5h20M2 12h20M2 19h20',close:'M5 5l14 14M19 5L5 19',
  back:'M10 4l-8 8 8 8M2 12h20', next:'M9 5l7 7-7 7',
  external:'M5 19L19 5M5 5h14v14',
- globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-5.5 5-5.5 15 0 20 5.5-5 5.5-15 0-20Z',
  download:'M12 2v13m-6-6 6 6 6-6M3 15v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5',
  bag:'M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3',
  search:'M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM15.5 15.5l6 6',
@@ -50,16 +49,109 @@ function navLink([href,th,eng],decor=''){
  return '<a href="'+(home?href.replace('index.html#','#'):url(href))+'"'+(active?' aria-current="page"':'')+'>'+decor+tr(th,eng)+'</a>';
 }
 const action=(id,name,title,text='')=>'<button type="button" id="bl-'+id+'" aria-label="'+title+'" title="'+title+'">'+icon(name)+text+'</button>';
+
+// No active preview lives in storage. Only hand it to the next document in
+// this tab while leaving, so even a tab opened with an opener starts on auto.
+const pendingKey='bl:preview-handoff:v2';
+const themes=['auto','newyear','cny','valentine','songkran','halloween','loykrathong','christmas','normal'];
+// Small line drawings share the stroke weight of the rest of the navigation.
+const symbols={
+ auto:'M4.5 5.5h15a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Zm3-3v5m9-5v5m-13 2.8h17m-12.4 5 2.5 2.4 5-5.1',
+ newyear:'M12 4v4m0 8v4M4 12h4m8 0h4M6.2 6.3 9 9m6 6 2.8 2.7M6.2 17.7 9 15m6-6 2.8-2.7M12 10l.65 1.3L14 12l-1.35.7L12 14l-.65-1.3L10 12l1.35-.7ZM3 3v3m-1.5-1.5h3m16 13v4m-2-2h4',
+ cny:'M8.5 4.5v-2h7v2m-7 11.9v1.9h7v-1.9M12 4.1c-12.1 0-12.1 12.6 0 12.6s12.1-12.6 0-12.6Zm0 0c-5.7 0-5.7 12.6 0 12.6s5.7-12.6 0-12.6ZM12 18.5V22m-2-2v1m4-1v1',
+ valentine:'M12 20.5C10.3 19 2.2 13.9 2.2 8.5 2.2 3 8.8 1.8 12 6.8 15.2 1.8 21.8 3 21.8 8.5 21.8 13.9 13.7 19 12 20.5Z',
+ songkran:'M12 2C9 6.6 5 10.3 5 14.4a7 7 0 0 0 14 0C19 10.3 15 6.6 12 2ZM8.3 14.4Q8.5 17.3 11 18m8-15v4m-2-2h4',
+ halloween:'M12 6.5c-.5-2 1-3.8 3-4.5M12 6.5C.5 2-1.2 20.8 8.8 20.1q3.2 1.6 6.4 0C25.2 20.8 23.5 2 12 6.5ZM12 6.5c-2.2 0-3.7.8-4.3 2.4m8.6 0C15.7 7.3 14.2 6.5 12 6.5M6.3 12.7l3.1-.5-2.1-1.6Zm11.4 0-3.1-.5 2.1-1.6ZM8.6 15.6l2 1.6 1.4-1.1 1.4 1.1 2-1.6',
+ loykrathong:'M12 2q-4.5 5 0 5.7Q16.5 7 12 2Zm0 6v3m0-.5Q7 14 12 18q5-4 0-7.5ZM9.5 13 4 10.5q.7 6.3 8 7.5 7.3-1.2 8-7.5L14.5 13M1.5 15.5q3.5 3.7 10.5 3.7t10.5-3.7M5 21.7q2.4-.9 4.7-.1t4.6 0 4.7.1',
+ christmas:'M12 2 6.6 9h3l-5.4 5.5h3.6L3 19.6h18l-4.8-5.1h3.6L14.4 9h3ZM12 20v2',
+ normal:'M2.7 10.7 12 3l9.3 7.7M5.3 9.2v11.3h4.4v-7h4.6v7h4.4V9.2'
+};
+const labels=()=>({
+ auto:tr('ตามปฏิทิน','Automatic'),
+ christmas:tr('คริสต์มาส','Christmas'),
+ newyear:tr('ปีใหม่','New Year'),
+ cny:tr('ตรุษจีน','Chinese New Year'),
+ valentine:tr('วาเลนไทน์','Valentine’s Day'),
+ halloween:tr('ฮาโลวีน','Halloween'),
+ loykrathong:tr('ลอยกระทง','Loy Krathong'),
+ songkran:tr('สงกรานต์','Songkran'),
+ normal:tr('หน้าปกติ','Standard page')
+});
+const starDiamond='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 11 7 5h9m6 3 2 3-11 13L2 11h22M9 11l4 13 4-13-4-6z"/><path class="bs-spark" d="M22 .6c.55 3.3 1.16 4 4.7 4.6-3.54.6-4.15 1.3-4.7 4.6-.57-3.3-1.16-4-4.7-4.6C20.84 4.6 21.43 3.9 22 .6Z"/></svg>';
+function seasonButton(){
+ return '<button id="bl-festival" type="button" aria-label="'+tr('เทศกาล','Festivals')+'" aria-expanded="false" aria-controls="bl-seasons">'+starDiamond+'</button>';
+}
+function seasonOptions(){
+ const names=labels(), active=html.dataset.previewSeason||'auto';
+ const ordered=[['auto'],...window.BlookCalendar.menu(new Date(),en),['normal']];
+ return ordered.map(([key,date])=>
+  '<button type="button" data-season-choice="'+key+'" aria-pressed="'+(active===key)+'">'+
+  '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+symbols[key]+'"/></svg>'+
+  '<span class="bs-name">'+names[key]+'</span>'+
+  (date?'<small class="bs-date">'+date+'</small>':'')+'</button>').join('');
+}
+function showSeasons(open){
+ const panel=one('#bl-seasons',drawer);
+ const btn=one('#bl-festival',drawer);
+ if(open)panel.innerHTML=seasonOptions();
+ panel.hidden=!open;
+ one('#bl-main',drawer).hidden=open;
+ one('#bl-list',drawer).hidden=true;
+ one('#bl-up',drawer).hidden=!open;
+ one('#bl-title',drawer).textContent=open?tr('เทศกาล','Festivals'):tr('เมนู','Menu');
+ btn.setAttribute('aria-expanded',String(open));
+ drawer.scrollTop=0;
+ if(open)one('#bl-up',drawer).focus({preventScroll:true});
+ else btn.focus();
+}
+function applyPreview(key){
+ document.dispatchEvent(new CustomEvent('blook:preview-welcome',{detail:key}));
+}
+function chooseSeason(key){
+ if(!themes.includes(key))return;
+ dismiss();
+ applyPreview(key);
+ if(home&&key!=='auto'){
+  // Remove only a stale section fragment when travelling to the first welcome.
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);
+  window.scrollTo({top:0,behavior:'instant'});
+ }
+}
+function leavePreview(){
+ const key=html.dataset.previewSeason;
+ try{
+  if(key&&key!=='auto'&&themes.includes(key)){
+   sessionStorage.setItem(pendingKey,JSON.stringify({key,expires:Date.now()+60000}));
+  }else sessionStorage.removeItem(pendingKey);
+ }catch{/* With storage disabled, preview still works on the current page. */}
+}
+function restorePreview(cached){
+ // A restored document's original navigation entry can itself be a reload.
+ // Apply the current tab's choice without scrolling or removing deep links.
+ let next='auto';
+ try{
+  const saved=sessionStorage.getItem(pendingKey);
+  if(saved){
+   sessionStorage.removeItem(pendingKey);
+   const {key,expires}=JSON.parse(saved);
+   const now=Date.now(), type=performance.getEntriesByType('navigation')[0]?.type;
+   if((cached||type!=='reload')&&expires>now&&expires<=now+60000&&themes.includes(key))next=key;
+  }
+ }catch{/* Invalid or inaccessible handoff data always falls back to auto. */}
+ if(next!==(html.dataset.previewSeason||'auto'))applyPreview(next);
+}
+
 function paint(){
  const all=tr('สินค้าทั้งหมด','All products'), book=tr('แคตตาล็อก','Catalog');
  const pdf=tr('ดาวน์โหลด PDF','Download PDF');
- const target=en?'TH':'EN';
+ const locale='<button type="button" id="bl-lang" aria-label="'+tr('เปลี่ยนเป็นภาษาอังกฤษ','Switch to Thai')+'">'+
+   '<span class="'+(en?'lang-on':'')+'">EN</span> / <span class="'+(en?'':'lang-on')+'">TH</span></button>';
  const links=pages.map(p=>navLink(p)).join('');
  box.innerHTML=
   '<button type="button" id="bl-menu" aria-haspopup="dialog" aria-controls="bl-drawer" aria-expanded="false" aria-label="'+tr('เปิดเมนู','Open menu')+'">'+icon('menu')+'</button>'+
   (home?'':action('back','back',tr('ย้อนกลับ','Back')))+
   '<div id="bl-links"><button type="button" id="bl-direct" aria-haspopup="dialog">'+all+icon('next')+'</button>'+navLink(['catalog.html',book,book])+links+'</div>'+
-  '<div id="bl-tools">'+action('lang','globe',en?'เปลี่ยนเป็นภาษาไทย':'Switch to English',target)+
+  '<div id="bl-tools">'+locale+
   (catalog?action('download','download',pdf,'<span>'+tr('ดาวน์โหลด','Download')+'</span>PDF'):'')+
   (home?action('search','search',tr('ค้นหาสินค้า','Search products'))+action('bag','bag',tr('สั่งซื้อ','Where to buy')):'')+
   (car?'<a id="bl-ask" href="#scents" aria-label="'+tr('สอบถามสินค้า','Enquire')+'">'+icon('bag')+'</a>':'')+
@@ -69,8 +161,8 @@ function paint(){
   navLink(['catalog.html',book,book],icon('book'))+'</div>'+
   '<div class="bn-pages">'+(legacy?'<a href="'+url('landing.html#products')+'">Landing · '+tr('สินค้า','Products')+'</a><a href="'+url('landing.html#contact')+'">Landing · '+tr('ติดต่อ','Contact')+'</a><a href="'+url('3d.html')+'">3D Experience</a>':'')+links+'</div>'+
   (catalog?'<div class="bn-extra">'+action('share','share',tr('แชร์แคตตาล็อก','Share catalog'),tr('แชร์','Share'))+action('chat','chat',tr('แชตและสั่งซื้อ','Chat & shop'),tr('แชตและสั่งซื้อ','Chat & shop'))+'</div>':'')+
-  '<div class="bn-tail"><a href="'+here('#top')+'">BLOOK LIVING</a><a id="bl-staff" href="https://packingrec.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="BLOOK Admin" title="BLOOK Admin">'+icon('gem')+'</a></div></div>'+
-  '<div id="bl-list" hidden>'+products.map(([key,name,image,th,eng])=>
+  '<div class="bn-tail"><a href="'+here('#top')+'">BLOOK LIVING</a>'+seasonButton()+'<a id="bl-staff" href="https://packingrec.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="BLOOK Admin">'+icon('gem')+'</a></div></div>'+
+  '<div id="bl-seasons" hidden></div><div id="bl-list" hidden>'+products.map(([key,name,image,th,eng])=>
    '<a data-bl-product="'+key+'" href="'+url('index.html?product='+key+'#collection')+'"><img alt="" width="56" height="56" loading="lazy" src="'+url('media/'+image)+'"><span>'+name+'<small>'+tr(th,eng)+'</small></span>'+icon('next')+'</a>').join('')+
   '<a class="bn-all" href="'+here('#collection')+'">'+tr('ดูคอลเลกชันทั้งหมด','View full collection')+icon('external')+'</a></div></div>';
  updateDownload();
@@ -84,6 +176,8 @@ function updateDownload(){
  else button.setAttribute('aria-label',button.title);
 }
 function showList(open,focus=true){
+ one('#bl-seasons',drawer).hidden=true;
+ one('#bl-festival',drawer).setAttribute('aria-expanded','false');
  one('#bl-list').hidden=!open;one('#bl-main').hidden=open;one('#bl-up').hidden=!open;
  one('#bl-title').textContent=open?tr('สินค้าทั้งหมด','All products'):tr('เมนู','Menu');
  one('#bl-products').setAttribute('aria-expanded',String(open));
@@ -105,10 +199,13 @@ function dismiss(){
  one('#bl-menu').setAttribute('aria-expanded','false');
  if(last&&last.isConnected)last.focus({preventScroll:true});
 }
-drawer.addEventListener('cancel',e=>{e.preventDefault();if(!one('#bl-list').hidden)showList(false);else dismiss()});
+drawer.addEventListener('cancel',e=>{e.preventDefault();if(!one('#bl-seasons',drawer).hidden)showSeasons(false);else if(!one('#bl-list').hidden)showList(false);else dismiss()});
 drawer.addEventListener('click',e=>{
  if(e.target===drawer&&e.clientX>=drawer.getBoundingClientRect().right){dismiss();return}
  const el=e.target.closest('button,a');if(!el)return;
+ if(el.id==='bl-festival'){showSeasons(true);return}
+ if(el.id==='bl-up'&&!one('#bl-seasons',drawer).hidden){showSeasons(false);return}
+ if(el.dataset.seasonChoice){chooseSeason(el.dataset.seasonChoice);return}
  if(el.id==='bl-products'){showList(true);return}
  if(el.id==='bl-up'){showList(false);return}
  if(el.id==='bl-close'){dismiss();return}
@@ -223,9 +320,35 @@ function mount(){
  original.classList.add('bl-native');original.inert=true;original.setAttribute('aria-hidden','true');
  html.classList.add('bl-ready');body.dataset.blPage=home?'home':car?'car':catalog?'catalog':page==='3d.html'?'scene':'inside';
  if(catalog)new MutationObserver(updateDownload).observe(one('#dl-btn'),{attributes:true,attributeFilter:['disabled']});
- if(home)sheets();
+ // Chromium can restore a cached page before the departing page's pagehide.
+ // Hand off on history traversal first, and never write it a second time.
+ let traversing=false;
+ window.navigation?.addEventListener('navigate',e=>{
+  traversing=e.navigationType==='traverse'&&!e.destination.sameDocument;
+  if(!traversing)return;
+  leavePreview();
+  e.signal.addEventListener('abort',()=>{
+   if(!traversing)return;
+   traversing=false;
+   try{sessionStorage.removeItem(pendingKey)}catch{}
+  },{once:true});
+ });
+ window.addEventListener('pagehide',()=>{
+  if(!traversing)leavePreview();
+  traversing=false;
+ });
+ restorePreview(false);
+ if(home){
+  sheets();
+  if(location.hash==='#festival-picker'){
+   history.replaceState(history.state,'',location.pathname+location.search);
+   openNav();showSeasons(true);
+  }
+ }
  window.addEventListener('pageshow',e=>{
-  if(e.persisted&&read()!==(en?'en':'th'))applyLang(!en);
+  if(!e.persisted)return;
+  if(read()!==(en?'en':'th'))applyLang(!en);
+  restorePreview(true);
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

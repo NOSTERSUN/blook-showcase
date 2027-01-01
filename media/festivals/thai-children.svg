@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>เด็กไทยถือขันเงินเล่นน้ำสงกรานต์</title>
+  <style>
+    @media (prefers-reduced-motion:no-preference){
+      .drop{animation:float 2.9s ease-in-out infinite}
+      .echo{animation-delay:-1.4s}
+      @keyframes float{50%{transform:translateY(-3px)}}
+    }
+  </style>
+  <defs>
+    <radialGradient id="skin" cx=".45" cy=".32" r=".7">
+      <stop stop-color="#ffefc7"/><stop offset=".72" stop-color="#ffca8f"/><stop offset="1" stop-color="#ec8e62"/>
+    </radialGradient>
+    <radialGradient id="hair" cx=".4" cy=".15" r=".86">
+      <stop stop-color="#925538"/><stop offset=".48" stop-color="#4f2c2a"/><stop offset="1" stop-color="#271623"/>
+    </radialGradient>
+    <radialGradient id="rose"><stop stop-color="#fa645a"/><stop offset="1" stop-color="#ff7164" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x2=".75" y2="1">
+      <stop stop-color="#fff5b5"/><stop offset=".42" stop-color="#ffcb58"/><stop offset=".66" stop-color="#e49826"/><stop offset="1" stop-color="#ae5417"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".48" y2="1">
+      <stop stop-color="#91fff1"/><stop offset=".34" stop-color="#11c9c0"/><stop offset="1" stop-color="#026171"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".7" y2="1">
+      <stop stop-color="#ffc095"/><stop offset=".46" stop-color="#ff6b69"/><stop offset=".78" stop-color="#dc3249"/><stop offset="1" stop-color="#9b1c41"/>
+    </linearGradient>
+    <linearGradient id="silver">
+      <stop stop-color="#7892a9"/><stop offset=".12" stop-color="#f4ffff"/><stop offset=".28" stop-color="#96b0c8"/><stop offset=".51" stop-color="#fffdf2"/><stop offset=".73" stop-color="#b1cddd"/><stop offset=".89" stop-color="#647d9e"/><stop offset="1" stop-color="#e5ffff"/>
+    </linearGradient>
+    <linearGradient id="pool" x2=".16" y2="1">
+      <stop stop-color="#bafffa"/><stop offset=".5" stop-color="#34e0ee"/><stop offset="1" stop-color="#008dc7"/>
+    </linearGradient>
+    <path id="petal" d="M0 1C-12-12 2-20 5-12Q8-6 0 1" fill="#fffef4" stroke="#ffebb5"/>
+    <g id="flower">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/>
+      <circle r="4.6" fill="url(#gold)"/><circle cx="-1" cy="-1" r="2" fill="#ffeb7c"/>
+    </g>
+    <g id="eye">
+      <ellipse rx="6.2" ry="8.1" fill="#fff9db"/><ellipse rx="5.5" ry="7.7" cy="-.7" fill="#351a1b"/>
+      <path d="M-3 3Q0 5 3 3Q0 8-3 3" fill="#b46635"/>
+      <circle cx="-1.6" cy="-3.7" r="2.25" fill="white"/><circle cx="2" cy=".8" r="1" fill="white"/>
+    </g>
+    <g id="face">
+      <path d="M-35-4C-52-13-52 17-35 13M35-4C52-13 52 17 35 13" fill="url(#skin)" stroke="#ffe6ac" stroke-width="2"/>
+      <path d="M-42 2L-39 6M42 2L39 6" stroke="#d57552" stroke-width="3"/>
+      <path d="M-38 2C-39-25-22-35 0-35S39-25 38 2C39 26 22 38 0 38S-39 26-38 2" fill="url(#skin)" stroke="#dc8153" stroke-width="1.3"/>
+      <ellipse cx="-24" cy="14" rx="13" ry="9" fill="url(#rose)"/><ellipse cx="24" cy="14" rx="13" ry="9" fill="url(#rose)"/>
+      <path d="M-29 12l3-1m-1 4 4-1m45-1 3-1m1 3 3-1" stroke="#ffdcad" stroke-width="1.5"/>
+      <path d="M-21-9q5-5 11-2M10-11q6-3 11 2" stroke="#693826" stroke-width="2.8"/>
+      <use xlink:href="#eye" x="-15" y="4"/><use xlink:href="#eye" x="15" y="4"/>
+      <path d="M-2 11q2 2 4 0" stroke="#e28054" stroke-width="1.7"/>
+      <path d="M-10 17Q0 20 10 17C9 32-9 32-10 17" fill="#7b2829" stroke="#873229" stroke-width="1.5"/>
+      <path d="M-7 18Q0 20 7 18Q6 22 0 21T-7 18" fill="#fff9ea"/>
+      <path d="M-6 25Q0 20 6 25Q0 31-6 25" fill="#ff7875"/>
+    </g>
+    <g id="spray">
+      <path d="M0 0C-2-14-16-9-12 0Q-10 4 0 7Z" fill="url(#pool)" stroke="#e2ffff" stroke-width="1.8"/>
+      <path d="M-9-2l2-1" stroke="white" stroke-width="2.8"/>
+    </g>
+    <g id="lotus" stroke="#557998" stroke-width="1.45">
+      <path d="M0 3Q-12-6 0-15Q12-6 0 3M-1 5Q-11 7-13-5Q-6-5-1 5M1 5Q11 7 13-5Q6-5 1 5" fill="#ecf6fa"/>
+      <path d="M0-10Q5-5 0 0Q-5-5 0-10" fill="#839eb7" stroke="none"/>
+      <path d="M-8 8Q0 11 8 8" stroke="#fff"/>
+    </g>
+    <g id="hand">
+      <path d="M41 145Q46 157 65 146L74 161Q41 183 28 150Z" fill="url(#skin)" stroke="#ffdf9a" stroke-width="2.5"/>
+      <path d="M54 150L58 148L64 166L59 168Z" fill="url(#gold)" stroke="#ffeba4" stroke-width="2"/>
+      <path d="M61 149C66 146 63 135 68 135Q73 135 72 143C83 137 89 144 82 148Q89 151 82 155Q84 161 73 163Q61 164 61 149" fill="url(#skin)" stroke="#c3734f" stroke-width="1.5"/>
+      <path d="M82 148l-8 2m8 5-7 1" stroke="#df8252" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <!-- Silk, chains and shoulder cloths -->
+  <path d="M69 90Q23 94 22 144Q30 157 43 154L42 167Q66 183 116 169Q128 95 69 90" fill="url(#jade)" stroke="#ffdfa1" stroke-width="3"/>
+  <path d="M47 109Q59 140 102 148L108 120Q81 117 65 95Z" fill="url(#gold)" stroke="#fff6ba" stroke-width="2.5"/>
+  <path d="M52 109Q65 133 97 138M64 103Q75 118 96 123" stroke="#b76a21" stroke-width="2.2"/>
+  <path d="M34 120l3 8 6 3-8 3-4 7-2-8-4-3 6-3Z" fill="#ffef9a"/>
+  <path d="M25 139Q35 147 46 144L45 150Q30 153 23 145Z" fill="url(#gold)" stroke="#fff9c1" stroke-width="2"/>
+  <path d="M185 93C158 92 137 117 141 167Q181 183 217 168L217 142Q228 149 237 139Q231 96 185 93" fill="url(#gold)" stroke="#ffdfa1" stroke-width="3"/>
+  <path d="M168 99Q173 127 192 105L198 97Z" fill="url(#skin)" stroke="#ffed9f" stroke-width="4"/>
+  <path d="M207 94Q189 118 153 130L172 161Q201 153 218 128L217 152L239 145Q239 103 207 94" fill="url(#silk)" stroke="#ffdfa1" stroke-width="3"/>
+  <path d="M210 104Q190 130 169 134M217 116Q199 141 177 148M222 138L237 133" stroke="#ffce74" stroke-width="2.7"/>
+  <path d="M199 124l5-8 1 7 8 1-9 5-3 8-2-7-7-1ZM224 112l6 7-2 9-6-6Z" fill="#fff9ba"/>
+  <!-- Two topknots -->
+  <g transform="translate(75 70) rotate(8)">
+    <g fill="url(#hair)" stroke="#ffe6ac" stroke-width="2.7">
+      <ellipse cx="-11" cy="-46" rx="16" ry="14"/>
+      <path d="M-40 0C-54-61 43-65 41-4Q27 12-40 0"/>
+    </g>
+    <use xlink:href="#face"/>
+    <path d="M-39-5Q-43-40-9-43Q38-49 40-6L36 3Q32-11 17-21Q5-9-9-9L-3-16Q-17-10-27-12Q-32-7-35 4Z" fill="url(#hair)"/>
+    <path d="M-35-22Q-25-37-5-35M-23-21Q-12-22-6-27M-19-51q3-5 9-5" stroke="#f7b47d" opacity=".6" stroke-width="3"/>
+    <path d="M-24-42Q-14-48 3-45L1-40Q-9-43-22-38Z" fill="url(#gold)" stroke="#ffec9e" stroke-width="1.8"/>
+  </g>
+  <g transform="translate(183 68) rotate(-8)">
+    <g fill="url(#hair)" stroke="#ffe6ac" stroke-width="2.7">
+      <ellipse cx="14" cy="-43" rx="21" ry="16"/>
+      <path d="M-41 2C-57-60 50-60 42 3Q35 23 17 23L-34 19Z"/>
+    </g>
+    <use xlink:href="#face"/>
+    <path d="M-42-4Q-44-40 0-43Q42-43 42-3L37 5Q20-2 9-22Q-3-11-31-14L-36 4Z" fill="url(#hair)"/>
+    <path d="M-34-18Q-13-19-1-32M-30-26l9-5M13-34q6 13 17 17M8-51q9-5 17 2" stroke="#e6905e" opacity=".66" stroke-width="3"/>
+    <path d="M-20 1l-4-3m44 3 4-3" stroke="#311b21" stroke-width="2.4"/>
+    <path d="M-40 11v8m80-8v8" stroke="#ffefa3" stroke-width="3"/>
+    <g fill="url(#gold)" stroke="#fff3b5" stroke-width="2">
+      <path d="M-40 14q-10 11 0 13q10-2 0-13M40 14q10 11 0 13q-10-2 0-13"/>
+    </g>
+    <use xlink:href="#flower" transform="translate(34 -27) rotate(20) scale(1.13)"/>
+    <use xlink:href="#flower" transform="translate(42 -12) scale(.53)"/>
+  </g>
+  <!-- Hammered silver bowl -->
+  <path d="M94 179Q130 190 166 179L169 187Q130 201 91 187Z" fill="url(#silver)" stroke="#fff4d7" stroke-width="2.7"/>
+  <path d="M68 132Q72 188 130 188Q188 188 192 132Z" fill="url(#silver)" stroke="#fff8d9" stroke-width="3"/>
+  <path d="M76 151Q130 167 184 151M89 174Q130 187 171 174" stroke="#607993" stroke-width="2.5"/>
+  <path d="M81 152Q130 166 179 152" stroke="#fff" stroke-width="3" stroke-dasharray=".5 5"/>
+  <use xlink:href="#lotus" transform="translate(130 172)"/>
+  <use xlink:href="#lotus" transform="translate(103 168) rotate(10) scale(.87)"/>
+  <use xlink:href="#lotus" transform="translate(157 168) rotate(-10) scale(.87)"/>
+  <ellipse cx="130" cy="133" rx="65" ry="17" fill="url(#silver)" stroke="#fff9eb" stroke-width="3"/>
+  <ellipse cx="130" cy="132" rx="59" ry="12" fill="url(#pool)" stroke="#7191a9" stroke-width="2.8"/>
+  <path d="M79 132Q90 122 104 125Q121 126 113 112C107 101 119 98 124 111C127 119 130 116 132 104C134 92 145 97 141 106C131 127 145 123 149 116C157 103 165 115 157 120Q150 125 164 126Q178 125 184 132" fill="url(#pool)" stroke="#e1ffff" stroke-width="2.5"/>
+  <path d="M98 134Q116 140 137 134T172 134M127 128Q130 129 136 127" stroke="white" stroke-width="2.1"/>
+  <use xlink:href="#flower" transform="translate(100 129) rotate(-13) scale(.9 .72)"/>
+  <use xlink:href="#flower" transform="translate(155 131) scale(.62 .48)"/>
+  <use xlink:href="#hand"/><use xlink:href="#hand" transform="translate(260) scale(-1 1)"/>
+  <g class="drop">
+    <use xlink:href="#spray" transform="translate(20 97) rotate(12) scale(1.23)"/>
+    <use xlink:href="#spray" transform="translate(131 89) rotate(32) scale(.78)"/>
+    <use xlink:href="#spray" transform="translate(243 110) scale(-.72 .72)"/>
+    <circle cx="241" cy="71" r="3.5" fill="#57e8f3" stroke="#edffff" stroke-width="2"/>
+  </g>
+  <g class="drop echo">
+    <use xlink:href="#spray" transform="translate(239 92) scale(-1.16 1.16)"/>
+    <use xlink:href="#spray" transform="translate(16 114) scale(.65)"/>
+    <circle cx="131" cy="69" r="3.8" fill="#69ecf4" stroke="white" stroke-width="1.8"/>
+    <circle cx="18" cy="71" r="4" fill="#69ecf4" stroke="white" stroke-width="2"/>
+  </g>
+</svg>

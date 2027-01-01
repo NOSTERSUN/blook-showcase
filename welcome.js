@@ -33,7 +33,7 @@
    timer = setTimeout(() => {
      paint((active+1) % frames.length);
      schedule();
-   }, active === 0 ? 4200 : 2750);
+   }, active === 0 ? 5700 : 2750);
  }
 
  function paint(index){

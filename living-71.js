@@ -58,48 +58,6 @@
   document.addEventListener('visibilitychange',prepareMotion);
   prepareMotion();
 
-  // Avoid covering selectors with the fixed share/contact buttons on small screens.
-  // Move them over the photo if it is visible. Otherwise tuck them away just while
-  // they overlap the controls. The contact panel stays put when the user opens it.
-  function clearControls() {
-    const fab=q('#contact-fab'), header=q('header');
-    if (!fab || !header) return;
-    const controls=[...document.querySelectorAll('#scents .finder,.bk71-copy,.car-options,.car-enquire')];
-    const pics=[...document.querySelectorAll('#scents .film-frame,.bk71-visual,.car-gallery')];
-    let scheduled=false;
-    function sync() {
-      scheduled=false;
-      const width=document.documentElement.clientWidth;
-      const ht=window.innerHeight;
-      const collision=width<1250 && controls.some(el=>{
-        const b=el.getBoundingClientRect();
-        return b.right>width-95 && b.bottom>ht-149 && b.top<ht-8;
-      });
-      let dock=0;
-      if(collision) {
-        const head=header.getBoundingClientRect().bottom;
-        for(const pic of pics) {
-          const b=pic.getBoundingClientRect();
-          const y=Math.max(head,b.top)+10;
-          if(b.left<4 && y<ht-164 && b.bottom>y+120){dock=y;break}
-        }
-      }
-      if(dock) fab.style.setProperty('--bk71-dock', Math.round(dock)+'px');
-      fab.classList.toggle('bk71-dock',!!dock);
-      fab.classList.toggle('bk71-tuck',collision && !dock);
-    }
-    function queue() {
-      if (!scheduled) {scheduled=true;requestAnimationFrame(sync);}
-    }
-    addEventListener('scroll',queue,{passive:true});
-    addEventListener('resize',queue);
-    if ('ResizeObserver' in window) {
-      const ro=new ResizeObserver(queue);
-      controls.forEach(el=>ro.observe(el));
-    }
-    sync();
-  }
-
   const byKey = k => items.find(x => x.k===k);
   const sofa = byKey('sofa'), pillow = byKey('pillow');
   if (!sofa || !pillow || !colours.length) return;
@@ -291,5 +249,4 @@
     watch(el,()=>{ st.visible=true; render(); });
     document.addEventListener('blook:lang',render);
   }
-  clearControls();
 })();
