@@ -172,7 +172,7 @@ function translate(){
  $('#footlinks').innerHTML=info();
  $('#lineup').innerHTML=items.map(it=>`<button class="card" data-product="${it.k}"><span class="card-pic">${collectionImage(it)}</span><span class="card-info"><strong>${it.card}</strong>${icon('plus')}</span><small>${it.cap[lang]}</small></button>`).join('');
  const giftRange = $('#lineup [data-product="250"]');
- giftRange.insertAdjacentHTML('afterend',`<button type="button" class="card car-tile" data-product="car"><span class="card-pic"><img loading="lazy" src="media/car-cover.jpg" alt="${lang?'Marriott bottle with raised white artwork and burgundy sleeve':'ขวด Marriott ลายเส้นสีขาวนูนคู่กับบรรจุภัณฑ์สีเบอร์กันดี'}"></span><span class="card-info"><strong>Car Fragrance</strong>${icon('plus')}</span><small>${lang?'Car fragrance · 8 ml':'น้ำหอมแขวนรถ · 8 มล.'}</small></button>`);
+ giftRange.insertAdjacentHTML('afterend',`<button type="button" class="card car-tile" data-product="car"><span class="card-pic"><img loading="lazy" src="media/car-cover-v03.jpg" alt="${lang?'Marriott bottle with raised white artwork and burgundy sleeve':'ขวด Marriott ลายเส้นสีขาวนูนคู่กับบรรจุภัณฑ์สีเบอร์กันดี'}"></span><span class="card-info"><strong>Car Fragrance</strong>${icon('plus')}</span><small>${lang?'Car fragrance · 8 ml':'น้ำหอมแขวนรถ · 8 มล.'}</small></button>`);
  renderChosen();refreshHero();showScents();labels();
  document.dispatchEvent(new CustomEvent('blook:lang',{detail:lang?'en':'th'}));
 }
@@ -229,8 +229,8 @@ const carItem={
  feats:[['8 ml','8 ml','ปริมาตร','Volume'],['25 × 25 × 45 mm','25 × 25 × 45 mm','ขนาดรวมฝาไม้','With wooden cap']]
 };
 const carPhotos=[
- frame('media/car-cover.jpg','ขวดและบรรจุภัณฑ์ Marriott','Marriott bottle and packaging','50% 50%'),
- frame('media/car-hotel.jpg','ทั้ง 4 กลิ่น','All four scents','50% 50%'),
+ frame('media/car-cover-v03.jpg','ขวดและบรรจุภัณฑ์ Marriott','Marriott bottle and packaging','50% 50%'),
+ frame('media/car-hotel-v03.jpg','ทั้ง 4 กลิ่น','All four scents','50% 50%'),
  frame('media/car-hero.jpg','บรรยากาศในรถ','Inside the car','50% 50%')
 ];
 // A collection card always keeps the store button and links to its own options.

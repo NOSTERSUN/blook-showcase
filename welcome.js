@@ -17,7 +17,7 @@
    if (!ready) {
      if (!loading) {
        loading = true;
-       const photos = ['car-scents','car-bottles'].map(name => {
+       const photos = ['car-scents-v03','car-bottles'].map(name => {
          return new Promise((resolve,reject) => {
            const image = new Image();
            image.onload = resolve;
