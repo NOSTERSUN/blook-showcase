@@ -41,7 +41,7 @@
   packing.innerHTML=`
     <div class="tg20-essay">
       <div class="tg20-kicker">TOGO Sofa <i></i> Unboxing</div>
-      <h2 id="tg20-pack">From box<br> to <em>sofa</em></h2>
+      <h2 id="tg20-pack">Compress <br><em>Delivery</em></h2>
       <p class="tg20-sub"></p>
       <p class="tg20-body"></p>
     </div>
@@ -58,10 +58,10 @@
       const k=v.dataset.shade;
       v.setAttribute('aria-label',t(films[k][3]+' บน TOGO สี'+label(k),films[k][4]+' on TOGO in '+label(k)));
     }
-    packing.querySelector('.tg20-sub').textContent=t('โซฟาทั้งตัว ในกล่องเดียว','A full-sized seat in a single box');
+    packing.querySelector('.tg20-sub').innerHTML='<strong>Compress Sofa</strong> '+t('โซฟาทั้งตัวในกล่องเดียว','One sofa, one box');
     packing.querySelector('.tg20-body').textContent=t(
-      'เราแพ็ก TOGO แบบอัดม้วน เพื่อประหยัดพื้นที่ขนส่งและช่วยให้ย้ายผ่านประตูได้ง่ายขึ้น เมื่อถึงมุมที่ชอบ แค่เปิดกล่อง คลี่โซฟา แล้วรอให้เบาะคืนรูป',
-      'We compress and roll TOGO to take up less space in transit and make it easier to move through doorways and narrow halls. Find your favourite spot, open the box, unroll the sofa and give it time to regain its shape.');
+      'เราอัดม้วน TOGO ให้กะทัดรัด จึงใช้พื้นที่ขนส่งน้อยลงและขนผ่านประตูหรือทางเดินแคบได้ง่ายขึ้น พอถึงมุมโปรด เพียงเปิดกล่อง คลี่โซฟา แล้วปล่อยให้เบาะคืนรูป',
+      'We compress and roll TOGO so it takes up less room in transit and fits more easily through doors and narrow hallways. Choose your spot, open the box, unroll the sofa and let it regain its shape.');
     zones[1].clips[0].setAttribute('aria-label',t('ย้ายกล่อง TOGO เปิดกล่อง คลี่โซฟา และลองนั่ง','Moving, unboxing, unrolling and sitting on TOGO'));
   }
   captions();

@@ -1,4 +1,4 @@
-/* Inside TOGO · R9.9. Enhance the homepage only. The product sheet, Argo,
+/* Inside TOGO · R10. Enhance the homepage only. The product sheet, Argo,
    catalogue and R7 colour, purchase, zoom and pressure handlers stay intact. */
 (()=>{
  'use strict';
@@ -140,7 +140,7 @@ dialog.ti-inspect .build-body .base-note{color:#f4e4d4;border-color:#dbb38659}
  const layers=[
    ['velvet','Velvet','ผ้ากำมะหยี่','ทอจากเส้นใยโพลีเอสเตอร์ 100% ให้สัมผัสนุ่มและดูแลทำความสะอาดง่าย','Soft to the touch, the velvet is woven from 100% polyester for easy care.'],
    ['foam','Foam','โฟมความหนาแน่นสูง','ยุบรับน้ำหนักเมื่อเอนตัวลงนั่ง แล้วค่อย ๆ คืนรูปเมื่อลุกขึ้น','High-density foam cushions your weight as you sit and slowly regains its shape when you stand.'],
-   ['springs','Pocket springs','พ็อกเก็ตสปริง','แต่ละตัวอยู่ในถุงผ้าแยกกัน จึงยุบรับแรงกดเฉพาะจุดเมื่อคุณขยับตัว','Each spring sits in its own fabric pocket, responding independently as your weight shifts.']
+   ['springs','Pocket Spring','พ็อกเก็ตสปริง','แต่ละตัวอยู่ในถุงผ้าแยกกัน จึงยุบรับน้ำหนักได้อิสระ เมื่อแรงกดลดลง สปริงจะคืนตัว ช่วยพยุงให้เบาะคงรูป','Each fabric pocket lets its spring compress independently under your weight. The springs rebound as you rise, helping the seat hold its shape.']
  ];
  const en=()=>document.documentElement.lang.startsWith('en');
  const t=(th,eng)=>en()?eng:th;
@@ -215,7 +215,7 @@ dialog.ti-inspect .build-body .base-note{color:#f4e4d4;border-color:#dbb38659}
        <div class="ti-lead">
          <div class="ti-kicker">BLOOK · Living Collection</div>
          <h2>Inside <em>TOGO</em></h2>
-         <p>${t('ใต้ผ้ากำมะหยี่นุ่ม ๆ มีโฟมและพ็อกเก็ตสปริงคอยรองรับน้ำหนักเมื่อคุณเอนตัวลงนั่ง','Beneath the velvet, dense foam and individual pocket springs share your weight as you settle in.')}</p>
+         <p>${t('ใต้ผ้ากำมะหยี่ โฟมกับ <strong>Pocket Spring</strong> ช่วยกันกระจายน้ำหนักตอนนั่ง และช่วยให้เบาะคืนทรงเมื่อลุกขึ้น','Beneath the velvet, foam and the <strong>Pocket Spring</strong> system spread your weight as you sit and help the cushion regain its shape when you stand.')}</p>
          <div class="ti-tools">
            <div class="ti-tones" role="group" aria-label="${t('เลือกสีโซฟา','Sofa colour')}">
              ${Object.entries(palette).map(([k,a])=>`<button type="button" style="--tone:${a[2]}" data-ti-tone="${k}" aria-label="${t(a[0],a[1])}" aria-pressed="${k===c}"></button>`).join('')}

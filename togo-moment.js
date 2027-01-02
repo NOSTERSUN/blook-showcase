@@ -31,10 +31,11 @@
    const arc=Math.sqrt(max(0,first*first-k*k));
    return plus(plus(a,mul(d,k/l)),mul(normal(d),side*arc/l));
  }
- // Base-of-neck target from the top contour of the four 1448 × 1086 photos.
- // The person keeps one scale from entrance through rest. Only the camera zooms.
- const ratio=.81;
- const crest={brown:266,orange:264,white:265,yellow:264};
+ // The back hairline, rather than the base of the neck, meets the seam.
+ // Sampled at x = 945..950 in the four 1448 × 1086 product cutouts.
+ const crest={brown:267,orange:266,white:266,yellow:266};
+ // One uniform scale from the first step through the final breathing pose.
+ const ratio=.74, originX=88, floorY=891, originY=floorY-948*ratio;
  function posture(t,tone){
    const q=min(4.8,(t-.28)/.70), s=t-3.52;
    const turn=ramp(q,3.02,4.76), seat=ramp(s,.22,1.69);
@@ -44,11 +45,11 @@
    const [xx,y,lean,tilt]=spline(s,[
      [-.14,316,225,-.036,-.055],[.13,318,229,-.09,-.105],[.48,326,278,-.30,-.21],
      [.88,394,391,-.474,-.238],[1.32,515,506,-.32,-.13],[1.57,556,540,-.105,-.033],
-     [1.87,577,527,.121,.079],[2.49,609,532,.497,.221],[2.84,611,528,.482,.19],[3.45,611,529,.490,.204]
+     [1.87,577,527,.121,.079],[2.49,609,532,.556,.221],[2.84,611,528,.541,.19],[3.45,611,529,.549,.204]
    ]);
    const approach=ramp(q,1.8,4.25);
    const offset=98*approach+10*seat;
-   const hip=[x+xx-316+offset,y+(12.3*cos(q*2*pi)+14)*(1-turn)-14*seat];
+   const hip=[x+xx-316+offset,y+(12.3*cos(q*2*pi)+14)*(1-turn)-40*seat-25*(1-ramp(s,-.1,.8))];
    const gait=cos(q*pi)*(1-turn), bob=sin(q*2*pi)*(1-turn);
    const angle=lean+.017*bob+.005*breath;
    const head=tilt-.017*bob+.011*breath;
@@ -61,9 +62,11 @@
    const shoulderAt=side=>blend(
      plus(line,[side*(29+turn*42-14*gait),side*(5+turn*3)]),
      plus(neck,[side>0?46:-96,(side>0?103:88)-1.2*breath]),relax);
-   // Retain the small cushion rebound while keeping the nape on the top seam.
-   const shift=[44.61+150*seat,lerp(123,crest[tone]-ratio*neck[1],rest)];
    const crown=plus(neck,rotate([-13,-86],head));
+   const hairline=plus(crown,rotate([41,25],head));
+   const nape=[hairline,plus(neck,[28,-23]),plus(neck,[25,-1]),plus(neck,[37,15])];
+   // Keep the head on the seam during the rebound. Ankles stay in world space.
+   const shift=[originX+150*seat,lerp(originY,crest[tone]-ratio*hairline[1],rest)];
    function leg(near){
      const side=near?1:-1;
      const h=plus(hip,[side*(9+turn*34+10*gait),side*(6+turn*9)]);
@@ -81,8 +84,8 @@
      // The heels use floor coordinates. Compensate for the pelvis moving back
      // so neither foot follows it across the floor when the seat takes weight.
      const ax=lerp(lerp(steps[n],steps[n+1],p),steps[3],turn**3)+max(0,1-cos(twist))*-120;
-     const a=[ax-(shift[0]-44.61)/ratio,floor-43+heel-rise*(1-finalStep)-(shift[1]-123)/ratio];
-     const thigh=340+turn*10, shin=366+turn*10;
+     const a=[ax-(shift[0]-originX)/ratio,floor-43+heel-rise*(1-finalStep)-(shift[1]-originY)/ratio];
+     const thigh=352+turn*10, shin=379+turn*10;
      const k=joint(h,a,thigh,shin,1);
      return {h,k,a,roll:twist,side,turn};
    }
@@ -110,7 +113,7 @@
        wrist:blend(wrist,anchoredWrist,place),
        hand:lerp(-lower*.86,near?1.39:1.32,place)};
    }
-   return {hip,angle,head,turn,seat,breath,arm,leg,gait,neck,shift,crown,relax};
+   return {hip,angle,head,turn,seat,breath,arm,leg,gait,neck,shift,crown,nape,relax};
  }
  // A single gold stroke with clear interiors. The foremost contour
  // erases the line behind it. No highlight outlines or fabric hatching.
@@ -143,7 +146,7 @@
    const body=(x,y)=>plus(hip,rotate([x,y],angle));
    const upper=(x,y,dx,dy)=>blend(body(x,y),plus(neck,[dx,dy]),relax);
    const front=plus(crown,rotate([-21,54],head));
-   const back=plus(crown,rotate([41,25],head));
+   const [back,nape1,nape2,nape3]=pose.nape;
    const joined=ramp(seat,.44,1);
    const shoulderJoin=ramp(seat,.19,.56);
    // When the feet plant, the front contour runs from the neck to the
@@ -176,7 +179,7 @@
      const underside=thigh(28,-86), rear=body(86,-154);
      if(near){
        p.moveTo(...back);
-       p.bezierCurveTo(...plus(neck,[28,-23]),...plus(neck,[25,-1]),...plus(neck,[37,15]));
+       p.bezierCurveTo(...nape1,...nape2,...nape3);
        p.bezierCurveTo(...upper(97,-318,104,89),...body(107,-248),...rear);
        // The underside must meet the already registered hip marker.
        p.bezierCurveTo(...body(61,-43),...plus(underside,mul(f,-157+43*seat)),...underside);
@@ -382,14 +385,18 @@
  // Contact positions are on the underside of the front thigh, the pelvis,
  // the back of the torso and the nape. They move with the same pose as the ink.
  function supportPoints(pose){
-   const {neck,hip,angle,shift}=pose;
+   const {nape,hip,angle,shift}=pose;
    const {h,k}=pose.leg(true);
    const underside=mul(normal(unit(minus(k,h))),-1);
+   // Pin the marker to the nape curve below the hairline, including on a breath.
+   const u=.41, v=1-u;
+   const support=plus(plus(mul(nape[0],v**3),mul(nape[1],3*v*v*u)),
+     plus(mul(nape[2],3*v*u*u),mul(nape[3],u**3)));
    return [
      plus(blend(k,h,.16),mul(underside,59)),
      plus(blend(h,k,.08),mul(underside,86)),
      plus(hip,rotate([86,-154],angle)),
-     plus(neck,[30,0])
+     support
    ].map(v=>plus(shift,mul(v,ratio)));
  }
  const supportNames=[['ใต้เข่า','Knees'],['สะโพก','Hips'],['แผ่นหลัง','Back'],['ต้นคอ','Neck']];
@@ -589,6 +596,7 @@
  #togo-moment h2{margin:.3em 0 .28em;font:500 clamp(56px,7.55vw,170px)/.92 Cormorant,Georgia,serif;letter-spacing:-.048em}
  #togo-moment h2 em{font-weight:500;color:#915e31}
  #togo-moment p{font:400 clamp(16px,1.42vw,27px)/1.65 Plex,sans-serif;color:#654f39;max-width:25em;text-wrap:pretty}
+ #togo-moment .tm-copy p strong{font-weight:600;color:#70431e;white-space:nowrap}
  #togo-moment .tm-label{display:flex;gap:15px;align-items:center;margin:clamp(26px,3.3vw,68px) 0 0;letter-spacing:.04em;font:400 clamp(13px,1.08vw,20px)/1.6 Plex,sans-serif;color:#5e4936}
  #togo-moment .tm-index{font:italic 500 clamp(22px,2vw,42px)/1 Cormorant,serif;font-variant-numeric:tabular-nums;color:#84542e}
  #togo-moment .tm-label i{height:1px;width:clamp(44px,5.2vw,106px);background:#a0846694}
@@ -653,7 +661,9 @@
  function words(idx=current){
    const english=document.documentElement.lang.startsWith('en');
    const label=tones[idx][english?2:1];
-   scene.querySelector('p').textContent=english?'Settle in, lean back and take a moment for yourself.':'นั่งลง เอนหลัง แล้วให้เวลาตัวเองสักครู่';
+   scene.querySelector('p').innerHTML=english
+     ?'Settle in and lean back. The <strong>Pocket Spring</strong> system responds to pressure point by point, distributing your weight for a comfortable, supportive seat.'
+     :'<strong>Pocket Spring</strong> ในเบาะยุบตัวตามแรงกดแต่ละจุด ช่วยกระจายน้ำหนักและโอบรับสรีระ ให้คุณนั่งสบายเมื่อเอนหลังพักผ่อน';
    scene.querySelector('.tm-index').textContent='0'+(idx+1);
    scene.querySelector('.tm-name').textContent=label;
    supportTitle.textContent=english?'4 support points':'4 จุดรองรับ';

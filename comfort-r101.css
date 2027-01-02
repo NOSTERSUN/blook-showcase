@@ -1,0 +1,36 @@
+html.comfort-arrival{scroll-behavior:auto}
+/* Argo — keep the photo still. Only the gold drawing moves. */
+#pillow-experience .ar10-slide,
+#pillow-experience .ar10-slide canvas {
+  display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;
+}
+#pillow-experience .ar10-slide img {
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;
+}
+#pillow-experience .ar10-note {
+  position:absolute;right:4.7%;display:block;font-family:Plex,sans-serif;
+  font-size:clamp(13px,1.17vw,20px);line-height:1.5;font-weight:600;letter-spacing:.01em;
+  white-space:nowrap;color:#103f40;background:rgba(255,255,251,.94);
+  border:1px solid #f9fffe;border-radius:30px;padding:.3em .85em;
+  box-shadow:0 3px 15px rgba(23,42,41,.11);
+}
+#pillow-experience.bk-argo-rest .rv-pages>div>span{opacity:var(--rest-opacity,1)}
+#inside-togo .ti-lead strong{font-weight:600;color:#70431e;white-space:nowrap}
+#togo-unbox .tg20-essay{min-width:0;width:100%;container-type:inline-size}
+#togo-unbox #tg20-pack {
+  font-size:clamp(40px,7.6vw,150px);font-size:clamp(36px,19cqi,156px);
+  line-height:.92;white-space:normal;letter-spacing:-.042em;
+}
+#togo-unbox #tg20-pack em{display:block}
+#togo-unbox #tg20-pack br{display:none}
+#togo-unbox .tg20-sub strong {
+  display:block;font-weight:600;font-size:.76em;line-height:1.4;
+  letter-spacing:.13em;text-transform:uppercase;color:#824f28;margin-bottom:.38em;
+}
+@media(max-width:569px){
+  #togo-unbox #tg20-pack{font-size:13.6vw;font-size:clamp(38px,15.5cqi,72px);margin:.24em 0 .4em}
+}
+@media(min-width:570px) and (max-height:555px){
+  #togo-unbox #tg20-pack{font-size:6vw;line-height:.88}
+}
+body > canvas.bl-ambient[style*="--argo-clear"] { -webkit-mask-image:var(--argo-clear);mask-image:var(--argo-clear) }
