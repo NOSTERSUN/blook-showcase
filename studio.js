@@ -136,7 +136,7 @@ const items=[
          ['สะดวกสบายสูงสุด','Ultimate Comfort','ออกแบบตามหลักสรีระ','Ergonomically designed']],
   other:'sofa'}
 ];
-const blends=['Marriott','Sheraton','Four Seasons','Shangri-La'].map(name=>{
+const blends=BLOOK_SCENT_ORDER.map(name=>{
  const {mood,thai,notes}=BLOOK_SCENTS[name];
  return [name,mood,thai,notes];
 });
@@ -149,7 +149,7 @@ function renderScentNote(value){
  ).join(' ');
 }
 function showScents(){
- $('#profiles').innerHTML=blends.map(([name,mood,thai,notes],i)=>`<div class="profile"><button class="pick" data-note="${i}" aria-expanded="${expanded&&i===scent}" aria-controls="notes${i}"><span>${name}</span><span>${mood[lang]}</span>${icon('plus')}</button><div class="layers" id="notes${i}" ${expanded&&i===scent?'':'hidden'}>${(lang ? notes : thai).map((v,j)=>`<div><b>${[['กลิ่นแรก','กลิ่นกลาง','กลิ่นฐาน'],['Top','Middle','Base']][lang][j]}</b><span>${renderScentNote(v)}</span></div>`).join('')}</div></div>`).join('');
+ $('#profiles').innerHTML=blends.map(([name,mood,thai,notes],i)=>`<div class="profile"><button class="pick" data-note="${i}" aria-expanded="${expanded&&i===scent}" aria-controls="notes${i}"><span>${name}</span><span>${mood[lang]}</span>${icon('plus')}</button><div class="layers" id="notes${i}" ${expanded&&i===scent?'':'hidden'}>${(lang ? notes : thai).map((v,j)=>`<div><b>${BLOOK_LAYERS[lang][j]}</b><span>${renderScentNote(v)}</span></div>`).join('')}</div></div>`).join('');
  $('#sizes').setAttribute('aria-label',txt('sizes'));
  $('#sizes').innerHTML=['50','250','gift'].map(k=>`<button data-size="${k}" aria-pressed="${size===k}">${k==='gift'?['ชุดของขวัญ','Gift set'][lang]:k+[' มล.',' ml'][lang]}</button>`).join('');
  updateVariant();

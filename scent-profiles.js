@@ -70,13 +70,15 @@ const BLOOK_SCENTS = {
   }
 };
 
-// Retail numbering is the order on the packaging, independent of home scents and samples.
+// Retail numbering is the order on the packaging, shared by home and car fragrances. Keep lab samples unchanged.
 const BLOOK_CAR=[
  {name:'Four Seasons',shade:'#f4ecdf',accent:'#694426',swatch:'#d9b787'},
  {name:'Marriott',shade:'#f4e7e4',accent:'#702533',swatch:'#732a35'},
  {name:'Shangri-La',shade:'#eaecdf',accent:'#414927',swatch:'#4c5032'},
  {name:'Sheraton',shade:'#e6ebef',accent:'#1c324c',swatch:'#1b2a42'}
 ];
+const BLOOK_SCENT_ORDER = Object.freeze(BLOOK_CAR.map(entry=>entry.name));
+const BLOOK_LAYERS = [['ท็อป','มิดเดิล','เบส'],['Top','Middle','Base']];
 function carIndex(code){
  return Math.max(0,BLOOK_CAR.findIndex((_,i)=>String(i+1).padStart(2,'0')===code));
 }

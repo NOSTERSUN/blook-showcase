@@ -5,6 +5,7 @@
   function install() {
     const lineup = document.querySelector('#collection #lineup');
     const inside = document.querySelector('#sheet #inside');
+    const pillowCopy = document.querySelector('#pillow-experience .bk71-copy');
     const sofaCopy = document.querySelector('#sofa-experience .bk71-copy');
     const faq = document.querySelectorAll('.faq-item .faq-a');
     if ((!lineup && !faq.length) || document.getElementById('bw-terms')) return;
@@ -145,7 +146,25 @@
     const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(layout) : null;
     if (!resize) window.addEventListener('resize', layout, {passive:true});
 
+    // Keep the badge separate from the zoom button and outside the rotating images.
+    function pictureBadge(copy,key) {
+      const panel=copy?.closest('.bk71')?.querySelector('.bk71-visual');
+      const tag=lineup?.querySelector('.ny-warranty[data-item="'+key+'"]');
+      if (!panel || !tag) return;
+      let badge=panel.querySelector('.bw-sticker');
+      if (!badge) {
+        badge=button(key,'sticker');
+        panel.append(badge);
+      }
+      if (badge.textContent!==tag.textContent) {
+        const star=tag.cloneNode(true);
+        star.setAttribute('aria-hidden','true');
+        badge.replaceChildren(star);
+      }
+    }
     function sync() {
+      pictureBadge(pillowCopy,'pillow');
+      pictureBadge(sofaCopy,'sofa');
       active.forEach((b,tag) => {
         if (!tag.isConnected || b.dataset.bwFor !== tag.dataset.item || !b.isConnected) {
           resize?.unobserve(tag);
@@ -176,6 +195,7 @@
         const fact = Array.from(inside.querySelectorAll('.facts strong')).find(h => /รับประกัน|warranty/i.test(h.textContent));
         link(fact?.parentElement,key);
       }
+      link(pillowCopy?.querySelector('#bk71-p2'),'pillow');
       link(sofaCopy?.querySelector('#bk71-s2'),'sofa');
       faq.forEach(answer => {
         const text = answer.dataset.en || '';
@@ -193,7 +213,7 @@
       if (records.some(r => r.type !== 'attributes' || r.attributeName === 'lang' ||
           r.target.classList.contains('ny-warranty'))) sync();
     });
-    [lineup, inside, sofaCopy].forEach(el => {
+    [lineup, inside, pillowCopy, sofaCopy].forEach(el => {
       if (el) observer.observe(el, {childList:true,subtree:true,attributes:true,attributeFilter:['style','data-item','data-placed']});
     });
     observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

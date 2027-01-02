@@ -239,7 +239,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content
   </div>
 </div>
 
-<script src="scent-profiles.js?v=r09"></script>
+<script src="scent-profiles.js?v=58"></script>
 <script>
 // ══════════════════════════════════════════════
 // DATA
@@ -254,12 +254,7 @@ const DATA = [
     sub:'The Signature Amber Bottle',
     desc:'A premium apothecary-style reed diffuser inspired by the world\'s finest hotels. Long-lasting, non-irritating, and elegantly crafted for spaces that deserve a higher class of calm.',
     imgs:['assets/prod-diffuser_250-1.png','assets/prod-diffuser_250-2.png','assets/prod-diffuser_250-3.png','assets/prod-diffuser_250-4.png'],
-    scents:[
-      hotelNotes('Marriott'),
-      hotelNotes('Sheraton'),
-      hotelNotes('Four Seasons'),
-      hotelNotes('Shangri-La'),
-    ],
+    scents:BLOOK_SCENT_ORDER.map(hotelNotes),
     feats:[
       {ic:'🌿',tx:'ไม่ฉุน ไม่แสบจมูก\nNon-irritating formula'},
       {ic:'✓', tx:'ปลอดภัย ผ่านมาตรฐาน\nSafe & certified'},
@@ -273,12 +268,7 @@ const DATA = [
     sub:'4 Luxury Hotel Scents',
     desc:'The same hotel-grade formula in a compact matte-black bottle. Perfect for desks, bedrooms and personal spaces. Crafted to carry the calm wherever it\'s needed.',
     imgs:['assets/prod-diffuser_50-1.png','assets/prod-diffuser_50-2.png','assets/prod-diffuser_50-3.png'],
-    scents:[
-      hotelNotes('Four Seasons'),
-      hotelNotes('Shangri-La'),
-      hotelNotes('Sheraton'),
-      hotelNotes('Marriott'),
-    ],
+    scents:BLOOK_SCENT_ORDER.map(hotelNotes),
     feats:[
       {ic:'🏨',tx:'4 กลิ่นโรงแรมหรู\n4 luxury hotel scents'},
       {ic:'🌿',tx:'ไม่ฉุน ไม่แสบจมูก\nNon-irritating formula'},
@@ -292,10 +282,7 @@ const DATA = [
     sub:'Home Fragrance Gift Box',
     desc:'Two sizes, one timeless scent. A 250ml amber bottle and a 50ml matte-black companion, presented in a luxurious magnetic-close gift box — the perfect expression of calm.',
     imgs:['assets/prod-diffuser_gift-1.png','assets/prod-diffuser_gift-2.png','assets/prod-diffuser_gift-3.png','assets/prod-diffuser_gift-4.png'],
-    scents:[
-      hotelNotes('Marriott'),
-      hotelNotes('Four Seasons'),
-    ],
+    scents:BLOOK_SCENT_ORDER.slice(0,2).map(hotelNotes),
     feats:[
       {ic:'🎁',tx:'กล่องแม่เหล็กพรีเมียม\nPremium magnetic box'},
       {ic:'⏱',tx:'หอมนาน 2–3 เดือน\n2–3 months total'},

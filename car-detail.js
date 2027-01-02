@@ -28,7 +28,7 @@
   const dl=one('#notes');dl.replaceChildren();
   t(notesTH,notesEN).forEach((v,i)=>{
    const dt=document.createElement('dt'),dd=document.createElement('dd');
-   dt.textContent=['Top','Middle','Base'][i];dd.textContent=v;dl.append(dt,dd);
+   dt.textContent=BLOOK_LAYERS[Number(en)][i];dd.textContent=v;dl.append(dt,dd);
   });
   const link=one('#contact');
   const choice=carSelection(current,packed,en);

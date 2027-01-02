@@ -58,7 +58,7 @@
    dl.replaceChildren();
    t(thai,notes).forEach((value,i)=>{
      const dt=document.createElement('dt'),dd=document.createElement('dd');
-     dt.textContent=t(['กลิ่นแรก','กลิ่นกลาง','กลิ่นฐาน'],['Top','Middle','Base'])[i];
+     dt.textContent=BLOOK_LAYERS[Number(english())][i];
      dd.textContent=value;
      dl.append(dt,dd);
    });
